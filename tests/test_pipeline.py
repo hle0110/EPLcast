@@ -984,3 +984,63 @@ def test_track_record_table_keeps_who_was_right_on_phones():
     labels = [label for attributes, label in cells if 'hide' not in attributes]
     assert labels == ['Rd', 'Match', 'Result', 'Model right', 'Book right']
 
+
+def test_finish_summary_reads_the_position_distribution():
+    positions = [0.0] * 8 + [0.1, 0.3, 0.25, 0.15, 0.1, 0.05, 0.05] + [0.0] * 5
+    assert site_builder.finish_summary(positions) == (
+        'Most likely finish: 10th (30% of simulations). Finishes between 9th and 13th in at least 8 of 10 simulations.')
+    assert site_builder.finish_summary([0.96, 0.04] + [0.0] * 18).startswith('Most likely finish: 1st (96%')
+    assert site_builder.finish_summary([]) == ''
+
+
+def _remaining_fixture_rows(page):
+    if '<h2>Remaining fixtures</h2>' not in page:
+        return []
+    section = page.split('<h2>Remaining fixtures</h2>', 1)[1].split('</table>', 1)[0]
+    body = section.split('<tbody>', 1)[1]
+    return [row for row in body.split('<tr>')[1:]]
+
+
+def test_generated_club_pages_have_scenarios_and_fixture_probabilities():
+    import glob
+    import re
+    pages = sorted(p for p in glob.glob(os.path.join(ROOT, 'docs', 'clubs', '*.html')) if not p.endswith('index.html'))
+    if not pages:
+        pytest.skip('site not generated yet')
+    in_progress = 0
+    for path in pages:
+        page = open(path, encoding='utf-8').read()
+        assert 'How to read this' in page, path
+        rows = _remaining_fixture_rows(page)
+        if not rows:
+            continue
+        in_progress += 1
+        assert 'What they need' in page, path
+        assert 'Most likely finish' in page, path
+        for row in rows:
+            values = [int(v) for v in re.findall(r'<td>(\d+)%</td>', row)]
+            assert len(values) == 3, (path, row[:120])
+            assert 97 <= sum(values) <= 103, (path, values)
+    if in_progress == 0:
+        pytest.skip('no remaining fixtures in the generated site (season over or not started)')
+
+
+def test_track_record_keeps_seasons_apart():
+    log, results, schedule = _live_log_and_results()
+    later = log.copy()
+    later['season'] = 2027
+    later['kickoff_utc'] = later['kickoff_utc'].str.replace('2026', '2027')
+    later_results = results.copy()
+    later_results['season'] = 2027
+    later_schedule = schedule.copy()
+    later_schedule['season'] = 2027
+    records = insights.live_match_records(pd.concat([log, later]), pd.concat([results, later_results]),
+                                          pd.concat([schedule, later_schedule]))
+    cumulative = insights.cumulative_track_record(records)
+    assert [(row['season'], row['round']) for row in cumulative] == [(2026, 6), (2026, 7), (2027, 6), (2027, 7)]
+    assert [row['matches'] for row in cumulative] == [2, 4, 6, 8]
+    section = dashboard.track_record_section(insights.score_prediction_log(pd.concat([log, later]), pd.concat([results, later_results])),
+                                             records, cumulative, recent_rounds=1)
+    assert section.count('<tr>') == 1 + 2
+    assert '27 R7' in section
+

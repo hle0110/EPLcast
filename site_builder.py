@@ -217,6 +217,24 @@ def _position_bars(positions):
             '<p class="legend">How often the club finishes in each position across all simulations.</p>')
 
 
+def _ordinal(n):
+    suffix = 'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')
+    return f'{n}{suffix}'
+
+
+def finish_summary(positions):
+    if not positions:
+        return ''
+    probs = np.asarray(positions, dtype=float)
+    cumulative = np.cumsum(probs)
+    likely = int(probs.argmax()) + 1
+    low = int(np.searchsorted(cumulative, 0.1 - 1e-9)) + 1
+    high = int(np.searchsorted(cumulative, 0.9 - 1e-9)) + 1
+    span = f'{_ordinal(low)}' if low == high else f'between {_ordinal(low)} and {_ordinal(high)}'
+    return (f'Most likely finish: {_ordinal(likely)} ({probs[likely - 1] * 100:.0f}% of simulations). '
+            f'Finishes {span} in at least 8 of 10 simulations.')
+
+
 def _points(value):
     return f'{value:.0f} point' + ('' if round(value) == 1 else 's')
 
@@ -304,7 +322,12 @@ def build_club_page(team, record, standing, detail, form, season):
 
     scenarios_html = _scenarios_block(team, detail.get('scenarios') or [], detail.get('remaining') or [])
     form_html = f'<p class="sub">Form {_form_cell(form)}</p>' if form else ''
-    body = (f'<h1>{html.escape(team)}</h1><p class="sub">{_season_label(season)} projection</p>{form_html}{card_html}'
+    summary = finish_summary(detail.get('positions'))
+    summary_html = f'<p><strong>{summary}</strong></p>' if summary else ''
+    how_to_read = ('<p class="legend"><strong>How to read this.</strong> Percentages are the share of simulated seasons in which '
+                   'something happened. They are model estimates, not certainties, and change after every round.</p>')
+    body = (f'<h1>{html.escape(team)}</h1><p class="sub">{_season_label(season)} projection</p>{summary_html}{form_html}'
+            f'{how_to_read}{card_html}'
             f'{_position_bars(detail.get("positions"))}{scenarios_html}{_elo_chart(detail.get("elo"))}{recent}{fixtures}')
     description = (f'{team} {_season_label(season)}: projected {record["Points"]:.0f} points, '
                    f'title {_pct(record["TitleProb"])}, top four {_pct(record["Top4Prob"])}, relegation {_pct(record["RelegationProb"])}.')
