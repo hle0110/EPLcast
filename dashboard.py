@@ -456,6 +456,29 @@ def _future_block(projection, headline_season):
             f'</thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
+HEAT_RGB = (74, 222, 128)
+HEAT_CARD_RGB = (0x17, 0x1a, 0x21)
+HEAT_LIGHT = (0xe8, 0xea, 0xee)
+HEAT_DARK = (0x0f, 0x11, 0x15)
+
+
+def _relative_luminance(rgb):
+    channels = [c / 255 for c in rgb]
+    channels = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _contrast(a, b):
+    la, lb = sorted([_relative_luminance(a), _relative_luminance(b)], reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def heat_cell_text(alpha):
+    background = tuple(round(alpha * g + (1 - alpha) * c) for g, c in zip(HEAT_RGB, HEAT_CARD_RGB))
+    text = HEAT_LIGHT if _contrast(HEAT_LIGHT, background) >= _contrast(HEAT_DARK, background) else HEAT_DARK
+    return '#%02x%02x%02x' % text
+
+
 def position_heatmap(positions, projection, season, prefix=''):
     if positions is None or len(positions) == 0:
         return ''
@@ -472,7 +495,7 @@ def position_heatmap(positions, projection, season, prefix=''):
             value = float(frame.loc[team, column])
             alpha = min(1.0, value * 2.5)
             text = f'{value * 100:.0f}' if value >= 0.005 else ''
-            cells.append(f'<td style="background:rgba(74,222,128,{alpha:.2f})">{text}</td>')
+            cells.append(f'<td style="background:rgba(74,222,128,{alpha:.2f});color:{heat_cell_text(alpha)}">{text}</td>')
         rows.append('<tr>' + ''.join(cells) + '</tr>')
     return (f'<h2>Where each club finishes</h2><div class="scroll"><table class="heat"><thead>{header}</thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'

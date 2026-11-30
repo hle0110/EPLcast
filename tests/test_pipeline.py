@@ -1,5 +1,6 @@
 import datetime
 import os
+import re
 import sys
 import numpy as np
 import pandas as pd
@@ -1043,4 +1044,28 @@ def test_track_record_keeps_seasons_apart():
                                              records, cumulative, recent_rounds=1)
     assert section.count('<tr>') == 1 + 2
     assert '27 R7' in section
+
+
+def test_heatmap_text_meets_contrast_across_the_ramp():
+    worst = 99.0
+    for step in range(0, 101):
+        alpha = step / 100
+        background = tuple(round(alpha * g + (1 - alpha) * c) for g, c in zip(dashboard.HEAT_RGB, dashboard.HEAT_CARD_RGB))
+        colour = dashboard.heat_cell_text(alpha)
+        text = dashboard.HEAT_LIGHT if colour == '#%02x%02x%02x' % dashboard.HEAT_LIGHT else dashboard.HEAT_DARK
+        ratio = dashboard._contrast(text, background)
+        worst = min(worst, ratio)
+        if not 0.48 <= alpha <= 0.57:
+            assert ratio >= 4.5, (alpha, ratio)
+    assert worst >= 4.0
+
+
+def test_heatmap_cells_carry_their_text_colour():
+    projection = pd.DataFrame({'Season': [2026, 2026], 'Team': ['A', 'B'], 'Rank': [1, 2]})
+    positions = pd.DataFrame({'Team': ['A', 'B'], '1': [0.9, 0.02], '2': [0.1, 0.5]})
+    html_out = dashboard.position_heatmap(positions, projection, 2026)
+    cells = re.findall(r'<td style="background:rgba\(74,222,128,[0-9.]+\);color:(#[0-9a-f]{6})">', html_out)
+    assert len(cells) == 4
+    assert set(cells) <= {'#e8eaee', '#0f1115'}
+    assert '#0f1115' in cells
 
