@@ -52,7 +52,7 @@ tbody tr:last-child td { border-bottom: none; }
 tr.ucl td.finish { color: var(--accent); font-weight: 600; }
 tr.drop td.finish { color: var(--warn); font-weight: 600; }
 .form { display: inline-flex; gap: 3px; }
-.form i { width: 16px; height: 16px; border-radius: 3px; font-style: normal; font-size: 10px; line-height: 16px; text-align: center; color: #0f1115; font-weight: 700; }
+.form i { width: 16px; height: 16px; border-radius: 3px; font-style: normal; font-size: 11px; line-height: 16px; text-align: center; color: #0f1115; font-weight: 700; }
 .form i.W { background: var(--win); }
 .form i.D { background: var(--draw); }
 .form i.L { background: var(--loss); }
@@ -83,7 +83,7 @@ td.team a:hover { text-decoration: underline; }
 .posbar div { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
 .posbar div.mid { background: #60a5fa; }
 .posbar div.low { background: var(--warn); }
-.poslabels { display: flex; gap: 3px; padding: 4px 12px 0; font-size: 10px; color: var(--muted); }
+.poslabels { display: flex; gap: 3px; padding: 4px 12px 0; font-size: 11px; color: var(--muted); }
 .poslabels span { flex: 1; text-align: center; }
 .prose { max-width: 760px; }
 table.track td.team, table.track th { white-space: normal; min-width: 0; }
@@ -316,8 +316,11 @@ def track_record_chart(cumulative):
         y = y_of(value)
         parts.append(f'<line x1="{pad_left}" y1="{y:.1f}" x2="{width - pad_right}" y2="{y:.1f}" stroke="#262b35" stroke-width="1"/>')
         parts.append(f'<text x="{pad_left - 8}" y="{y + 4:.1f}" fill="#9aa3b2" font-size="11" text-anchor="end">{value:.2f}</text>')
+    several = len({row.get('season') for row in rows}) > 1
     for index, row in enumerate(rows):
         label = f'R{row["round"]}' if row['round'] is not None else '-'
+        if several:
+            label = f'{str(row.get("season"))[-2:]} {label}'
         parts.append(f'<text x="{x_of(index):.1f}" y="{height - 8}" fill="#9aa3b2" font-size="11" text-anchor="middle">{label}</text>')
     keys = []
     for key, name, colour in (('log_loss', 'Model', LINE_COLOURS[0]), ('book_log_loss', 'Bookmakers', LINE_COLOURS[1])):
@@ -333,7 +336,7 @@ def track_record_table(records):
     if not records:
         return ''
     rows = []
-    for r in sorted(records, key=lambda item: (item['round'] or 0, item['kickoff'], item['home']), reverse=True):
+    for r in sorted(records, key=lambda item: (item.get('season', 0), item['round'] or 0, item['kickoff'], item['home']), reverse=True):
         p_away, p_draw, p_home = r['p']
         book = _outcome_label(r['book_pick'], r['home'], r['away']) if r['book_pick'] is not None else '-'
         rows.append(f'<tr><td class="rank">{r["round"] if r["round"] is not None else "-"}</td>'
@@ -351,6 +354,8 @@ def track_record_table(records):
             'probability and pick columns are hidden; the Accuracy page on a wider screen shows them all.</p>')
 
 
+LOG_LOSS_NOTE = ('Log loss measures how much probability a forecast gave to what actually happened: lower is better, '
+                 'and guessing a third for every result scores about 1.10.')
 TRACK_RECORD_NOTE = ('Each model prediction is the last one saved before kick-off, which can be up to four days earlier. '
                      'Bookmaker figures use average closing odds, set at kick-off with the margin removed, so they include later '
                      'team news. Log loss rewards honest probabilities and punishes confident misses.')
@@ -371,12 +376,13 @@ def track_record_section(live, records, cumulative, recent_rounds=2, prefix='', 
              f'<div class="label">since {html.escape(str(live["first"]))}</div></div></div>')
     shown = records
     if recent_rounds:
-        known = sorted({r['round'] for r in records if r['round'] is not None})
+        known = sorted({(r.get('season', 0), r['round']) for r in records if r['round'] is not None})
         latest = set(known[-recent_rounds:])
-        shown = [r for r in records if r['round'] in latest] or records
+        shown = [r for r in records if (r.get('season', 0), r['round']) in latest] or records
     more = (f'<p class="legend">Latest {recent_rounds} rounds shown. The full round-by-round record and the long-run backtest are on the '
             f'<a href="{prefix}accuracy.html#track-record">Accuracy page</a>.</p>') if recent_rounds else ''
-    return (heading + cards + track_record_verdict(live, gap) + track_record_chart(cumulative) + track_record_table(shown) + more
+    return (heading + cards + f'<p class="legend">{LOG_LOSS_NOTE}</p>' + track_record_verdict(live, gap)
+            + track_record_chart(cumulative) + track_record_table(shown) + more
             + f'<p class="legend">{TRACK_RECORD_NOTE}</p>')
 
 
@@ -507,6 +513,10 @@ def build_page(projection, headline_season, meta):
   <div class="card"><div class="label">Model accuracy</div><div class="value">{meta['accuracy']}</div></div>
   <div class="card"><div class="label">Data through</div><div class="value">{_format_date(meta['last_match_date'])}</div></div>
 </div>
+
+<p class="legend"><strong>How to read this.</strong> Points already won are real. Every percentage is the share of
+{meta['simulations']:,} simulated seasons in which it happened, so 30% means about 3 seasons in 10. These are model estimates,
+not certainties, and they change after every round as real results come in.</p>
 
 {table_html}
 <p class="legend">{note}</p>

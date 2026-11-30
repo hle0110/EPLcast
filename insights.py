@@ -265,7 +265,7 @@ def live_match_records(log, matches, schedule=None):
         model_pick = int(model_probs[i].argmax())
         book_pick = int(book_probs[i].argmax()) if priced[i] else None
         records.append({
-            'round': rounds.get((int(row.season), row.home_team_name, row.away_team_name)),
+            'season': int(row.season), 'round': rounds.get((int(row.season), row.home_team_name, row.away_team_name)),
             'kickoff': str(row.kickoff_utc), 'home': row.home_team_name, 'away': row.away_team_name,
             'score': f'{int(row.home_team_score)}-{int(row.away_team_score)}',
             'p': [float(v) for v in model_probs[i]], 'book_p': [float(v) for v in book_probs[i]] if priced[i] else None,
@@ -280,14 +280,18 @@ def _record_loss(probabilities, code):
     return float(-np.log(max(probabilities[code], 1e-15)))
 
 
+def _round_key(record):
+    return (record.get('season', 0), record['round'] if record['round'] is not None else 0)
+
+
 def cumulative_track_record(records):
-    keys = sorted({r['round'] if r['round'] is not None else 0 for r in records})
+    keys = sorted({_round_key(r) for r in records})
     rows = []
     for key in keys:
-        upto = [r for r in records if (r['round'] if r['round'] is not None else 0) <= key]
+        upto = [r for r in records if _round_key(r) <= key]
         priced = all(r['book_p'] is not None for r in upto)
         rows.append({
-            'round': key if key else None, 'matches': len(upto),
+            'season': key[0], 'round': key[1] if key[1] else None, 'matches': len(upto),
             'accuracy': float(np.mean([r['model_correct'] for r in upto])),
             'log_loss': float(np.mean([_record_loss(r['p'], r['result']) for r in upto])),
             'book_accuracy': float(np.mean([r['book_correct'] for r in upto])) if priced else None,
