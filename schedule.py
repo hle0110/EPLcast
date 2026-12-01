@@ -7,17 +7,14 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from team_name_map import canonical_name
+from leagues import LEAGUE, league_path
 
-SCHEDULE_PATH = "data/fixtures.csv"
-SCHEDULE_URL = "https://fixturedownload.com/feed/json/epl-{season}"
+SCHEDULE_PATH = league_path("data", LEAGUE, "fixtures.csv")
+SCHEDULE_URL = "https://fixturedownload.com/feed/json/" + LEAGUE['feed'] + "-{season}"
 FETCH_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 10
-TEAMS_PER_SEASON = 20
-SCHEDULE_ALIASES = {
-    'Man Utd': 'Manchester United',
-    'Spurs': 'Tottenham Hotspur',
-    'Sheffield Utd': 'Sheffield United',
-}
+TEAMS_PER_SEASON = LEAGUE['teams']
+SCHEDULE_ALIASES = LEAGUE['aliases']
 SCHEDULE_COLUMNS = ['season', 'round', 'kickoff_utc', 'home_team_name', 'away_team_name']
 
 

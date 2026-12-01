@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from features import load_data, engineer_features, FEATURE_COLUMNS, TOP_DIVISION
 from models import ScaledLogisticModel, DrawCalibratedModel, adjust_draws, fit_draw_factor
 from simulate import (run_simulations, summarize_simulations, predict_fixtures, finishing_positions,
-                      table_from_results, OUTCOME_ORDER)
+                      table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS)
 from schedule import load_schedule, SCHEDULE_PATH
 from insights import (position_probabilities, points_ranges, upcoming_fixtures, fixtures_to_log, remaining_for_team, match_stakes,
                       update_prediction_log, score_prediction_log, score_probabilities, bookmaker_probabilities,
@@ -16,16 +16,17 @@ from insights import (position_probabilities, points_ranges, upcoming_fixtures, 
                       cumulative_track_record, simulated_fixture_probabilities, club_scenarios, log_loss_gap,
                       PREDICTION_LOG_PATH)
 from site_builder import write_site
+from leagues import LEAGUE, league_path
 
-DATA_PATH = "data/matches.csv"
-PRED_TABLE_PATH = "predictions/epl_season_projection.csv"
-HISTORY_PATH = "predictions/probability_history.csv"
-DOCS_DIR = "docs"
-POSITION_PATH = "predictions/position_probabilities.csv"
+DATA_PATH = league_path("data", LEAGUE, "matches.csv")
+PRED_TABLE_PATH = league_path("predictions", LEAGUE, "epl_season_projection.csv" if not LEAGUE['folder'] else "season_projection.csv")
+HISTORY_PATH = league_path("predictions", LEAGUE, "probability_history.csv")
+DOCS_DIR = league_path("docs", LEAGUE)
+POSITION_PATH = league_path("predictions", LEAGUE, "position_probabilities.csv")
 N_FUTURE_SEASONS = 1
 N_SIMULATIONS = 5000
 MODEL_C = 0.8
-TEAMS_PER_SEASON = 20
+TEAMS_PER_SEASON = LEAGUE['teams']
 FIRST_TRAINING_SEASON = 2021
 MIN_TRAINING_SEASONS = 2
 SIMULATION_ELO_SIGMA = 0.0
@@ -139,7 +140,7 @@ def resolve_current_teams(df, top_flight, current_season):
     return sorted(stayed_up), season_matches, False
 
 
-def actual_table(season_matches, teams):
+def actual_table(season_matches, teams, head_to_head=LEAGUE['head_to_head']):
     rows = []
     for team in teams:
         home = season_matches[season_matches['home_team_name'] == team]
@@ -156,6 +157,14 @@ def actual_table(season_matches, teams):
             'GoalDiff': goals_for - goals_against,
         })
     table = pd.DataFrame(rows).sort_values(['Points', 'GoalDiff'], ascending=False).reset_index(drop=True)
+    if head_to_head:
+        names = list(teams)
+        played = table_from_results(season_matches, names)
+        mutual = head_to_head_from_results(season_matches, names)
+        arrays = {key: np.array([[played[team][key] for team in names]]) for key in TABLE_KEYS}
+        arrays.update({key: mutual[key][None, :, :] for key in mutual})
+        place = dict(zip(names, finishing_positions(arrays)[0]))
+        table = table.assign(order=table['Team'].map(place)).sort_values('order').drop(columns='order').reset_index(drop=True)
     table['Position'] = table.index + 1
     return table
 
@@ -230,7 +239,7 @@ def club_details(df, results, season, teams, schedule, season_matches, model, el
 
 
 def main():
-    print("Starting Premier League Predictor")
+    print(f"Starting {LEAGUE['name']} Predictor")
 
     if not os.path.exists(DATA_PATH):
         print(f"ERROR: data file not found at {DATA_PATH}")
@@ -242,7 +251,7 @@ def main():
 
     df, elo_ratings = engineer_features(df)
     top_flight = df[df['division'] == TOP_DIVISION]
-    print(f"{len(top_flight):,} {TOP_DIVISION} matches, {len(df):,} matches in total across four divisions")
+    print(f"{len(top_flight):,} {TOP_DIVISION} matches, {len(df):,} matches in total across {len(LEAGUE['divisions'])} divisions")
 
     held_out = held_out_probabilities(df, top_flight)
     metrics = evaluate_model(df, top_flight, held_out)
@@ -280,7 +289,7 @@ def main():
     )
     projection = summarize_simulations(results, current_teams)
 
-    os.makedirs("predictions", exist_ok=True)
+    os.makedirs(os.path.dirname(PRED_TABLE_PATH), exist_ok=True)
     projection.to_csv(PRED_TABLE_PATH, index=False)
 
     headline_season = current_season if project_current else current_season + 1

@@ -7,8 +7,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schedule import SCHEDULE_PATH, TEAMS_PER_SEASON, schedule_problems
 from update_data import DATA_PATH, current_season_year
 from main import infer_season_clubs
+from leagues import LEAGUE
 
-TOP_DIVISION = 'Premier League'
+TOP_DIVISION = LEAGUE['name']
 FULL_SEASON = TEAMS_PER_SEASON * (TEAMS_PER_SEASON - 1)
 MAX_RESULT_AGE_DAYS = 9
 SOURCE_LAG_DAYS = 2
@@ -58,7 +59,7 @@ def expected_clubs(matches, season):
 def stale_results_problem(matches, fixtures, now):
     top = matches[matches['division'] == TOP_DIVISION]
     if len(top) == 0:
-        return "no Premier League results on file"
+        return f"no {TOP_DIVISION} results on file"
     newest = pd.to_datetime(top['match_date']).max().normalize()
     today = now.normalize()
     age = (today - newest).days
@@ -68,7 +69,7 @@ def stale_results_problem(matches, fixtures, now):
     due = kickoffs[(kickoffs.dt.normalize() > newest) & (kickoffs <= now - datetime.timedelta(days=SOURCE_LAG_DAYS))]
     if len(due) < MIN_UNREPORTED_FIXTURES:
         return None
-    return (f"the newest Premier League result is {newest.date()}, {age} days old, "
+    return (f"the newest {TOP_DIVISION} result is {newest.date()}, {age} days old, "
             f"but {len(due)} fixtures kicked off after it; the results source looks stale")
 
 

@@ -3,8 +3,10 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import log_loss
 from simulate import finishing_positions, OUTCOME_ORDER
+from features import TOP_DIVISION
+from leagues import LEAGUE, league_path
 
-PREDICTION_LOG_PATH = "predictions/match_predictions.csv"
+PREDICTION_LOG_PATH = league_path("predictions", LEAGUE, "match_predictions.csv")
 LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_team_name', 'p_home', 'p_draw', 'p_away']
 MIN_STAKE_SAMPLES = 100
 LOG_HORIZON_DAYS = 8
@@ -241,7 +243,7 @@ def score_probabilities(probabilities, results):
 def _scored_log(log, matches):
     if log is None or len(log) == 0:
         return None
-    top = matches[matches['division'] == 'Premier League']
+    top = matches[matches['division'] == TOP_DIVISION]
     joined = log.merge(top, on=['season', 'home_team_name', 'away_team_name'], how='inner')
     if len(joined) == 0:
         return None

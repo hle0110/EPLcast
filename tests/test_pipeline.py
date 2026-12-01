@@ -12,6 +12,7 @@ sys.path.insert(0, ROOT)
 import dashboard
 import features
 import insights
+import leagues
 import main
 import models
 import pipeline_checks
@@ -1002,10 +1003,11 @@ def _remaining_fixture_rows(page):
     return [row for row in body.split('<tr>')[1:]]
 
 
-def test_generated_club_pages_have_scenarios_and_fixture_probabilities():
+@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a')])
+def test_generated_club_pages_have_scenarios_and_fixture_probabilities(site):
     import glob
     import re
-    pages = sorted(p for p in glob.glob(os.path.join(ROOT, 'docs', 'clubs', '*.html')) if not p.endswith('index.html'))
+    pages = sorted(p for p in glob.glob(os.path.join(ROOT, *site, 'clubs', '*.html')) if not p.endswith('index.html'))
     if not pages:
         pytest.skip('site not generated yet')
     in_progress = 0
@@ -1113,4 +1115,163 @@ def test_twice_weekly_late_runs_log_every_fixture_in_the_saved_list():
         played = fixtures[fixtures['kickoff_utc'] < run - pd.Timedelta(hours=2)]
         logged |= {(home, away) for _, home, away, _ in insights.fixtures_to_log(fixtures, played, run)}
     assert set(zip(fixtures['home_team_name'], fixtures['away_team_name'])) - logged == set()
+
+
+def test_default_league_is_the_premier_league_with_unchanged_paths():
+    assert leagues.LEAGUE['key'] == 'premier-league'
+    assert update_data.DATA_PATH == 'data/matches.csv'
+    assert schedule.SCHEDULE_PATH == 'data/fixtures.csv'
+    assert main.DOCS_DIR == 'docs'
+    assert main.PRED_TABLE_PATH == 'predictions/epl_season_projection.csv'
+    assert insights.PREDICTION_LOG_PATH == 'predictions/match_predictions.csv'
+    assert schedule.SCHEDULE_URL.endswith('/epl-{season}')
+
+
+def test_serie_a_settings_use_their_own_paths_and_pages():
+    import subprocess
+    script = ("import main, schedule, update_data, insights, dashboard;"
+              "print(update_data.DATA_PATH, schedule.SCHEDULE_PATH, main.DOCS_DIR, insights.PREDICTION_LOG_PATH, sep='|');"
+              "print(schedule.SCHEDULE_URL, dashboard.SITE_URL, main.TOP_DIVISION, schedule.schedule_name('Internazionale'), sep='|');"
+              "print(dashboard.nav_bar('index.html'))")
+    out = subprocess.run([sys.executable, '-c', script], cwd=ROOT, capture_output=True, text=True, check=True,
+                         env=dict(os.environ, EPLCAST_LEAGUE='serie-a')).stdout.splitlines()
+    assert out[0] == 'data/serie-a/matches.csv|data/serie-a/fixtures.csv|docs/serie-a|predictions/serie-a/match_predictions.csv'
+    assert out[1].split('|')[0].endswith('/serie-a-{season}')
+    assert out[1].split('|')[1:] == ['https://hle0110.github.io/EPLcast/serie-a/', 'Serie A', 'Inter']
+    assert 'href="../index.html">Premier League</a>' in out[2]
+
+
+def test_unknown_league_stops_the_run(monkeypatch):
+    monkeypatch.setenv(leagues.LEAGUE_VARIABLE, 'nowhere')
+    with pytest.raises(SystemExit):
+        leagues.active_league()
+
+
+def test_premier_league_pages_link_to_serie_a():
+    assert 'href="serie-a/index.html">Serie A</a>' in dashboard.nav_bar('index.html')
+    assert 'href="../serie-a/index.html">Serie A</a>' in dashboard.nav_bar('clubs/index.html', '../')
+
+
+def test_source_files_that_are_not_utf8_are_still_read(monkeypatch):
+    calls = []
+
+    def fake_read(url, encoding=None):
+        calls.append(encoding)
+        if encoding is None:
+            raise UnicodeDecodeError('utf-8', b'\xa0', 0, 1, 'invalid start byte')
+        return pd.DataFrame({'HomeTeam': ['A']})
+
+    monkeypatch.setattr(update_data.pd, 'read_csv', fake_read)
+    assert list(update_data.read_source('x')['HomeTeam']) == ['A']
+    assert calls == [None, 'latin-1']
+
+
+def _mini_results(rows):
+    return pd.DataFrame(rows, columns=['home_team_name', 'away_team_name', 'home_team_score', 'away_team_score'])
+
+
+def _ranked(rows, teams, head_to_head=True):
+    return list(main.actual_table(_mini_results(rows), teams, head_to_head=head_to_head)['Team'])
+
+
+def test_head_to_head_beats_goal_difference_once_both_games_are_played():
+    rows = [('A', 'B', 1, 0), ('B', 'A', 0, 0), ('B', 'C', 9, 0), ('C', 'A', 1, 0)]
+    assert _ranked(rows, ['A', 'B', 'C'], head_to_head=False)[:2] == ['B', 'A']
+    assert _ranked(rows, ['A', 'B', 'C'])[:2] == ['A', 'B']
+
+
+def test_goal_difference_ranks_clubs_until_both_games_are_played():
+    rows = [('A', 'B', 1, 0), ('B', 'C', 9, 0), ('C', 'A', 0, 0), ('C', 'B', 0, 0), ('A', 'C', 0, 1)]
+    table = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head=True)
+    level = table[table['Team'].isin(['A', 'B'])]
+    assert level['Points'].nunique() == 1
+    assert list(level['Team']) == ['B', 'A']
+
+
+def test_three_way_tie_uses_the_mini_table_of_all_tied_clubs():
+    teams = ['A', 'B', 'C', 'D']
+    rows = [('A', 'B', 2, 0), ('B', 'A', 1, 0), ('B', 'C', 3, 0), ('C', 'B', 1, 0), ('C', 'A', 1, 0), ('A', 'C', 4, 0)]
+    assert _ranked(rows, teams) == ['A', 'B', 'C', 'D']
+
+
+def _level_table(n_sims=3):
+    n = 20
+    points = np.tile(np.arange(n, 0, -1) * 3, (n_sims, 1))
+    points[:, 1] = points[:, 0]
+    points[:, 17] = points[:, 16]
+    zeros = np.zeros((n_sims, n), dtype=int)
+    table = {key: zeros.copy() for key in simulate.TABLE_KEYS}
+    table['Points'] = points
+    table['GoalsFor'] = np.tile(np.arange(n, 0, -1), (n_sims, 1))
+    for key in simulate.HEAD_TO_HEAD_KEYS:
+        table[key] = np.zeros((n_sims, n, n), dtype=int)
+    return table
+
+
+def test_playoff_result_swaps_only_the_level_places():
+    table = _level_table()
+    before = simulate.finishing_positions(table)
+    table['TitleSwap'] = np.array([True, False, False])
+    table['SafetySwap'] = np.array([False, True, False])
+    after = simulate.finishing_positions(table)
+    assert list(before[0, :2]) == [1, 2] and list(after[0, :2]) == [2, 1]
+    assert list(before[1, 16:18]) == [17, 18] and list(after[1, 16:18]) == [18, 17]
+    assert (after[2] == before[2]).all()
+    assert all(sorted(row) == list(range(1, 21)) for row in after)
+
+
+class _AwayAlwaysWins:
+    classes_ = np.array(['away team win', 'draw', 'home team win'])
+
+    def predict_proba(self, frame):
+        return np.tile([1.0, 0.0, 0.0], (len(frame), 1))
+
+
+class _HomeAlwaysWins(_AwayAlwaysWins):
+    def predict_proba(self, frame):
+        return np.tile([0.0, 0.0, 1.0], (len(frame), 1))
+
+
+def test_playoffs_are_decided_by_the_match_model(monkeypatch):
+    monkeypatch.setattr(simulate, 'fixture_features', lambda state, sims, home, away, prev: pd.DataFrame({'n': home}))
+    rng = np.random.default_rng(1)
+    lost = simulate.decide_playoffs(_AwayAlwaysWins(), None, None, _level_table(), rng)
+    assert lost['TitleSwap'].all()
+    won = simulate.decide_playoffs(_HomeAlwaysWins(), None, None, _level_table(), rng)
+    assert not won['TitleSwap'].any()
+    untied = _level_table()
+    untied['Points'][:, 1] -= 1
+    assert not simulate.decide_playoffs(_AwayAlwaysWins(), None, None, untied, rng)['TitleSwap'].any()
+
+
+def test_head_to_head_simulation_records_every_meeting(engineered):
+    season = int(engineered['season'].max())
+    top = engineered[(engineered['division'] == 'Premier League') & (engineered['season'] == season - 1)]
+    teams = sorted(set(top['home_team_name']))
+    history = engineered[engineered['season'] < season]
+    _, ratings = features.compute_elo(history)
+    results = simulate.run_simulations(_FixedModel(), history, season - 1, teams, ratings, n_future_seasons=1,
+                                       n_simulations=40, project_current=True, head_to_head=True)
+    for table in results['tables'].values():
+        assert (table['MutualPlayed'].sum(axis=2) == 38).all()
+        assert (table['MutualPoints'].sum(axis=2) == table['Points']).all()
+        assert (table['MutualGoalDiff'].sum(axis=2) == table['GoalsFor'] - table['GoalsAgainst']).all()
+    summary = simulate.summarize_simulations(results, teams)
+    for _, group in summary.groupby('Season'):
+        assert group['TitleProb'].sum() == pytest.approx(1.0)
+        assert group['RelegationProb'].sum() == pytest.approx(3.0)
+
+
+def test_saved_serie_a_fixture_list_is_complete_and_matches_the_results():
+    base = os.path.join(ROOT, 'data', 'serie-a')
+    if not os.path.exists(os.path.join(base, 'fixtures.csv')):
+        pytest.skip('serie a data not downloaded yet')
+    fixtures = pd.read_csv(os.path.join(base, 'fixtures.csv'))
+    results = pd.read_csv(os.path.join(base, 'matches.csv'), low_memory=False)
+    season = int(results['season'].max())
+    current = fixtures[fixtures['season'] == season]
+    assert schedule.schedule_problems(current) == []
+    played = results[(results['division'] == 'Serie A') & (results['season'] == season)]
+    listed = set(current['home_team_name']) | set(current['away_team_name'])
+    assert set(played['home_team_name']) | set(played['away_team_name']) <= listed
 

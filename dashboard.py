@@ -1,8 +1,10 @@
 import html
 import os
 import re
+from leagues import LEAGUE, LEAGUES
 
-SITE_URL = "https://hle0110.github.io/EPLcast/"
+BASE_URL = "https://hle0110.github.io/EPLcast/"
+SITE_URL = BASE_URL + (LEAGUE['folder'] + "/" if LEAGUE['folder'] else "")
 SITE_NAME = "EPLcast"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
            "%3Crect width='32' height='32' rx='7' fill='%23171a21'/%3E"
@@ -108,11 +110,18 @@ def club_link(team, prefix=''):
     return f'<a href="{prefix}clubs/{club_slug(team)}.html">{html.escape(str(team))}</a>'
 
 
+def league_links(league=LEAGUE):
+    up = '../' if league['folder'] else ''
+    return [(up + (other['folder'] + '/' if other['folder'] else '') + 'index.html', other['name'])
+            for key, other in LEAGUES.items() if key != league['key']]
+
+
 def nav_bar(current, prefix=''):
     links = []
     for path, label in NAV_ITEMS:
         css = ' class="on"' if path == current else ''
         links.append(f'<a{css} href="{prefix}{path}">{label}</a>')
+    links.extend(f'<a href="{prefix}{path}">{label}</a>' for path, label in league_links())
     return f'<nav class="nav">{"".join(links)}</nav>'
 
 
@@ -133,11 +142,11 @@ def page_shell(title, description, body, current, prefix=''):
 <meta property="og:title" content="{safe_title}">
 <meta property="og:description" content="{safe_description}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}og-image.png">
+<meta property="og:image" content="{BASE_URL}og-image.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE_URL}og-image.png">
+<meta name="twitter:image" content="{BASE_URL}og-image.png">
 <link rel="icon" href="{FAVICON}">
 <meta name="twitter:title" content="{safe_title}">
 <meta name="twitter:description" content="{safe_description}">
@@ -542,10 +551,10 @@ def build_page(projection, headline_season, meta):
             'Projected points are the average across every simulation.')
     label = _season_label(headline_season)
     leader = projection[projection['Season'] == headline_season].sort_values('TitleProb', ascending=False).iloc[0]
-    description = (f"{label} Premier League projection: {leader['Team']} {leader['TitleProb'] * 100:.0f}% to win the title. "
+    description = (f"{label} {LEAGUE['name']} projection: {leader['Team']} {leader['TitleProb'] * 100:.0f}% to win the title. "
                    f"Every remaining fixture simulated {meta['simulations']:,} times.")
 
-    body = f"""<h1>{label} projected table</h1>
+    body = f"""<h1>{LEAGUE['heading_prefix']}{label} projected table</h1>
 <p class="sub">{html.escape(meta['status_line'])}</p>
 
 <div class="cards">
@@ -569,7 +578,7 @@ not certainties, and they change after every round as real results come in.</p>
 {heatmap_html}
 
 {future_html}"""
-    return page_shell(f"EPLcast - {label} projection", description, body, 'index.html')
+    return page_shell(f"{LEAGUE['title_prefix']} - {label} projection", description, body, 'index.html')
 
 
 def write_dashboard(projection, headline_season, meta, path):

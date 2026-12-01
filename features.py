@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+from leagues import LEAGUE
 
 BASE_ELO = 1500.0
 ELO_K = 24.0
@@ -7,7 +8,7 @@ HOME_ADVANTAGE = 60.0
 ELO_MARGIN_MULTIPLIER = 0.35
 TIER_ADJUSTMENT = 330.0
 FORM_WINDOW = 9
-TOP_DIVISION = 'Premier League'
+TOP_DIVISION = LEAGUE['name']
 
 STAT_PAIRS = [
     ('home_team_score', 'away_team_score', 'gf', 'ga', 1.35),

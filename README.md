@@ -1,8 +1,8 @@
 # EPLcast
 
-Premier League match prediction and season projection.
+Premier League and Serie A match prediction and season projection.
 
-**[Live table](https://hle0110.github.io/EPLcast/)**, updated automatically twice a week.
+**[Premier League](https://hle0110.github.io/EPLcast/)** and **[Serie A](https://hle0110.github.io/EPLcast/serie-a/)**, updated automatically twice a week.
 
 ## What it does
 
@@ -19,6 +19,17 @@ The site has five sections:
 The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`.
 
 The model is trained on every match in the top four English divisions since the 2021/22 season, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first Premier League season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
+
+## Leagues
+
+Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; Serie A uses `data/serie-a/`, `predictions/serie-a/` and `docs/serie-a/`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE=serie-a` to run the same commands for Serie A:
+
+```bash
+EPLCAST_LEAGUE=serie-a python update_data.py
+EPLCAST_LEAGUE=serie-a python main.py
+```
+
+Serie A is ranked by points, then head-to-head points and goal difference, goal difference and goals scored, with a play-off for first place or between 17th and 18th ([FIGC notice 244/A, 2026-27](https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf)). Play-offs are estimated from the match model, and the exception for clubs in a European final is not modelled. Points deductions are not modelled. The model settings were tuned on English data. If the Serie A update fails, the Premier League still publishes, Serie A keeps its last good build and the run is marked failed.
 
 ## Accuracy
 

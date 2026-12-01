@@ -7,21 +7,17 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from team_name_map import canonical_name
+from leagues import LEAGUE, league_path
 from schedule import update_schedule
 
-DATA_PATH = "data/matches.csv"
+DATA_PATH = league_path("data", LEAGUE, "matches.csv")
 FIRST_SEASON = 2017
 FETCH_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 10
 STATUS_UPDATED = 0
 STATUS_UNCHANGED = 1
 STATUS_SOURCE_ERROR = 2
-DIVISIONS = {
-    'E0': ('Premier League', 1),
-    'E1': ('Championship', 2),
-    'E2': ('League One', 3),
-    'E3': ('League Two', 4),
-}
+DIVISIONS = LEAGUE['divisions']
 COLUMNS = [
     'key_id', 'season_id', 'season', 'tier', 'division', 'match_id', 'match_name',
     'match_date', 'home_team_id', 'home_team_name', 'away_team_id', 'away_team_name',
@@ -59,6 +55,12 @@ def result_of(hg, ag):
         return 'away team win'
     return 'draw'
 
+def read_source(url):
+    try:
+        return pd.read_csv(url)
+    except UnicodeDecodeError:
+        return pd.read_csv(url, encoding='latin-1')
+
 def fetch_division(div_code, season_year, quiet=False):
     url = f"https://www.football-data.co.uk/mmz4281/{season_code(season_year)}/{div_code}.csv"
     label = f"{season_year}-{str(season_year + 1)[-2:]}"
@@ -66,7 +68,7 @@ def fetch_division(div_code, season_year, quiet=False):
     last_error = None
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
-            raw = pd.read_csv(url)
+            raw = read_source(url)
             break
         except urllib.error.HTTPError as exc:
             if exc.code == 404:

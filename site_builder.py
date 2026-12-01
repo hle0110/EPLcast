@@ -7,11 +7,13 @@ import numpy as np
 import pandas as pd
 from dashboard import (build_page, page_shell, club_link, club_slug, _pct, _season_label, _format_date,
                        _form_cell, track_record_section, LINE_COLOURS, SITE_URL)
+from insights import PREDICTION_LOG_PATH
+from leagues import LEAGUE
 
 try:
     from zoneinfo import ZoneInfo
-    LOCAL_ZONE = ZoneInfo('Europe/London')
-    LOCAL_LABEL = 'UK time'
+    LOCAL_ZONE = ZoneInfo(LEAGUE['timezone'])
+    LOCAL_LABEL = LEAGUE['time_label']
 except Exception:
     LOCAL_ZONE = None
     LOCAL_LABEL = 'UTC'
@@ -80,10 +82,10 @@ def build_matches_page(meta):
     body = (f'<h1>{heading}</h1><p class="sub">Match probabilities from the current model, and what each result '
             f'would mean for the season.</p>{table}<h2>Live track record</h2>{_live_summary(meta.get("live_score"))}'
             f'<p class="legend">Every prediction is saved before kick-off in '
-            f'<a href="https://github.com/hle0110/EPLcast/blob/main/predictions/match_predictions.csv">match_predictions.csv</a> '
+            f'<a href="https://github.com/hle0110/EPLcast/blob/main/{PREDICTION_LOG_PATH}">match_predictions.csv</a> '
             f'and committed to the public repository, so each one has a dated history.</p>')
-    description = 'Premier League match predictions for the next round, with what each result means for the title, top four and relegation.'
-    return page_shell('EPLcast - next round predictions', description, body, 'matches.html')
+    description = f'{LEAGUE["name"]} match predictions for the next round, with what each result means for the title, top four and relegation.'
+    return page_shell(f'{LEAGUE["title_prefix"]} - next round predictions', description, body, 'matches.html')
 
 
 def _number(value, digits=3):
@@ -98,7 +100,7 @@ def build_accuracy_page(meta):
     metrics = meta.get('metrics')
     if not metrics:
         body = '<h1>Accuracy</h1><p class="muted">Not enough completed seasons to evaluate yet.</p>'
-        return page_shell('EPLcast - accuracy', 'How accurate EPLcast is.', body, 'accuracy.html')
+        return page_shell(f'{LEAGUE["title_prefix"]} - accuracy', 'How accurate EPLcast is.', body, 'accuracy.html')
     cards = (f'<div class="cards"><div class="card"><div class="label">Model accuracy</div><div class="value">{_percent(metrics["accuracy"])}</div></div>'
              f'<div class="card"><div class="label">Bookmakers</div><div class="value">{_percent(metrics.get("book_accuracy"))}</div></div>'
              f'<div class="card"><div class="label">Always home win</div><div class="value">{_percent(metrics["baseline"])}</div></div>'
@@ -128,28 +130,28 @@ def build_accuracy_page(meta):
             f'and punishes confident misses; lower is better, and guessing a third for everything scores 1.099. Bookmaker figures '
             f'use the average closing odds with the margin removed. They are the benchmark, not a target the model is tuned to.</p>'
             f'{calibration}{track_record_section(meta.get("live_score"), meta.get("live_records") or [], meta.get("live_cumulative") or [], recent_rounds=0, gap=meta.get("live_gap"))}')
-    description = f'EPLcast accuracy: {_percent(metrics["accuracy"])} over {metrics["matches"]:,} held-out Premier League matches, compared with bookmakers.'
-    return page_shell('EPLcast - accuracy', description, body, 'accuracy.html')
+    description = f'EPLcast accuracy: {_percent(metrics["accuracy"])} over {metrics["matches"]:,} held-out {LEAGUE["name"]} matches, compared with bookmakers.'
+    return page_shell(f'{LEAGUE["title_prefix"]} - accuracy', description, body, 'accuracy.html')
 
 
 def build_methodology_page(meta):
     metrics = meta.get('metrics') or {}
     accuracy = _percent(metrics.get('accuracy'))
+    rules = f' {LEAGUE["rules_note"]}' if LEAGUE['rules_note'] else ''
     body = f"""<h1>How it works</h1>
 <div class="prose">
 <h2>Data</h2>
-<p>Results, shots on target and closing odds for the top four English divisions come from football-data.co.uk, and fixture
-dates from fixturedownload.com. Seasons from 2017-18 to 2020-21 only warm up the ratings; the model learns from 2021-22 onward.</p>
+<p>Results, shots on target and closing odds for the {LEAGUE['data_note'][0]} come from football-data.co.uk, and fixture
+dates from fixturedownload.com. {LEAGUE['data_note'][1]}</p>
 <h2>The match model</h2>
 <p>A multinomial logistic regression gives the probability of a home win, draw and away win from fifteen inputs: the gap in
 Elo rating, each club's average points, goals and shots on target over its last nine matches, the division each club played
-in last season, and whether a club is in its first Premier League season after promotion. Promoted clubs had been overrated
-by about 0.16 points a game before that last input was added. The draw probability is then scaled by a factor fitted only on
+in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']} The draw probability is then scaled by a factor fitted only on
 earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order {meta['simulations']:,} times. Each
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
-reality. Title, top four and relegation chances are the share of simulations in which each happens.</p>
+reality. Title, top four and relegation chances are the share of simulations in which each happens.{rules}</p>
 <h2>How good is it</h2>
 <p>Over held-out seasons the model picks the right result {accuracy} of the time. Bookmakers manage a little more, because
 they also see injuries, line-ups and team news. Three-way football results are hard to predict: published models rarely clear
@@ -163,7 +165,7 @@ the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
 <p>The site rebuilds itself every Tuesday and Friday. Code and data are open at
 <a href="https://github.com/hle0110/EPLcast">github.com/hle0110/EPLcast</a>.</p>
 </div>"""
-    return page_shell('EPLcast - how it works', 'How EPLcast predicts Premier League matches and simulates the season.', body, 'methodology.html')
+    return page_shell(f'{LEAGUE["title_prefix"]} - how it works', f'How EPLcast predicts {LEAGUE["name"]} matches and simulates the season.', body, 'methodology.html')
 
 
 def _elo_chart(frame):
@@ -201,7 +203,7 @@ def _elo_chart(frame):
     parts.append('</svg>')
     return ('<h2>Elo rating</h2><div class="chart">' + ''.join(parts) + '</div>'
             '<p class="legend">Rating before each match since the start of last season, in all competitions in the data. '
-            'Ratings from a lower division are not directly comparable with Premier League ones.</p>')
+            f'Ratings from a lower division are not directly comparable with {LEAGUE["name"]} ones.</p>')
 
 
 def _position_bars(positions):
@@ -265,7 +267,7 @@ def _scenarios_block(team, scenarios, remaining):
         line = (f'<p>The club they need to finish above typically ends on {_points(entry["line_median"])}, and on '
                 f'{_points(entry["line_p90"])} or fewer in 9 of 10 simulations. That means about '
                 f'{_points(entry["needed_median"])} more from {entry["games"]} games, or {_points(entry["needed_p90"])} to be safe '
-                'in most simulations. Ties go to goal difference.</p>')
+                f'in most simulations. {LEAGUE["ties_note"]}</p>')
         record = ''
         if entry.get('record'):
             w, d, l = entry['record']
@@ -332,7 +334,7 @@ def build_club_page(team, record, standing, detail, form, season):
             f'{_position_bars(detail.get("positions"))}{scenarios_html}{_elo_chart(detail.get("elo"))}{recent}{fixtures}')
     description = (f'{team} {_season_label(season)}: projected {record["Points"]:.0f} points, '
                    f'title {_pct(record["TitleProb"])}, top four {_pct(record["Top4Prob"])}, relegation {_pct(record["RelegationProb"])}.')
-    return page_shell(f'EPLcast - {team}', description, body, f'clubs/{club_slug(team)}.html', '../')
+    return page_shell(f'{LEAGUE["title_prefix"]} - {team}', description, body, f'clubs/{club_slug(team)}.html', '../')
 
 
 def build_clubs_index(headline, season):
@@ -343,7 +345,7 @@ def build_clubs_index(headline, season):
     body = (f'<h1>Clubs</h1><p class="sub">{_season_label(season)}, ordered by projected finish.</p>'
             '<div class="scroll"><table><thead><tr><th class="rank"></th><th class="team">Club</th><th>Proj</th><th>Title</th><th>Top 4</th>'
             f'<th>Rel</th></tr></thead><tbody>{rows}</tbody></table></div>')
-    return page_shell('EPLcast - clubs', f'Every Premier League club\'s {_season_label(season)} projection.', body, 'clubs/index.html', '../')
+    return page_shell(f'{LEAGUE["title_prefix"]} - clubs', f'Every {LEAGUE["name"]} club\'s {_season_label(season)} projection.', body, 'clubs/index.html', '../')
 
 
 def _clean(value):
@@ -392,9 +394,9 @@ def api_payloads(projection, season, meta):
 
 
 def build_not_found_page():
-    body = ('<h1>Page not found</h1><p class="sub">That page does not exist, or a club has left the Premier League.</p>'
+    body = (f'<h1>Page not found</h1><p class="sub">That page does not exist, or a club has left the {LEAGUE["name"]}.</p>'
             f'<p><a href="{SITE_URL}">Go to the projected table</a></p>')
-    return page_shell('EPLcast - page not found', 'Page not found.', body, '404.html', SITE_URL)
+    return page_shell(f'{LEAGUE["title_prefix"]} - page not found', 'Page not found.', body, '404.html', SITE_URL)
 
 
 def build_sitemap(pages):
