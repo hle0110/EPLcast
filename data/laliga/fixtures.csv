@@ -1,0 +1,381 @@
+season,round,kickoff_utc,home_team_name,away_team_name
+2026,1,2026-08-15 17:30,Alavés,Getafe
+2026,1,2026-08-15 19:30,Sevilla,Rayo Vallecano
+2026,1,2026-08-16 15:00,Racing Santander,Villarreal
+2026,1,2026-08-16 17:00,Espanyol,Levante
+2026,1,2026-08-17 19:00,Deportivo La Coruña,Elche
+2026,1,2026-08-19 19:00,Atlético Madrid,Málaga
+2026,2,2026-08-20 19:00,Rayo Vallecano,Alavés
+2026,2,2026-08-21 19:00,Real Betis,Real Sociedad
+2026,2,2026-08-22 15:00,Athletic Club,Sevilla
+2026,2,2026-08-22 17:30,Valencia,Celta Vigo
+2026,2,2026-08-22 19:30,Espanyol,Real Madrid
+2026,2,2026-08-23 15:00,Atlético Madrid,Villarreal
+2026,2,2026-08-23 17:30,Getafe,Racing Santander
+2026,2,2026-08-23 19:30,Elche,Barcelona
+2026,2,2026-08-24 17:30,Osasuna,Levante
+2026,2,2026-08-24 19:30,Málaga,Deportivo La Coruña
+2026,1,2026-08-25 19:00,Valencia,Real Betis
+2026,1,2026-08-26 19:00,Real Madrid,Real Sociedad
+2026,1,2026-08-27 18:30,Celta Vigo,Osasuna
+2026,1,2026-08-27 19:00,Barcelona,Athletic Club
+2026,3,2026-08-28 17:00,Racing Santander,Elche
+2026,3,2026-08-28 19:30,Alavés,Villarreal
+2026,3,2026-08-29 15:00,Levante,Real Betis
+2026,3,2026-08-29 17:00,Real Sociedad,Espanyol
+2026,3,2026-08-29 19:30,Sevilla,Atlético Madrid
+2026,3,2026-08-30 15:00,Real Madrid,Málaga
+2026,3,2026-08-30 17:30,Deportivo La Coruña,Valencia
+2026,3,2026-08-30 19:30,Celta Vigo,Athletic Club
+2026,3,2026-08-31 17:30,Osasuna,Getafe
+2026,3,2026-08-31 19:30,Barcelona,Rayo Vallecano
+2026,6,2026-09-03 19:00,Real Sociedad,Celta Vigo
+2026,4,2026-09-04 19:00,Real Betis,Real Madrid
+2026,4,2026-09-05 14:15,Athletic Club,Atlético Madrid
+2026,4,2026-09-05 16:30,Rayo Vallecano,Racing Santander
+2026,4,2026-09-05 19:00,Villarreal,Deportivo La Coruña
+2026,4,2026-09-06 14:15,Valencia,Barcelona
+2026,4,2026-09-06 16:30,Alavés,Osasuna
+2026,4,2026-09-06 16:30,Málaga,Levante
+2026,4,2026-09-06 19:00,Espanyol,Sevilla
+2026,4,2026-09-07 17:00,Getafe,Celta Vigo
+2026,4,2026-09-07 19:30,Elche,Real Sociedad
+2026,5,2026-09-11 19:00,Sevilla,Valencia
+2026,5,2026-09-12 12:00,Racing Santander,Alavés
+2026,5,2026-09-12 14:15,Osasuna,Espanyol
+2026,5,2026-09-12 16:30,Athletic Club,Elche
+2026,5,2026-09-12 19:00,Real Madrid,Rayo Vallecano
+2026,5,2026-09-13 12:00,Celta Vigo,Málaga
+2026,5,2026-09-13 14:15,Levante,Barcelona
+2026,5,2026-09-13 16:30,Getafe,Deportivo La Coruña
+2026,5,2026-09-13 19:00,Real Sociedad,Atlético Madrid
+2026,5,2026-09-14 19:00,Villarreal,Real Betis
+2026,6,2026-09-15 17:00,Rayo Vallecano,Espanyol
+2026,6,2026-09-15 18:00,Alavés,Valencia
+2026,6,2026-09-15 19:30,Elche,Real Madrid
+2026,6,2026-09-16 17:00,Atlético Madrid,Osasuna
+2026,6,2026-09-16 17:00,Deportivo La Coruña,Sevilla
+2026,6,2026-09-16 19:30,Barcelona,Racing Santander
+2026,6,2026-09-17 17:00,Real Betis,Getafe
+2026,6,2026-09-17 19:30,Málaga,Villarreal
+2026,7,2026-09-18 19:00,Espanyol,Elche
+2026,7,2026-09-19 12:00,Osasuna,Rayo Vallecano
+2026,7,2026-09-19 14:15,Athletic Club,Alavés
+2026,7,2026-09-19 16:30,Celta Vigo,Racing Santander
+2026,7,2026-09-19 19:00,Sevilla,Barcelona
+2026,7,2026-09-20 12:00,Getafe,Málaga
+2026,7,2026-09-20 14:15,Atlético Madrid,Real Madrid
+2026,7,2026-09-20 16:30,Deportivo La Coruña,Real Betis
+2026,7,2026-09-20 16:30,Villarreal,Levante
+2026,7,2026-09-20 19:00,Valencia,Real Sociedad
+2026,8,2026-10-09 19:00,Málaga,Espanyol
+2026,8,2026-10-10 14:15,Alavés,Atlético Madrid
+2026,8,2026-10-10 16:30,Barcelona,Getafe
+2026,8,2026-10-10 19:00,Real Madrid,Villarreal
+2026,8,2026-10-11 12:00,Elche,Celta Vigo
+2026,8,2026-10-11 14:15,Real Sociedad,Deportivo La Coruña
+2026,8,2026-10-11 16:30,Real Betis,Osasuna
+2026,8,2026-10-11 19:00,Racing Santander,Valencia
+2026,8,2026-10-12 19:00,Levante,Sevilla
+2026,9,2026-10-16 19:00,Deportivo La Coruña,Levante
+2026,9,2026-10-17 12:00,Espanyol,Atlético Madrid
+2026,9,2026-10-17 14:15,Villarreal,Elche
+2026,9,2026-10-17 16:30,Real Betis,Barcelona
+2026,9,2026-10-17 19:00,Valencia,Athletic Club
+2026,9,2026-10-18 12:00,Osasuna,Racing Santander
+2026,9,2026-10-18 14:15,Celta Vigo,Alavés
+2026,9,2026-10-18 16:30,Málaga,Real Sociedad
+2026,9,2026-10-18 19:00,Real Madrid,Sevilla
+2026,9,2026-10-19 19:00,Getafe,Rayo Vallecano
+2026,6,2026-10-21 18:00,Levante,Athletic Club
+2026,10,2026-10-23 19:00,Alavés,Málaga
+2026,10,2026-10-24 12:00,Rayo Vallecano,Elche
+2026,10,2026-10-24 14:15,Racing Santander,Espanyol
+2026,10,2026-10-24 16:30,Valencia,Villarreal
+2026,10,2026-10-24 19:00,Atlético Madrid,Deportivo La Coruña
+2026,10,2026-10-25 13:00,Athletic Club,Getafe
+2026,10,2026-10-25 15:15,Celta Vigo,Real Betis
+2026,10,2026-10-25 17:30,Real Sociedad,Levante
+2026,10,2026-10-25 20:00,Barcelona,Real Madrid
+2026,10,2026-10-26 20:00,Sevilla,Osasuna
+2026,11,2026-10-30 20:00,Villarreal,Espanyol
+2026,11,2026-10-31 13:00,Levante,Atlético Madrid
+2026,11,2026-10-31 15:15,Rayo Vallecano,Celta Vigo
+2026,11,2026-10-31 17:30,Real Betis,Málaga
+2026,11,2026-10-31 20:00,Barcelona,Alavés
+2026,11,2026-11-01 13:00,Getafe,Sevilla
+2026,11,2026-11-01 15:15,Racing Santander,Real Madrid
+2026,11,2026-11-01 17:30,Elche,Valencia
+2026,11,2026-11-01 20:00,Athletic Club,Real Sociedad
+2026,11,2026-11-02 20:00,Deportivo La Coruña,Osasuna
+2026,12,2026-11-06 20:00,Sevilla,Alavés
+2026,12,2026-11-07 13:00,Málaga,Racing Santander
+2026,12,2026-11-07 15:15,Espanyol,Deportivo La Coruña
+2026,12,2026-11-07 17:30,Osasuna,Athletic Club
+2026,12,2026-11-07 20:00,Valencia,Real Madrid
+2026,12,2026-11-08 13:00,Elche,Real Betis
+2026,12,2026-11-08 15:15,Real Sociedad,Rayo Vallecano
+2026,12,2026-11-08 17:30,Celta Vigo,Levante
+2026,12,2026-11-08 17:30,Villarreal,Getafe
+2026,12,2026-11-08 20:00,Atlético Madrid,Barcelona
+2026,13,2026-11-20 20:00,Athletic Club,Espanyol
+2026,13,2026-11-21 13:00,Alavés,Deportivo La Coruña
+2026,13,2026-11-21 15:15,Rayo Vallecano,Valencia
+2026,13,2026-11-21 17:30,Sevilla,Real Betis
+2026,13,2026-11-21 20:00,Real Madrid,Celta Vigo
+2026,13,2026-11-22 13:00,Barcelona,Villarreal
+2026,13,2026-11-22 15:15,Racing Santander,Real Sociedad
+2026,13,2026-11-22 17:30,Osasuna,Málaga
+2026,13,2026-11-22 20:00,Getafe,Atlético Madrid
+2026,13,2026-11-23 20:00,Levante,Elche
+2026,14,2026-11-27 20:00,Levante,Racing Santander
+2026,14,2026-11-28 13:00,Real Betis,Rayo Vallecano
+2026,14,2026-11-28 15:15,Málaga,Athletic Club
+2026,14,2026-11-28 17:30,Elche,Atlético Madrid
+2026,14,2026-11-28 20:00,Real Madrid,Alavés
+2026,14,2026-11-29 13:00,Valencia,Osasuna
+2026,14,2026-11-29 15:15,Deportivo La Coruña,Barcelona
+2026,14,2026-11-29 17:30,Celta Vigo,Villarreal
+2026,14,2026-11-29 20:00,Real Sociedad,Sevilla
+2026,14,2026-11-30 20:00,Espanyol,Getafe
+2026,23,2026-12-02 18:00,Real Sociedad,Real Madrid
+2026,23,2026-12-02 20:30,Barcelona,Atlético Madrid
+2026,15,2026-12-04 20:00,Alavés,Espanyol
+2026,15,2026-12-05 13:00,Racing Santander,Deportivo La Coruña
+2026,15,2026-12-05 15:15,Rayo Vallecano,Levante
+2026,15,2026-12-05 17:30,Villarreal,Real Sociedad
+2026,15,2026-12-05 20:00,Barcelona,Celta Vigo
+2026,15,2026-12-06 13:00,Osasuna,Elche
+2026,15,2026-12-06 15:15,Athletic Club,Real Madrid
+2026,15,2026-12-06 17:30,Getafe,Valencia
+2026,15,2026-12-06 20:00,Atlético Madrid,Real Betis
+2026,15,2026-12-07 20:00,Sevilla,Málaga
+2026,8,2026-12-09 19:00,Rayo Vallecano,Athletic Club
+2026,16,2026-12-11 20:00,Elche,Sevilla
+2026,16,2026-12-12 13:00,Levante,Alavés
+2026,16,2026-12-12 15:15,Villarreal,Rayo Vallecano
+2026,16,2026-12-12 17:30,Málaga,Barcelona
+2026,16,2026-12-12 20:00,Real Betis,Racing Santander
+2026,16,2026-12-13 13:00,Atlético Madrid,Valencia
+2026,16,2026-12-13 15:15,Deportivo La Coruña,Athletic Club
+2026,16,2026-12-13 17:30,Real Sociedad,Getafe
+2026,16,2026-12-13 20:00,Real Madrid,Osasuna
+2026,16,2026-12-14 20:00,Espanyol,Celta Vigo
+2026,17,2026-12-20 00:00,Alavés,Elche
+2026,17,2026-12-20 00:00,Athletic Club,Real Betis
+2026,17,2026-12-20 00:00,Barcelona,Real Sociedad
+2026,17,2026-12-20 00:00,Celta Vigo,Atlético Madrid
+2026,17,2026-12-20 00:00,Deportivo La Coruña,Real Madrid
+2026,17,2026-12-20 00:00,Getafe,Levante
+2026,17,2026-12-20 00:00,Osasuna,Villarreal
+2026,17,2026-12-20 00:00,Rayo Vallecano,Málaga
+2026,17,2026-12-20 00:00,Sevilla,Racing Santander
+2026,17,2026-12-20 00:00,Valencia,Espanyol
+2026,18,2027-01-03 00:00,Celta Vigo,Deportivo La Coruña
+2026,18,2027-01-03 00:00,Espanyol,Barcelona
+2026,18,2027-01-03 00:00,Levante,Valencia
+2026,18,2027-01-03 00:00,Málaga,Elche
+2026,18,2027-01-03 00:00,Racing Santander,Athletic Club
+2026,18,2027-01-03 00:00,Rayo Vallecano,Atlético Madrid
+2026,18,2027-01-03 00:00,Real Betis,Alavés
+2026,18,2027-01-03 00:00,Real Madrid,Getafe
+2026,18,2027-01-03 00:00,Real Sociedad,Osasuna
+2026,18,2027-01-03 00:00,Villarreal,Sevilla
+2026,19,2027-01-10 00:00,Alavés,Real Sociedad
+2026,19,2027-01-10 00:00,Athletic Club,Villarreal
+2026,19,2027-01-10 00:00,Atlético Madrid,Racing Santander
+2026,19,2027-01-10 00:00,Deportivo La Coruña,Rayo Vallecano
+2026,19,2027-01-10 00:00,Elche,Getafe
+2026,19,2027-01-10 00:00,Espanyol,Real Betis
+2026,19,2027-01-10 00:00,Osasuna,Barcelona
+2026,19,2027-01-10 00:00,Real Madrid,Levante
+2026,19,2027-01-10 00:00,Sevilla,Celta Vigo
+2026,19,2027-01-10 00:00,Valencia,Málaga
+2026,20,2027-01-17 00:00,Atlético Madrid,Real Sociedad
+2026,20,2027-01-17 00:00,Barcelona,Elche
+2026,20,2027-01-17 00:00,Celta Vigo,Valencia
+2026,20,2027-01-17 00:00,Getafe,Athletic Club
+2026,20,2027-01-17 00:00,Levante,Espanyol
+2026,20,2027-01-17 00:00,Málaga,Real Madrid
+2026,20,2027-01-17 00:00,Racing Santander,Osasuna
+2026,20,2027-01-17 00:00,Rayo Vallecano,Sevilla
+2026,20,2027-01-17 00:00,Real Betis,Deportivo La Coruña
+2026,20,2027-01-17 00:00,Villarreal,Alavés
+2026,21,2027-01-24 00:00,Alavés,Barcelona
+2026,21,2027-01-24 00:00,Athletic Club,Levante
+2026,21,2027-01-24 00:00,Deportivo La Coruña,Atlético Madrid
+2026,21,2027-01-24 00:00,Elche,Rayo Vallecano
+2026,21,2027-01-24 00:00,Espanyol,Villarreal
+2026,21,2027-01-24 00:00,Getafe,Osasuna
+2026,21,2027-01-24 00:00,Racing Santander,Celta Vigo
+2026,21,2027-01-24 00:00,Real Madrid,Real Betis
+2026,21,2027-01-24 00:00,Real Sociedad,Málaga
+2026,21,2027-01-24 00:00,Valencia,Sevilla
+2026,22,2027-01-31 00:00,Atlético Madrid,Espanyol
+2026,22,2027-01-31 00:00,Barcelona,Valencia
+2026,22,2027-01-31 00:00,Celta Vigo,Getafe
+2026,22,2027-01-31 00:00,Levante,Real Sociedad
+2026,22,2027-01-31 00:00,Málaga,Alavés
+2026,22,2027-01-31 00:00,Osasuna,Deportivo La Coruña
+2026,22,2027-01-31 00:00,Rayo Vallecano,Real Madrid
+2026,22,2027-01-31 00:00,Real Betis,Elche
+2026,22,2027-01-31 00:00,Sevilla,Athletic Club
+2026,22,2027-01-31 00:00,Villarreal,Racing Santander
+2026,23,2027-02-07 00:00,Alavés,Celta Vigo
+2026,23,2027-02-07 00:00,Athletic Club,Osasuna
+2026,23,2027-02-07 00:00,Deportivo La Coruña,Málaga
+2026,23,2027-02-07 00:00,Elche,Levante
+2026,23,2027-02-07 00:00,Espanyol,Rayo Vallecano
+2026,23,2027-02-07 00:00,Getafe,Villarreal
+2026,23,2027-02-07 00:00,Real Betis,Sevilla
+2026,23,2027-02-07 00:00,Valencia,Racing Santander
+2026,24,2027-02-14 00:00,Celta Vigo,Rayo Vallecano
+2026,24,2027-02-14 00:00,Elche,Deportivo La Coruña
+2026,24,2027-02-14 00:00,Levante,Málaga
+2026,24,2027-02-14 00:00,Osasuna,Atlético Madrid
+2026,24,2027-02-14 00:00,Racing Santander,Getafe
+2026,24,2027-02-14 00:00,Real Madrid,Athletic Club
+2026,24,2027-02-14 00:00,Real Sociedad,Real Betis
+2026,24,2027-02-14 00:00,Sevilla,Espanyol
+2026,24,2027-02-14 00:00,Valencia,Alavés
+2026,24,2027-02-14 00:00,Villarreal,Barcelona
+2026,25,2027-02-21 00:00,Alavés,Racing Santander
+2026,25,2027-02-21 00:00,Athletic Club,Celta Vigo
+2026,25,2027-02-21 00:00,Atlético Madrid,Elche
+2026,25,2027-02-21 00:00,Barcelona,Levante
+2026,25,2027-02-21 00:00,Deportivo La Coruña,Real Sociedad
+2026,25,2027-02-21 00:00,Espanyol,Osasuna
+2026,25,2027-02-21 00:00,Málaga,Real Betis
+2026,25,2027-02-21 00:00,Rayo Vallecano,Getafe
+2026,25,2027-02-21 00:00,Sevilla,Real Madrid
+2026,25,2027-02-21 00:00,Villarreal,Valencia
+2026,26,2027-02-28 00:00,Athletic Club,Barcelona
+2026,26,2027-02-28 00:00,Celta Vigo,Espanyol
+2026,26,2027-02-28 00:00,Getafe,Alavés
+2026,26,2027-02-28 00:00,Levante,Deportivo La Coruña
+2026,26,2027-02-28 00:00,Málaga,Atlético Madrid
+2026,26,2027-02-28 00:00,Osasuna,Sevilla
+2026,26,2027-02-28 00:00,Racing Santander,Rayo Vallecano
+2026,26,2027-02-28 00:00,Real Betis,Villarreal
+2026,26,2027-02-28 00:00,Real Madrid,Valencia
+2026,26,2027-02-28 00:00,Real Sociedad,Elche
+2026,27,2027-03-07 00:00,Alavés,Athletic Club
+2026,27,2027-03-07 00:00,Atlético Madrid,Celta Vigo
+2026,27,2027-03-07 00:00,Barcelona,Real Betis
+2026,27,2027-03-07 00:00,Deportivo La Coruña,Getafe
+2026,27,2027-03-07 00:00,Elche,Málaga
+2026,27,2027-03-07 00:00,Espanyol,Racing Santander
+2026,27,2027-03-07 00:00,Rayo Vallecano,Osasuna
+2026,27,2027-03-07 00:00,Sevilla,Real Sociedad
+2026,27,2027-03-07 00:00,Valencia,Levante
+2026,27,2027-03-07 00:00,Villarreal,Real Madrid
+2026,28,2027-03-14 00:00,Alavés,Sevilla
+2026,28,2027-03-14 00:00,Athletic Club,Valencia
+2026,28,2027-03-14 00:00,Barcelona,Deportivo La Coruña
+2026,28,2027-03-14 00:00,Elche,Villarreal
+2026,28,2027-03-14 00:00,Getafe,Real Sociedad
+2026,28,2027-03-14 00:00,Málaga,Rayo Vallecano
+2026,28,2027-03-14 00:00,Osasuna,Celta Vigo
+2026,28,2027-03-14 00:00,Racing Santander,Atlético Madrid
+2026,28,2027-03-14 00:00,Real Betis,Levante
+2026,28,2027-03-14 00:00,Real Madrid,Espanyol
+2026,29,2027-03-21 00:00,Atlético Madrid,Getafe
+2026,29,2027-03-21 00:00,Celta Vigo,Real Madrid
+2026,29,2027-03-21 00:00,Espanyol,Athletic Club
+2026,29,2027-03-21 00:00,Levante,Osasuna
+2026,29,2027-03-21 00:00,Racing Santander,Real Betis
+2026,29,2027-03-21 00:00,Rayo Vallecano,Barcelona
+2026,29,2027-03-21 00:00,Real Sociedad,Alavés
+2026,29,2027-03-21 00:00,Sevilla,Elche
+2026,29,2027-03-21 00:00,Valencia,Deportivo La Coruña
+2026,29,2027-03-21 00:00,Villarreal,Málaga
+2026,30,2027-04-04 00:00,Athletic Club,Racing Santander
+2026,30,2027-04-04 00:00,Barcelona,Sevilla
+2026,30,2027-04-04 00:00,Deportivo La Coruña,Villarreal
+2026,30,2027-04-04 00:00,Elche,Alavés
+2026,30,2027-04-04 00:00,Getafe,Espanyol
+2026,30,2027-04-04 00:00,Levante,Rayo Vallecano
+2026,30,2027-04-04 00:00,Málaga,Osasuna
+2026,30,2027-04-04 00:00,Real Betis,Celta Vigo
+2026,30,2027-04-04 00:00,Real Madrid,Atlético Madrid
+2026,30,2027-04-04 00:00,Real Sociedad,Valencia
+2026,31,2027-04-11 00:00,Alavés,Real Betis
+2026,31,2027-04-11 00:00,Atlético Madrid,Levante
+2026,31,2027-04-11 00:00,Celta Vigo,Elche
+2026,31,2027-04-11 00:00,Espanyol,Málaga
+2026,31,2027-04-11 00:00,Osasuna,Real Madrid
+2026,31,2027-04-11 00:00,Racing Santander,Barcelona
+2026,31,2027-04-11 00:00,Rayo Vallecano,Real Sociedad
+2026,31,2027-04-11 00:00,Sevilla,Deportivo La Coruña
+2026,31,2027-04-11 00:00,Valencia,Getafe
+2026,31,2027-04-11 00:00,Villarreal,Athletic Club
+2026,32,2027-04-18 00:00,Alavés,Rayo Vallecano
+2026,32,2027-04-18 00:00,Atlético Madrid,Sevilla
+2026,32,2027-04-18 00:00,Barcelona,Espanyol
+2026,32,2027-04-18 00:00,Deportivo La Coruña,Celta Vigo
+2026,32,2027-04-18 00:00,Elche,Osasuna
+2026,32,2027-04-18 00:00,Getafe,Real Madrid
+2026,32,2027-04-18 00:00,Levante,Villarreal
+2026,32,2027-04-18 00:00,Málaga,Valencia
+2026,32,2027-04-18 00:00,Real Betis,Athletic Club
+2026,32,2027-04-18 00:00,Real Sociedad,Racing Santander
+2026,33,2027-04-21 00:00,Athletic Club,Deportivo La Coruña
+2026,33,2027-04-21 00:00,Celta Vigo,Barcelona
+2026,33,2027-04-21 00:00,Espanyol,Real Sociedad
+2026,33,2027-04-21 00:00,Getafe,Real Betis
+2026,33,2027-04-21 00:00,Osasuna,Alavés
+2026,33,2027-04-21 00:00,Racing Santander,Málaga
+2026,33,2027-04-21 00:00,Real Madrid,Elche
+2026,33,2027-04-21 00:00,Sevilla,Levante
+2026,33,2027-04-21 00:00,Valencia,Rayo Vallecano
+2026,33,2027-04-21 00:00,Villarreal,Atlético Madrid
+2026,34,2027-05-02 00:00,Atlético Madrid,Alavés
+2026,34,2027-05-02 00:00,Barcelona,Osasuna
+2026,34,2027-05-02 00:00,Celta Vigo,Sevilla
+2026,34,2027-05-02 00:00,Deportivo La Coruña,Racing Santander
+2026,34,2027-05-02 00:00,Elche,Espanyol
+2026,34,2027-05-02 00:00,Levante,Real Madrid
+2026,34,2027-05-02 00:00,Málaga,Getafe
+2026,34,2027-05-02 00:00,Rayo Vallecano,Villarreal
+2026,34,2027-05-02 00:00,Real Betis,Valencia
+2026,34,2027-05-02 00:00,Real Sociedad,Athletic Club
+2026,35,2027-05-09 00:00,Alavés,Levante
+2026,35,2027-05-09 00:00,Athletic Club,Málaga
+2026,35,2027-05-09 00:00,Getafe,Elche
+2026,35,2027-05-09 00:00,Osasuna,Real Sociedad
+2026,35,2027-05-09 00:00,Racing Santander,Sevilla
+2026,35,2027-05-09 00:00,Rayo Vallecano,Deportivo La Coruña
+2026,35,2027-05-09 00:00,Real Betis,Espanyol
+2026,35,2027-05-09 00:00,Real Madrid,Barcelona
+2026,35,2027-05-09 00:00,Valencia,Atlético Madrid
+2026,35,2027-05-09 00:00,Villarreal,Celta Vigo
+2026,36,2027-05-16 00:00,Atlético Madrid,Rayo Vallecano
+2026,36,2027-05-16 00:00,Deportivo La Coruña,Alavés
+2026,36,2027-05-16 00:00,Elche,Athletic Club
+2026,36,2027-05-16 00:00,Espanyol,Valencia
+2026,36,2027-05-16 00:00,Levante,Getafe
+2026,36,2027-05-16 00:00,Málaga,Celta Vigo
+2026,36,2027-05-16 00:00,Osasuna,Real Betis
+2026,36,2027-05-16 00:00,Real Madrid,Racing Santander
+2026,36,2027-05-16 00:00,Real Sociedad,Barcelona
+2026,36,2027-05-16 00:00,Sevilla,Villarreal
+2026,37,2027-05-23 00:00,Alavés,Real Madrid
+2026,37,2027-05-23 00:00,Atlético Madrid,Athletic Club
+2026,37,2027-05-23 00:00,Barcelona,Málaga
+2026,37,2027-05-23 00:00,Celta Vigo,Real Sociedad
+2026,37,2027-05-23 00:00,Deportivo La Coruña,Espanyol
+2026,37,2027-05-23 00:00,Racing Santander,Levante
+2026,37,2027-05-23 00:00,Rayo Vallecano,Real Betis
+2026,37,2027-05-23 00:00,Sevilla,Getafe
+2026,37,2027-05-23 00:00,Valencia,Elche
+2026,37,2027-05-23 00:00,Villarreal,Osasuna
+2026,38,2027-05-30 00:00,Athletic Club,Rayo Vallecano
+2026,38,2027-05-30 00:00,Elche,Racing Santander
+2026,38,2027-05-30 00:00,Espanyol,Alavés
+2026,38,2027-05-30 00:00,Getafe,Barcelona
+2026,38,2027-05-30 00:00,Levante,Celta Vigo
+2026,38,2027-05-30 00:00,Málaga,Sevilla
+2026,38,2027-05-30 00:00,Osasuna,Valencia
+2026,38,2027-05-30 00:00,Real Betis,Atlético Madrid
+2026,38,2027-05-30 00:00,Real Madrid,Deportivo La Coruña
+2026,38,2027-05-30 00:00,Real Sociedad,Villarreal
