@@ -1351,3 +1351,54 @@ def test_club_slugs_drop_accents_without_losing_letters():
     assert dashboard.club_slug('Deportivo La Coruña') == 'deportivo-la-coruna'
     assert dashboard.club_slug('Brighton & Hove Albion') == 'brighton-hove-albion'
 
+
+def _schedule_with_a_moved_round():
+    rows = [(15, '2026-12-05 15:00', 'A', 'B'), (15, '2026-12-06 15:00', 'C', 'D'), (15, '2026-12-07 20:00', 'E', 'F'),
+            (23, '2026-12-02 18:00', 'G', 'H'), (23, '2027-02-07 00:00', 'A', 'C'), (23, '2027-02-07 00:00', 'B', 'D'),
+            (23, '2027-02-07 00:00', 'E', 'G'), (16, '2026-12-12 15:00', 'F', 'H')]
+    return _log_schedule(rows)
+
+
+def test_a_match_moved_forward_does_not_replace_the_next_round():
+    now = pd.Timestamp('2026-12-01 09:00', tz='UTC')
+    chosen = insights.upcoming_fixtures(_schedule_with_a_moved_round(), _no_results(), now)
+    assert [(row[1], row[3]) for row in chosen] == [('G', 23), ('A', 15), ('C', 15), ('E', 15)]
+
+
+def test_distant_matches_of_a_moved_round_are_not_logged_early():
+    now = pd.Timestamp('2026-12-01 09:00', tz='UTC')
+    logged = insights.fixtures_to_log(_schedule_with_a_moved_round(), _no_results(), now)
+    assert [row[1] for row in logged] == ['G', 'A', 'C', 'E']
+
+
+def test_the_season_still_ends_when_only_moved_matches_remain():
+    plan = _log_schedule([(1, '2026-08-20 15:00', 'A', 'B'), (1, '2026-08-20 15:00', 'C', 'D'),
+                          (1, '2026-08-20 15:00', 'E', 'F'), (1, '2027-05-30 15:00', 'G', 'H')])
+    now = pd.Timestamp('2027-05-01', tz='UTC')
+    assert [row[1] for row in insights.upcoming_fixtures(plan, _no_results(), now)] == ['G']
+
+
+def test_matches_page_names_the_main_round_and_marks_moved_games():
+    probabilities = np.array([0.3, 0.3, 0.4])
+    upcoming = [{'kickoff': pd.Timestamp(when, tz='UTC'), 'home': home, 'away': away, 'round': number, 'p': probabilities, 'stakes': None}
+                for when, home, away, number in [('2026-12-02 18:00', 'G', 'H', 23), ('2026-12-05 15:00', 'A', 'B', 15),
+                                                 ('2026-12-06 15:00', 'C', 'D', 15)]]
+    page = site_builder.build_matches_page({'upcoming': upcoming, 'live_score': None})
+    assert '<h1>Round 15</h1>' in page
+    assert page.count('Rearranged from round 23') == 1
+
+
+def test_unconfirmed_kick_off_times_are_not_shown_as_a_time():
+    assert site_builder.local_time(pd.Timestamp('2027-02-07 00:00', tz='UTC')) == 'Sun 7 Feb, time TBC'
+    assert 'TBC' not in site_builder.local_time(pd.Timestamp('2026-12-05 15:00', tz='UTC'))
+
+
+def test_track_record_orders_a_moved_match_by_when_it_was_played():
+    def record(number, kickoff):
+        return {'season': 2026, 'round': number, 'kickoff': kickoff, 'home': 'A', 'away': 'B', 'p': [0.3, 0.3, 0.4],
+                'book_p': [0.3, 0.3, 0.4], 'result': 2, 'model_correct': True, 'book_correct': True}
+    records = [record(14, '2026-11-28 15:00'), record(23, '2026-12-02 18:00'), record(15, '2026-12-05 15:00')]
+    cumulative = insights.cumulative_track_record(records)
+    assert [row['round'] for row in cumulative] == [14, 23, 15]
+    assert [row['matches'] for row in cumulative] == [1, 2, 3]
+

@@ -23,6 +23,8 @@ def local_time(timestamp):
     stamp = pd.Timestamp(timestamp)
     if stamp.tzinfo is None:
         stamp = stamp.tz_localize('UTC')
+    if stamp.tz_convert('UTC').strftime('%H:%M') == '00:00':
+        return stamp.tz_convert('UTC').strftime('%a %-d %b, time TBC')
     if LOCAL_ZONE is not None:
         stamp = stamp.tz_convert(LOCAL_ZONE)
     return stamp.strftime('%a %-d %b, %H:%M')
@@ -57,21 +59,28 @@ def _live_summary(live):
     return text + '</p>'
 
 
+def _moved_note(match_round, main_round):
+    return '' if match_round == main_round else f'<div class="stake">Rearranged from round {match_round}</div>'
+
+
 def build_matches_page(meta):
     upcoming = meta.get('upcoming') or []
     if upcoming:
         rows = []
+        rounds = [match['round'] for match in upcoming]
+        main_round = max(rounds, key=rounds.count)
         for match in upcoming:
             p_away, p_draw, p_home = (float(v) for v in match['p'])
             stakes = match.get('stakes') or {}
             rows.append(
                 f'<tr><td class="team">{local_time(match["kickoff"])}</td>'
                 f'<td class="team">{club_link(match["home"])} v {club_link(match["away"])}'
+                f'{_moved_note(match["round"], main_round)}'
                 f'{_probability_bar(p_home, p_draw, p_away)}'
                 f'{_stake_line(match["home"], stakes.get(match["home"]), match["home"], match["away"])}'
                 f'{_stake_line(match["away"], stakes.get(match["away"]), match["home"], match["away"])}</td>'
                 f'<td>{p_home * 100:.0f}%</td><td>{p_draw * 100:.0f}%</td><td>{p_away * 100:.0f}%</td></tr>')
-        heading = f'Round {upcoming[0]["round"]}'
+        heading = f'Round {main_round}'
         table = (f'<div class="scroll"><table><thead><tr><th class="team">Kick-off ({LOCAL_LABEL})</th><th class="team">Match</th>'
                  f'<th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                  f'<p class="legend">Bars show home win, draw and away win. The lines under each match show how the '

@@ -10,6 +10,7 @@ PREDICTION_LOG_PATH = league_path("predictions", LEAGUE, "match_predictions.csv"
 LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_team_name', 'p_home', 'p_draw', 'p_away']
 MIN_STAKE_SAMPLES = 100
 LOG_HORIZON_DAYS = 8
+STRAGGLER_DAYS = 7
 METRICS = [('TitleProb', 'win the title', lambda pos, n: pos == 1),
            ('Top4Prob', 'finish top four', lambda pos, n: pos <= 4),
            ('RelegationProb', 'be relegated', lambda pos, n: pos >= n - 2)]
@@ -45,14 +46,29 @@ def _fixture_tuples(frame):
     return [(row.kickoff_utc, row.home_team_name, row.away_team_name, int(row.round)) for row in frame.itertuples()]
 
 
+def _rearranged(schedule):
+    main_dates = {number: group.sort_values().iloc[len(group) // 2] for number, group in schedule.groupby('round')['kickoff_utc']}
+    usual = pd.to_datetime(schedule['round'].map(main_dates), utc=True)
+    return (pd.to_datetime(schedule['kickoff_utc'], utc=True) - usual).abs() > pd.Timedelta(days=STRAGGLER_DAYS)
+
+
+def _next_matches(schedule, future):
+    moved = _rearranged(schedule).loc[future.index]
+    regular = future[~moved]
+    if len(regular) == 0:
+        return future[future['round'] == future['round'].iloc[0]]
+    chosen = regular[regular['round'] == regular['round'].iloc[0]]
+    extra = future[moved & (future['kickoff_utc'] <= chosen['kickoff_utc'].max())]
+    return pd.concat([chosen, extra]).sort_values(['kickoff_utc', 'home_team_name'], kind='mergesort')
+
+
 def upcoming_fixtures(schedule, season_matches, now):
     if schedule is None:
         return []
     future = _unplayed_future(schedule, season_matches, now)
     if len(future) == 0:
         return []
-    next_round = int(future['round'].iloc[0])
-    return _fixture_tuples(future[future['round'] == next_round])
+    return _fixture_tuples(_next_matches(schedule, future))
 
 
 def fixtures_to_log(schedule, season_matches, now, horizon_days=LOG_HORIZON_DAYS):
@@ -61,9 +77,9 @@ def fixtures_to_log(schedule, season_matches, now, horizon_days=LOG_HORIZON_DAYS
     future = _unplayed_future(schedule, season_matches, now)
     if len(future) == 0:
         return []
-    next_round = int(future['round'].iloc[0])
     soon = future['kickoff_utc'] <= now + pd.Timedelta(days=horizon_days)
-    return _fixture_tuples(future[(future['round'] == next_round) | soon])
+    chosen = future.index.isin(_next_matches(schedule, future).index)
+    return _fixture_tuples(future[chosen | soon])
 
 
 def remaining_for_team(schedule, season_matches, team):
@@ -301,15 +317,23 @@ def _record_loss(probabilities, code):
     return float(-np.log(max(probabilities[code], 1e-15)))
 
 
-def _round_key(record):
+def round_key(record):
     return (record.get('season', 0), record['round'] if record['round'] is not None else 0)
 
 
+def round_end_times(records):
+    ends = {}
+    for record in records:
+        key = round_key(record)
+        ends[key] = max(ends.get(key, ''), record['kickoff'])
+    return ends
+
+
 def cumulative_track_record(records):
-    keys = sorted({_round_key(r) for r in records})
+    ends = round_end_times(records)
     rows = []
-    for key in keys:
-        upto = [r for r in records if _round_key(r) <= key]
+    for key in sorted(ends, key=lambda item: (ends[item], item)):
+        upto = [r for r in records if r['kickoff'] <= ends[key]]
         priced = all(r['book_p'] is not None for r in upto)
         rows.append({
             'season': key[0], 'round': key[1] if key[1] else None, 'matches': len(upto),

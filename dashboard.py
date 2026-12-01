@@ -3,6 +3,7 @@ import os
 import re
 import unicodedata
 from leagues import LEAGUE, LEAGUES
+from insights import round_end_times, round_key
 
 BASE_URL = "https://hle0110.github.io/EPLcast/"
 SITE_URL = BASE_URL + (LEAGUE['folder'] + "/" if LEAGUE['folder'] else "")
@@ -347,7 +348,8 @@ def track_record_table(records):
     if not records:
         return ''
     rows = []
-    for r in sorted(records, key=lambda item: (item.get('season', 0), item['round'] or 0, item['kickoff'], item['home']), reverse=True):
+    ends = round_end_times(records)
+    for r in sorted(records, key=lambda item: (ends[round_key(item)], round_key(item), item['kickoff'], item['home']), reverse=True):
         p_away, p_draw, p_home = r['p']
         book = _outcome_label(r['book_pick'], r['home'], r['away']) if r['book_pick'] is not None else '-'
         rows.append(f'<tr><td class="rank">{r["round"] if r["round"] is not None else "-"}</td>'
@@ -387,9 +389,9 @@ def track_record_section(live, records, cumulative, recent_rounds=2, prefix='', 
              f'<div class="label">since {html.escape(str(live["first"]))}</div></div></div>')
     shown = records
     if recent_rounds:
-        known = sorted({(r.get('season', 0), r['round']) for r in records if r['round'] is not None})
-        latest = set(known[-recent_rounds:])
-        shown = [r for r in records if (r.get('season', 0), r['round']) in latest] or records
+        ends = round_end_times([r for r in records if r['round'] is not None])
+        latest = set(sorted(ends, key=lambda item: (ends[item], item))[-recent_rounds:])
+        shown = [r for r in records if round_key(r) in latest] or records
     more = (f'<p class="legend">Latest {recent_rounds} rounds shown. The full round-by-round record and the long-run backtest are on the '
             f'<a href="{prefix}accuracy.html#track-record">Accuracy page</a>.</p>') if recent_rounds else ''
     return (heading + cards + f'<p class="legend">{LOG_LOSS_NOTE}</p>' + track_record_verdict(live, gap)
