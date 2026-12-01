@@ -61,7 +61,7 @@ tbody tr:last-child td { border-bottom: none; }
 tr.ucl td.finish { color: var(--accent); font-weight: 600; }
 tr.drop td.finish { color: var(--warn); font-weight: 600; }
 .form { display: inline-flex; gap: 3px; }
-.form i { width: 16px; height: 16px; border-radius: 3px; font-style: normal; font-size: 10px; line-height: 16px; text-align: center; color: #0f1115; font-weight: 700; }
+.form i { width: 16px; height: 16px; border-radius: 3px; font-style: normal; font-size: 11px; line-height: 16px; text-align: center; color: #0f1115; font-weight: 700; }
 .form i.W { background: var(--win); }
 .form i.D { background: var(--draw); }
 .form i.L { background: var(--loss); }
@@ -92,7 +92,7 @@ td.team a:hover { text-decoration: underline; }
 .posbar div { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
 .posbar div.mid { background: #60a5fa; }
 .posbar div.low { background: var(--warn); }
-.poslabels { display: flex; gap: 3px; padding: 4px 12px 0; font-size: 10px; color: var(--muted); }
+.poslabels { display: flex; gap: 3px; padding: 4px 12px 0; font-size: 11px; color: var(--muted); }
 .poslabels span { flex: 1; text-align: center; }
 .prose { max-width: 760px; }
 table.track td.team, table.track th { white-space: normal; min-width: 0; }
@@ -116,13 +116,14 @@ dates from fixturedownload.com. Seasons from 2017-18 to 2020-21 only warm up the
 <p>A multinomial logistic regression gives the probability of a home win, draw and away win from fifteen inputs: the gap in
 Elo rating, each club's average points, goals and shots on target over its last nine matches, the division each club played
 in last season, and whether a club is in its first Premier League season after promotion. Promoted clubs had been overrated
-by about 0.16 points a game before that last input was added.</p>
+by about 0.16 points a game before that last input was added. The draw probability is then scaled by a factor fitted only on
+earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order 5,000 times. Each
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
 reality. Title, top four and relegation chances are the share of simulations in which each happens.</p>
 <h2>How good is it</h2>
-<p>Over held-out seasons the model picks the right result 52.9% of the time. Bookmakers manage a little more, because
+<p>Over held-out seasons the model picks the right result 52.7% of the time. Bookmakers manage a little more, because
 they also see injuries, line-ups and team news. Three-way football results are hard to predict: published models rarely clear
 the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
 <h2>What it cannot see</h2>
