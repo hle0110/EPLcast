@@ -74,6 +74,29 @@ jobs:
           git checkout -- data/serie-a docs/serie-a predictions/serie-a
           git clean -fdq data/serie-a docs/serie-a predictions/serie-a
 
+      - name: Update La Liga
+        id: laliga
+        continue-on-error: true
+        env:
+          EPLCAST_LEAGUE: laliga
+        run: |
+          set +e
+          python update_data.py
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "update_data.py failed with exit code $status"
+            exit "$status"
+          fi
+          python pipeline_checks.py
+          python main.py
+
+      - name: Discard a failed La Liga build
+        if: steps.laliga.outcome == 'failure'
+        run: |
+          git checkout -- data/laliga docs/laliga predictions/laliga
+          git clean -fdq data/laliga docs/laliga predictions/laliga
+
       - name: Run tests
         run: |
           pip install pytest==9.1.1
@@ -105,6 +128,12 @@ jobs:
         if: steps.serie_a.outcome == 'failure'
         run: |
           echo "::error::Serie A update failed, its last good build was kept"
+          exit 1
+
+      - name: Report a failed La Liga update
+        if: steps.laliga.outcome == 'failure'
+        run: |
+          echo "::error::La Liga update failed, its last good build was kept"
           exit 1
 
   keepalive:

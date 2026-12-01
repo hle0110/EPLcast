@@ -368,11 +368,13 @@ def pack_rounds(schedules, index, fixture_index=None):
     return home_slots, away_slots, fixture_slots
 
 
-def _table_arrays(n_simulations, start, mutual=None):
+def _table_arrays(n_simulations, start, mutual=None, rule=None):
     table = {key: np.tile(np.asarray(start[key], dtype=int), (n_simulations, 1)) for key in TABLE_KEYS}
     if mutual is not None:
         for key in HEAD_TO_HEAD_KEYS:
             table[key] = np.tile(mutual[key], (n_simulations, 1, 1))
+        if rule == 'spain':
+            table['Restart'] = True
     return table
 
 
@@ -429,7 +431,7 @@ def run_simulations(model, history, current_season, current_teams, elo_ratings,
         played = table_from_results(season_matches, teams)
         start = {key: [played[team][key] for team in teams] for key in TABLE_KEYS}
         mutual = head_to_head_from_results(season_matches, teams) if head_to_head else None
-        table = _table_arrays(n_simulations, start, mutual)
+        table = _table_arrays(n_simulations, start, mutual, head_to_head)
         ordered, unscheduled = ordered_remaining_fixtures(season_matches, teams, schedule)
         fixtures = ordered + unscheduled
         if fixtures:
@@ -439,17 +441,17 @@ def run_simulations(model, history, current_season, current_teams, elo_ratings,
             schedules = [fixed + (group_into_rounds(unscheduled, rng) if unscheduled else []) for _ in range(n_simulations)]
             home_slots, away_slots, fixture_slots = pack_rounds(schedules, index, fixture_index)
             play_rounds(model, home_slots, away_slots, state, current_prev_tier, table, rng, fixture_slots, outcomes)
-        if head_to_head:
+        if head_to_head == 'italy':
             decide_playoffs(model, state, current_prev_tier, table, playoff_rng)
         tables[current_season] = table
 
     for offset in range(n_future_seasons):
         mutual = head_to_head_from_results(season_matches.iloc[0:0], teams) if head_to_head else None
-        table = _table_arrays(n_simulations, {key: [0] * len(teams) for key in TABLE_KEYS}, mutual)
+        table = _table_arrays(n_simulations, {key: [0] * len(teams) for key in TABLE_KEYS}, mutual, head_to_head)
         schedules = [round_robin_schedule(teams, rng) for _ in range(n_simulations)]
         home_slots, away_slots, _ = pack_rounds(schedules, index)
         play_rounds(model, home_slots, away_slots, state, future_prev_tier, table, rng)
-        if head_to_head:
+        if head_to_head == 'italy':
             decide_playoffs(model, state, future_prev_tier, table, playoff_rng)
         tables[current_season + 1 + offset] = table
     return {'tables': tables, 'fixtures': fixtures, 'outcomes': outcomes, 'teams': teams}
@@ -497,7 +499,56 @@ def head_to_head_positions(table):
     return positions
 
 
+def _restart_order(club_ids, mutual, goal_diff, goals_for, lots):
+    if len(club_ids) == 1:
+        return list(club_ids)
+    ids = np.asarray(club_ids)
+    among = np.ix_(ids, ids)
+    meetings = mutual['MutualPlayed'][among]
+    complete = bool(((meetings >= 2) | np.eye(len(ids), dtype=bool)).all())
+    criteria = []
+    if complete:
+        if len(ids) > 2:
+            criteria.append(mutual['MutualPoints'][among].sum(axis=1))
+        criteria.append(mutual['MutualGoalDiff'][among].sum(axis=1))
+    criteria.append(goal_diff[ids])
+    criteria.append(goals_for[ids])
+    for values in criteria:
+        levels = np.unique(values)
+        if len(levels) > 1:
+            ordered = []
+            for level in levels[::-1]:
+                ordered.extend(_restart_order(ids[values == level], mutual, goal_diff, goals_for, lots))
+            return ordered
+    return list(ids[np.argsort(lots[ids], kind='mergesort')])
+
+
+def restart_positions(table):
+    points = table['Points']
+    goals_for = table['GoalsFor']
+    goal_diff = goals_for - table['GoalsAgainst']
+    n_sims, n_teams = points.shape
+    lots = np.random.default_rng(LOT_SEED).random((n_sims, n_teams))
+    order = np.argsort(-points, axis=1, kind='mergesort')
+    ranked = np.take_along_axis(points, order, axis=1)
+    for s in np.nonzero((ranked[:, 1:] == ranked[:, :-1]).any(axis=1))[0]:
+        mutual = {key: table[key][s] for key in HEAD_TO_HEAD_KEYS}
+        start = 0
+        while start < n_teams:
+            end = start + 1
+            while end < n_teams and ranked[s, end] == ranked[s, start]:
+                end += 1
+            if end - start > 1:
+                order[s, start:end] = _restart_order(order[s, start:end], mutual, goal_diff[s], goals_for[s], lots[s])
+            start = end
+    positions = np.zeros((n_sims, n_teams), dtype=int)
+    np.put_along_axis(positions, order, np.broadcast_to(np.arange(1, n_teams + 1), (n_sims, n_teams)), axis=1)
+    return positions
+
+
 def finishing_positions(table):
+    if table.get('Restart'):
+        return restart_positions(table)
     if 'MutualPoints' in table:
         return head_to_head_positions(table)
     points = table['Points']

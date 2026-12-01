@@ -163,6 +163,8 @@ def actual_table(season_matches, teams, head_to_head=LEAGUE['head_to_head']):
         mutual = head_to_head_from_results(season_matches, names)
         arrays = {key: np.array([[played[team][key] for team in names]]) for key in TABLE_KEYS}
         arrays.update({key: mutual[key][None, :, :] for key in mutual})
+        if head_to_head == 'spain':
+            arrays['Restart'] = True
         place = dict(zip(names, finishing_positions(arrays)[0]))
         table = table.assign(order=table['Team'].map(place)).sort_values('order').drop(columns='order').reset_index(drop=True)
     table['Position'] = table.index + 1

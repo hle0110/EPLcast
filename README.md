@@ -1,8 +1,8 @@
 # EPLcast
 
-Premier League and Serie A match prediction and season projection.
+Premier League, Serie A and La Liga match prediction and season projection.
 
-**[Premier League](https://hle0110.github.io/EPLcast/)** and **[Serie A](https://hle0110.github.io/EPLcast/serie-a/)**, updated automatically twice a week.
+**[Premier League](https://hle0110.github.io/EPLcast/)**, **[Serie A](https://hle0110.github.io/EPLcast/serie-a/)** and **[La Liga](https://hle0110.github.io/EPLcast/laliga/)**, updated automatically twice a week.
 
 ## What it does
 
@@ -22,14 +22,18 @@ The model is trained on every match in the top four English divisions since the 
 
 ## Leagues
 
-Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; Serie A uses `data/serie-a/`, `predictions/serie-a/` and `docs/serie-a/`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE=serie-a` to run the same commands for Serie A:
+Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; Serie A and La Liga use `data/<league>/`, `predictions/<league>/` and `docs/<league>/`, where `<league>` is `serie-a` or `laliga`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE` to run the same commands for another league:
 
 ```bash
 EPLCAST_LEAGUE=serie-a python update_data.py
 EPLCAST_LEAGUE=serie-a python main.py
 ```
 
-Serie A is ranked by points, then head-to-head points and goal difference, goal difference and goals scored, with a play-off for first place or between 17th and 18th ([FIGC notice 244/A, 2026-27](https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf)). Play-offs are estimated from the match model, and the exception for clubs in a European final is not modelled. Points deductions are not modelled. The model settings were tuned on English data. If the Serie A update fails, the Premier League still publishes, Serie A keeps its last good build and the run is marked failed.
+Serie A is ranked by points, then head-to-head points and goal difference, goal difference and goals scored, with a play-off for first place or between 17th and 18th ([FIGC notice 244/A, 2026-27](https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf)). Play-offs are estimated from the match model, and the exception for clubs in a European final is not modelled. Points deductions are not modelled. The model settings were tuned on English data. 
+
+La Liga follows [article 29 of the Spanish federation's competition rules](https://rfef.es/sites/default/files/2025-11/20251112_Reglamento_de_Competiciones_2025.pdf): clubs level on points are separated by their meetings, then overall goal difference and goals scored, starting again for any clubs still level. Fair play points and the final play-off are replaced by lots.
+
+If a Serie A or La Liga update fails, the other leagues still publish, the failed one keeps its last good build and the run is marked failed.
 
 ## Accuracy
 

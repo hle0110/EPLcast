@@ -1003,7 +1003,7 @@ def _remaining_fixture_rows(page):
     return [row for row in body.split('<tr>')[1:]]
 
 
-@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a')])
+@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga')])
 def test_generated_club_pages_have_scenarios_and_fixture_probabilities(site):
     import glob
     import re
@@ -1170,7 +1170,7 @@ def _mini_results(rows):
     return pd.DataFrame(rows, columns=['home_team_name', 'away_team_name', 'home_team_score', 'away_team_score'])
 
 
-def _ranked(rows, teams, head_to_head=True):
+def _ranked(rows, teams, head_to_head='italy'):
     return list(main.actual_table(_mini_results(rows), teams, head_to_head=head_to_head)['Team'])
 
 
@@ -1182,7 +1182,7 @@ def test_head_to_head_beats_goal_difference_once_both_games_are_played():
 
 def test_goal_difference_ranks_clubs_until_both_games_are_played():
     rows = [('A', 'B', 1, 0), ('B', 'C', 9, 0), ('C', 'A', 0, 0), ('C', 'B', 0, 0), ('A', 'C', 0, 1)]
-    table = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head=True)
+    table = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head='italy')
     level = table[table['Team'].isin(['A', 'B'])]
     assert level['Points'].nunique() == 1
     assert list(level['Team']) == ['B', 'A']
@@ -1251,7 +1251,7 @@ def test_head_to_head_simulation_records_every_meeting(engineered):
     history = engineered[engineered['season'] < season]
     _, ratings = features.compute_elo(history)
     results = simulate.run_simulations(_FixedModel(), history, season - 1, teams, ratings, n_future_seasons=1,
-                                       n_simulations=40, project_current=True, head_to_head=True)
+                                       n_simulations=40, project_current=True, head_to_head='italy')
     for table in results['tables'].values():
         assert (table['MutualPlayed'].sum(axis=2) == 38).all()
         assert (table['MutualPoints'].sum(axis=2) == table['Points']).all()
@@ -1262,16 +1262,92 @@ def test_head_to_head_simulation_records_every_meeting(engineered):
         assert group['RelegationProb'].sum() == pytest.approx(3.0)
 
 
-def test_saved_serie_a_fixture_list_is_complete_and_matches_the_results():
-    base = os.path.join(ROOT, 'data', 'serie-a')
+@pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga')])
+def test_saved_league_fixture_list_is_complete_and_matches_the_results(folder, top):
+    base = os.path.join(ROOT, 'data', folder)
     if not os.path.exists(os.path.join(base, 'fixtures.csv')):
-        pytest.skip('serie a data not downloaded yet')
+        pytest.skip('league data not downloaded yet')
     fixtures = pd.read_csv(os.path.join(base, 'fixtures.csv'))
     results = pd.read_csv(os.path.join(base, 'matches.csv'), low_memory=False)
     season = int(results['season'].max())
     current = fixtures[fixtures['season'] == season]
     assert schedule.schedule_problems(current) == []
-    played = results[(results['division'] == 'Serie A') & (results['season'] == season)]
+    played = results[(results['division'] == top) & (results['season'] == season)]
     listed = set(current['home_team_name']) | set(current['away_team_name'])
     assert set(played['home_team_name']) | set(played['away_team_name']) <= listed
+
+
+def test_two_clubs_level_in_spain_are_split_by_their_meetings_first():
+    rows = [('A', 'B', 1, 0), ('B', 'A', 0, 0), ('B', 'C', 9, 0), ('C', 'A', 1, 0)]
+    assert _ranked(rows, ['A', 'B', 'C'], head_to_head=False)[:2] == ['B', 'A']
+    assert _ranked(rows, ['A', 'B', 'C'], head_to_head='spain')[:2] == ['A', 'B']
+
+
+def _three_level_clubs():
+    rows = [('A', 'B', 3, 0), ('B', 'A', 1, 0), ('A', 'C', 0, 1), ('C', 'A', 0, 2),
+            ('B', 'C', 1, 0), ('C', 'B', 4, 0), ('A', 'D', 0, 0), ('B', 'D', 0, 0), ('C', 'D', 0, 0)]
+    return rows, ['A', 'B', 'C', 'D']
+
+
+def test_spain_splits_three_level_clubs_by_goal_difference_in_their_meetings():
+    rows, teams = _three_level_clubs()
+    table = main.actual_table(_mini_results(rows), teams, head_to_head='spain')
+    assert table['Points'].tolist() == [7, 7, 7, 3]
+    assert table['Team'].tolist() == ['A', 'C', 'B', 'D']
+
+
+def test_restart_rule_differs_from_a_single_mini_table():
+    teams = [f'T{i}' for i in range(20)]
+    points = np.array([[10, 10, 10] + list(range(9, -8, -1))])
+    table = {key: np.zeros((1, 20), dtype=int) for key in simulate.TABLE_KEYS}
+    table['Points'] = points
+    table['GoalsFor'] = np.array([[5, 9, 1] + [0] * 17])
+    for key in simulate.HEAD_TO_HEAD_KEYS:
+        table[key] = np.zeros((1, 20, 20), dtype=int)
+    table['MutualPlayed'][0, :3, :3] = 2
+    table['MutualPoints'][0, 0, 1:3] = [3, 3]
+    table['MutualPoints'][0, 1, [0, 2]] = [3, 3]
+    table['MutualPoints'][0, 2, [0, 1]] = [1, 1]
+    table['MutualGoalDiff'][0, 1, 0] = -2
+    table['MutualGoalDiff'][0, 0, 1] = 2
+    table['MutualGoalDiff'][0, 1, 2] = 5
+    table['MutualGoalDiff'][0, 2, 1] = -5
+    table['Restart'] = True
+    restarted = simulate.finishing_positions(table)[0, :3]
+    assert list(restarted) == [1, 2, 3]
+    table.pop('Restart')
+    single = simulate.finishing_positions(table)[0, :3]
+    assert list(single) == [2, 1, 3]
+    assert len(teams) == 20
+
+
+def test_spanish_simulation_ranks_every_season_without_playoffs(engineered):
+    season = int(engineered['season'].max())
+    top = engineered[(engineered['division'] == 'Premier League') & (engineered['season'] == season - 1)]
+    teams = sorted(set(top['home_team_name']))
+    history = engineered[engineered['season'] < season]
+    _, ratings = features.compute_elo(history)
+    results = simulate.run_simulations(_FixedModel(), history, season - 1, teams, ratings, n_future_seasons=1,
+                                       n_simulations=40, project_current=True, head_to_head='spain')
+    for table in results['tables'].values():
+        assert table['Restart'] is True and 'TitleSwap' not in table
+        positions = simulate.finishing_positions(table)
+        assert all(sorted(row) == list(range(1, 21)) for row in positions)
+        ordered = np.take_along_axis(table['Points'], np.argsort(positions, axis=1), axis=1)
+        assert (np.diff(ordered, axis=1) <= 0).all()
+
+
+def test_la_liga_settings_map_both_sources_to_one_name():
+    league = leagues.LEAGUES['laliga']
+    assert league['names']['Ath Bilbao'] == league['aliases']['Athletic Club']
+    assert league['names']['Santander'] == league['aliases']['R. Racing Club']
+    assert league['names']['Leonesa'] == 'Cultural Leonesa'
+    targets = set(league['aliases'].values())
+    assert len(targets) == len(league['aliases'])
+
+
+def test_club_slugs_drop_accents_without_losing_letters():
+    assert dashboard.club_slug('Atlético Madrid') == 'atletico-madrid'
+    assert dashboard.club_slug('Deportivo La Coruña') == 'deportivo-la-coruna'
+    assert dashboard.club_slug('Brighton & Hove Albion') == 'brighton-hove-albion'
 

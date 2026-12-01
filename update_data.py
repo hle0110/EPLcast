@@ -55,6 +55,9 @@ def result_of(hg, ag):
         return 'away team win'
     return 'draw'
 
+def source_name(name):
+    return LEAGUE['names'].get(name, canonical_name(name))
+
 def read_source(url):
     try:
         return pd.read_csv(url)
@@ -93,8 +96,8 @@ def fetch_division(div_code, season_year, quiet=False):
     division, tier = DIVISIONS[div_code]
     rows = []
     for i, r in raw.iterrows():
-        home = canonical_name(r['HomeTeam'])
-        away = canonical_name(r['AwayTeam'])
+        home = source_name(r['HomeTeam'])
+        away = source_name(r['AwayTeam'])
         hg, ag = int(r['FTHG']), int(r['FTAG'])
         res = result_of(hg, ag)
         row = {

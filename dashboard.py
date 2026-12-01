@@ -1,6 +1,7 @@
 import html
 import os
 import re
+import unicodedata
 from leagues import LEAGUE, LEAGUES
 
 BASE_URL = "https://hle0110.github.io/EPLcast/"
@@ -103,7 +104,8 @@ NAV_ITEMS = [('index.html', 'Table'), ('matches.html', 'Matches'), ('clubs/index
 
 
 def club_slug(team):
-    return re.sub(r'[^a-z0-9]+', '-', str(team).lower()).strip('-')
+    plain = unicodedata.normalize('NFKD', str(team)).encode('ascii', 'ignore').decode('ascii')
+    return re.sub(r'[^a-z0-9]+', '-', plain.lower()).strip('-')
 
 
 def club_link(team, prefix=''):
