@@ -7,6 +7,7 @@ from simulate import finishing_positions, OUTCOME_ORDER
 PREDICTION_LOG_PATH = "predictions/match_predictions.csv"
 LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_team_name', 'p_home', 'p_draw', 'p_away']
 MIN_STAKE_SAMPLES = 100
+LOG_HORIZON_DAYS = 8
 METRICS = [('TitleProb', 'win the title', lambda pos, n: pos == 1),
            ('Top4Prob', 'finish top four', lambda pos, n: pos <= 4),
            ('RelegationProb', 'be relegated', lambda pos, n: pos >= n - 2)]
@@ -31,18 +32,36 @@ def points_ranges(table, teams):
     })
 
 
+def _unplayed_future(schedule, season_matches, now):
+    played = set(zip(season_matches['home_team_name'], season_matches['away_team_name']))
+    future = schedule[schedule['kickoff_utc'] >= now].copy()
+    future = future[np.array([(h, a) not in played for h, a in zip(future['home_team_name'], future['away_team_name'])], dtype=bool)]
+    return future.sort_values(['kickoff_utc', 'home_team_name'], kind='mergesort')
+
+
+def _fixture_tuples(frame):
+    return [(row.kickoff_utc, row.home_team_name, row.away_team_name, int(row.round)) for row in frame.itertuples()]
+
+
 def upcoming_fixtures(schedule, season_matches, now):
     if schedule is None:
         return []
-    played = set(zip(season_matches['home_team_name'], season_matches['away_team_name']))
-    future = schedule[schedule['kickoff_utc'] >= now].copy()
-    future = future[[(h, a) not in played for h, a in zip(future['home_team_name'], future['away_team_name'])]]
+    future = _unplayed_future(schedule, season_matches, now)
     if len(future) == 0:
         return []
-    future = future.sort_values(['kickoff_utc', 'home_team_name'], kind='mergesort')
     next_round = int(future['round'].iloc[0])
-    chosen = future[future['round'] == next_round]
-    return [(row.kickoff_utc, row.home_team_name, row.away_team_name, int(row.round)) for row in chosen.itertuples()]
+    return _fixture_tuples(future[future['round'] == next_round])
+
+
+def fixtures_to_log(schedule, season_matches, now, horizon_days=LOG_HORIZON_DAYS):
+    if schedule is None:
+        return []
+    future = _unplayed_future(schedule, season_matches, now)
+    if len(future) == 0:
+        return []
+    next_round = int(future['round'].iloc[0])
+    soon = future['kickoff_utc'] <= now + pd.Timedelta(days=horizon_days)
+    return _fixture_tuples(future[(future['round'] == next_round) | soon])
 
 
 def remaining_for_team(schedule, season_matches, team):

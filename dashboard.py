@@ -356,7 +356,7 @@ def track_record_table(records):
 
 LOG_LOSS_NOTE = ('Log loss measures how much probability a forecast gave to what actually happened: lower is better, '
                  'and guessing a third for every result scores about 1.10.')
-TRACK_RECORD_NOTE = ('Each model prediction is the last one saved before kick-off, which can be up to four days earlier. '
+TRACK_RECORD_NOTE = ('Each model prediction is the last one saved before kick-off, which can be up to about a week earlier. '
                      'Bookmaker figures use average closing odds, set at kick-off with the margin removed, so they include later '
                      'team news. Log loss rewards honest probabilities and punishes confident misses.')
 

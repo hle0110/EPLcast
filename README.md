@@ -10,15 +10,15 @@ Points already won are taken from real results, and every remaining fixture is s
 
 The site has five sections:
 
-- **Table**: live table, projected finish, title, top four and relegation chances, the title, top four and relegation races over the season, and the probability of every club finishing in every position.
+- **Table**: live table, projected finish, title, top four and relegation chances, the live track record against bookmakers, the title, top four and relegation races over the season, and the probability of every club finishing in every position.
 - **Matches**: home, draw and away probabilities for the next round, and how each result would change the season for both clubs.
-- **Clubs**: a page per club with its finishing position chances, likely points range, Elo history, recent results and every remaining fixture.
+- **Clubs**: a page per club with its finishing position chances, likely points range, what it needs to stay up, finish top four or win the title, Elo history, recent results and every remaining fixture.
 - **Accuracy**: season by season results against held-out matches, a comparison with bookmakers' closing odds, a calibration check, and a live record of predictions saved before kick-off.
 - **Method**: how the model and simulation work, and what they cannot see.
 
 The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`.
 
-The model is trained on every match in the top four English divisions since the 2021/22 season, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first Premier League season after promotion. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
+The model is trained on every match in the top four English divisions since the 2021/22 season, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first Premier League season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
 
 ## Accuracy
 

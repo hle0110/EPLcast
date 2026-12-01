@@ -1069,3 +1069,53 @@ def test_heatmap_cells_carry_their_text_colour():
     assert set(cells) <= {'#e8eaee', '#0f1115'}
     assert '#0f1115' in cells
 
+
+def _log_schedule(rows):
+    frame = pd.DataFrame(rows, columns=['round', 'kickoff_utc', 'home_team_name', 'away_team_name'])
+    frame['kickoff_utc'] = pd.to_datetime(frame['kickoff_utc'], utc=True)
+    return frame
+
+
+def _no_results():
+    return pd.DataFrame(columns=['home_team_name', 'away_team_name'])
+
+
+def test_fixtures_to_log_covers_the_midweek_round_before_the_next_run():
+    plan = _log_schedule([(12, '2026-11-28 15:00', 'A', 'B'), (13, '2026-12-01 20:00', 'C', 'D'),
+                          (13, '2026-12-02 19:30', 'E', 'F'), (15, '2026-12-12 15:00', 'G', 'H')])
+    friday = pd.Timestamp('2026-11-27 23:00', tz='UTC')
+    assert [row[1] for row in insights.upcoming_fixtures(plan, _no_results(), friday)] == ['A']
+    assert [row[1] for row in insights.fixtures_to_log(plan, _no_results(), friday)] == ['A', 'C', 'E']
+
+
+def test_fixtures_to_log_keeps_the_next_round_through_a_long_break():
+    plan = _log_schedule([(8, '2026-11-21 15:00', 'A', 'B'), (9, '2026-11-28 15:00', 'C', 'D')])
+    early = pd.Timestamp('2026-11-01 13:00', tz='UTC')
+    assert [row[1] for row in insights.fixtures_to_log(plan, _no_results(), early)] == ['A']
+
+
+def test_fixtures_to_log_skips_played_and_started_matches():
+    plan = _log_schedule([(12, '2026-11-28 15:00', 'A', 'B'), (12, '2026-11-29 15:00', 'C', 'D'),
+                          (12, '2026-11-30 20:00', 'E', 'F')])
+    played = pd.DataFrame({'home_team_name': ['C'], 'away_team_name': ['D']})
+    now = pd.Timestamp('2026-11-28 18:00', tz='UTC')
+    assert [row[1] for row in insights.fixtures_to_log(plan, played, now)] == ['E']
+    assert insights.fixtures_to_log(plan, played, pd.Timestamp('2026-12-05', tz='UTC')) == []
+    assert insights.fixtures_to_log(None, played, now) == []
+
+
+def test_twice_weekly_late_runs_log_every_fixture_in_the_saved_list():
+    fixtures = pd.read_csv(os.path.join(ROOT, 'data', 'fixtures.csv'))
+    fixtures = fixtures[fixtures['season'] == fixtures['season'].max()].copy()
+    fixtures['kickoff_utc'] = pd.to_datetime(fixtures['kickoff_utc'], utc=True)
+    days = pd.date_range(fixtures['kickoff_utc'].min().normalize() - pd.Timedelta(days=8),
+                         fixtures['kickoff_utc'].max().normalize())
+    logged = set()
+    for day in days:
+        if day.weekday() not in (1, 4):
+            continue
+        run = day + pd.Timedelta(hours=23)
+        played = fixtures[fixtures['kickoff_utc'] < run - pd.Timedelta(hours=2)]
+        logged |= {(home, away) for _, home, away, _ in insights.fixtures_to_log(fixtures, played, run)}
+    assert set(zip(fixtures['home_team_name'], fixtures['away_team_name'])) - logged == set()
+

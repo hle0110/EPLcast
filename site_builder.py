@@ -144,7 +144,8 @@ dates from fixturedownload.com. Seasons from 2017-18 to 2020-21 only warm up the
 <p>A multinomial logistic regression gives the probability of a home win, draw and away win from fifteen inputs: the gap in
 Elo rating, each club's average points, goals and shots on target over its last nine matches, the division each club played
 in last season, and whether a club is in its first Premier League season after promotion. Promoted clubs had been overrated
-by about 0.16 points a game before that last input was added.</p>
+by about 0.16 points a game before that last input was added. The draw probability is then scaled by a factor fitted only on
+earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order {meta['simulations']:,} times. Each
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
