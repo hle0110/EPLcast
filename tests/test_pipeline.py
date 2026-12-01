@@ -1047,17 +1047,12 @@ def test_track_record_keeps_seasons_apart():
 
 
 def test_heatmap_text_meets_contrast_across_the_ramp():
-    worst = 99.0
-    for step in range(0, 101):
-        alpha = step / 100
-        background = tuple(round(alpha * g + (1 - alpha) * c) for g, c in zip(dashboard.HEAT_RGB, dashboard.HEAT_CARD_RGB))
-        colour = dashboard.heat_cell_text(alpha)
-        text = dashboard.HEAT_LIGHT if colour == '#%02x%02x%02x' % dashboard.HEAT_LIGHT else dashboard.HEAT_DARK
-        ratio = dashboard._contrast(text, background)
-        worst = min(worst, ratio)
-        if not 0.48 <= alpha <= 0.57:
-            assert ratio >= 4.5, (alpha, ratio)
-    assert worst >= 4.0
+    shades = [dashboard.readable_alpha(step / 100) for step in range(0, 101)]
+    for step, alpha in enumerate(shades):
+        assert dashboard.heat_contrast(alpha) >= 4.5, (step, alpha)
+        assert abs(alpha - step / 100) <= 0.051, (step, alpha)
+    assert shades == sorted(shades)
+    assert shades[0] == 0.0 and shades[-1] == 1.0
 
 
 def test_heatmap_cells_carry_their_text_colour():

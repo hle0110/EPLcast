@@ -473,10 +473,28 @@ def _contrast(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+def _heat_background(alpha):
+    return tuple(round(alpha * g + (1 - alpha) * c) for g, c in zip(HEAT_RGB, HEAT_CARD_RGB))
+
+
+def _heat_text_rgb(alpha):
+    background = _heat_background(alpha)
+    return HEAT_LIGHT if _contrast(HEAT_LIGHT, background) >= _contrast(HEAT_DARK, background) else HEAT_DARK
+
+
+def heat_contrast(alpha):
+    return _contrast(_heat_text_rgb(alpha), _heat_background(alpha))
+
+
+READABLE_ALPHAS = [step / 100 for step in range(101) if heat_contrast(step / 100) >= 4.5]
+
+
+def readable_alpha(alpha):
+    return min(READABLE_ALPHAS, key=lambda candidate: abs(candidate - alpha))
+
+
 def heat_cell_text(alpha):
-    background = tuple(round(alpha * g + (1 - alpha) * c) for g, c in zip(HEAT_RGB, HEAT_CARD_RGB))
-    text = HEAT_LIGHT if _contrast(HEAT_LIGHT, background) >= _contrast(HEAT_DARK, background) else HEAT_DARK
-    return '#%02x%02x%02x' % text
+    return '#%02x%02x%02x' % _heat_text_rgb(alpha)
 
 
 def position_heatmap(positions, projection, season, prefix=''):
@@ -493,7 +511,7 @@ def position_heatmap(positions, projection, season, prefix=''):
         cells = [f'<td class="team">{club_link(team, prefix)}</td>']
         for column in columns:
             value = float(frame.loc[team, column])
-            alpha = min(1.0, value * 2.5)
+            alpha = readable_alpha(min(1.0, value * 2.5))
             text = f'{value * 100:.0f}' if value >= 0.005 else ''
             cells.append(f'<td style="background:rgba(74,222,128,{alpha:.2f});color:{heat_cell_text(alpha)}">{text}</td>')
         rows.append('<tr>' + ''.join(cells) + '</tr>')
