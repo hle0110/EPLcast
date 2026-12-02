@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "fixtures": [
   {
    "kickoff_utc": "2026-12-02T18:00Z",
@@ -13,20 +13,20 @@
     "Real Sociedad": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0662,
-     "home_win": 0.1266,
-     "draw": 0.0669,
-     "away_win": 0.0471,
-     "swing": 0.0795
+     "overall": 0.0672,
+     "home_win": 0.118,
+     "draw": 0.0725,
+     "away_win": 0.0495,
+     "swing": 0.0686
     },
     "Real Madrid": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.071,
-     "home_win": 0.0354,
-     "draw": 0.0474,
-     "away_win": 0.0906,
-     "swing": 0.0552
+     "overall": 0.073,
+     "home_win": 0.0322,
+     "draw": 0.0576,
+     "away_win": 0.0912,
+     "swing": 0.0591
     }
    }
   },
@@ -42,20 +42,20 @@
     "Barcelona": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.891,
-     "home_win": 0.9169,
-     "draw": 0.8911,
-     "away_win": 0.7333,
-     "swing": 0.1836
+     "overall": 0.8938,
+     "home_win": 0.9229,
+     "draw": 0.8506,
+     "away_win": 0.754,
+     "swing": 0.169
     },
     "Atl\u00e9tico Madrid": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.038,
-     "home_win": 0.0209,
-     "draw": 0.0406,
-     "away_win": 0.1397,
-     "swing": 0.1188
+     "overall": 0.0328,
+     "home_win": 0.0144,
+     "draw": 0.0554,
+     "away_win": 0.1254,
+     "swing": 0.111
     }
    }
   },
@@ -71,20 +71,20 @@
     "Alav\u00e9s": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0456,
-     "home_win": 0.058,
-     "draw": 0.0405,
-     "away_win": 0.0224,
-     "swing": 0.0355
+     "overall": 0.0402,
+     "home_win": 0.0536,
+     "draw": 0.0261,
+     "away_win": 0.0273,
+     "swing": 0.0275
     },
     "Espanyol": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1936,
-     "home_win": 0.2355,
-     "draw": 0.1778,
-     "away_win": 0.1132,
-     "swing": 0.1223
+     "overall": 0.203,
+     "home_win": 0.2542,
+     "draw": 0.1833,
+     "away_win": 0.1054,
+     "swing": 0.1488
     }
    }
   },
@@ -100,20 +100,20 @@
     "Racing Santander": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0664,
-     "home_win": 0.0392,
-     "draw": 0.077,
-     "away_win": 0.1514,
-     "swing": 0.1123
+     "overall": 0.06,
+     "home_win": 0.0339,
+     "draw": 0.085,
+     "away_win": 0.1214,
+     "swing": 0.0875
     },
     "Deportivo La Coru\u00f1a": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.366,
-     "home_win": 0.4141,
-     "draw": 0.3469,
-     "away_win": 0.2163,
-     "swing": 0.1977
+     "overall": 0.3642,
+     "home_win": 0.4124,
+     "draw": 0.3389,
+     "away_win": 0.2224,
+     "swing": 0.1901
     }
    }
   },
@@ -127,22 +127,22 @@
    "away_win": 0.2246,
    "stakes": {
     "Rayo Vallecano": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.022,
-     "home_win": 0.0099,
-     "draw": 0.0171,
-     "away_win": 0.0544,
-     "swing": 0.0445
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0316,
+     "home_win": 0.0442,
+     "draw": 0.0223,
+     "away_win": 0.0149,
+     "swing": 0.0292
     },
     "Levante": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.2514,
-     "home_win": 0.316,
-     "draw": 0.2263,
-     "away_win": 0.1387,
-     "swing": 0.1772
+     "overall": 0.2354,
+     "home_win": 0.2941,
+     "draw": 0.2248,
+     "away_win": 0.1185,
+     "swing": 0.1755
     }
    }
   },
@@ -158,20 +158,20 @@
     "Villarreal": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1434,
-     "home_win": 0.1826,
-     "draw": 0.1057,
-     "away_win": 0.0716,
-     "swing": 0.111
+     "overall": 0.1496,
+     "home_win": 0.1926,
+     "draw": 0.0964,
+     "away_win": 0.0834,
+     "swing": 0.1092
     },
     "Real Sociedad": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0662,
-     "home_win": 0.0451,
-     "draw": 0.0621,
-     "away_win": 0.1305,
-     "swing": 0.0854
+     "overall": 0.0672,
+     "home_win": 0.0486,
+     "draw": 0.0658,
+     "away_win": 0.1217,
+     "swing": 0.0731
     }
    }
   },
@@ -187,20 +187,20 @@
     "Barcelona": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.891,
-     "home_win": 0.901,
-     "draw": 0.835,
-     "away_win": 0.8051,
-     "swing": 0.0959
+     "overall": 0.8938,
+     "home_win": 0.9033,
+     "draw": 0.8617,
+     "away_win": 0.7754,
+     "swing": 0.1278
     },
     "Celta Vigo": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1208,
-     "home_win": 0.1268,
-     "draw": 0.0995,
-     "away_win": 0.0466,
-     "swing": 0.0802
+     "overall": 0.1272,
+     "home_win": 0.136,
+     "draw": 0.0752,
+     "away_win": 0.0551,
+     "swing": 0.0809
     }
    }
   },
@@ -216,20 +216,20 @@
     "Osasuna": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.2144,
-     "home_win": 0.1401,
-     "draw": 0.2221,
-     "away_win": 0.3165,
-     "swing": 0.1764
+     "overall": 0.212,
+     "home_win": 0.1429,
+     "draw": 0.218,
+     "away_win": 0.3081,
+     "swing": 0.1652
     },
     "Elche": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.24,
-     "home_win": 0.3161,
-     "draw": 0.2296,
-     "away_win": 0.138,
-     "swing": 0.1782
+     "overall": 0.2476,
+     "home_win": 0.3275,
+     "draw": 0.2385,
+     "away_win": 0.1387,
+     "swing": 0.1888
     }
    }
   },
@@ -245,20 +245,20 @@
     "Athletic Club": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.067,
-     "home_win": 0.0998,
-     "draw": 0.0798,
-     "away_win": 0.0506,
-     "swing": 0.0492
+     "overall": 0.0624,
+     "home_win": 0.1026,
+     "draw": 0.0622,
+     "away_win": 0.0476,
+     "swing": 0.055
     },
     "Real Madrid": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.071,
-     "home_win": 0.0357,
-     "draw": 0.0435,
-     "away_win": 0.0931,
-     "swing": 0.0574
+     "overall": 0.073,
+     "home_win": 0.0366,
+     "draw": 0.0508,
+     "away_win": 0.0938,
+     "swing": 0.0572
     }
    }
   },
@@ -274,20 +274,20 @@
     "Getafe": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.3614,
-     "home_win": 0.2536,
-     "draw": 0.3657,
-     "away_win": 0.4725,
-     "swing": 0.219
+     "overall": 0.3598,
+     "home_win": 0.2447,
+     "draw": 0.3909,
+     "away_win": 0.4489,
+     "swing": 0.2043
     },
     "Valencia": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1754,
-     "home_win": 0.2494,
-     "draw": 0.1657,
-     "away_win": 0.1066,
-     "swing": 0.1428
+     "overall": 0.1772,
+     "home_win": 0.2458,
+     "draw": 0.1783,
+     "away_win": 0.1022,
+     "swing": 0.1437
     }
    }
   },
@@ -303,20 +303,20 @@
     "Atl\u00e9tico Madrid": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.038,
-     "home_win": 0.0501,
-     "draw": 0.0295,
-     "away_win": 0.0151,
-     "swing": 0.0349
+     "overall": 0.0328,
+     "home_win": 0.0424,
+     "draw": 0.0216,
+     "away_win": 0.0187,
+     "swing": 0.0237
     },
     "Real Betis": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.5428,
-     "home_win": 0.4953,
-     "draw": 0.5393,
-     "away_win": 0.6667,
-     "swing": 0.1714
+     "overall": 0.5494,
+     "home_win": 0.4848,
+     "draw": 0.5815,
+     "away_win": 0.6844,
+     "swing": 0.1997
     }
    }
   },
@@ -332,20 +332,20 @@
     "Sevilla": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1034,
-     "home_win": 0.1187,
-     "draw": 0.0825,
-     "away_win": 0.0407,
-     "swing": 0.078
+     "overall": 0.1022,
+     "home_win": 0.1195,
+     "draw": 0.0656,
+     "away_win": 0.0536,
+     "swing": 0.0659
     },
     "M\u00e1laga": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.967,
-     "home_win": 0.9755,
-     "draw": 0.9598,
-     "away_win": 0.9242,
-     "swing": 0.0513
+     "overall": 0.9714,
+     "home_win": 0.9758,
+     "draw": 0.9693,
+     "away_win": 0.9464,
+     "swing": 0.0294
     }
    }
   }

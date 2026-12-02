@@ -1,35 +1,6 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "fixtures": [
-  {
-   "kickoff_utc": "2026-12-01T20:00Z",
-   "round": 13,
-   "home": "Coventry City",
-   "away": "Ipswich Town",
-   "home_win": 0.4083,
-   "draw": 0.2891,
-   "away_win": 0.3026,
-   "stakes": {
-    "Coventry City": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.6052,
-     "home_win": 0.4933,
-     "draw": 0.6225,
-     "away_win": 0.7372,
-     "swing": 0.2439
-    },
-    "Ipswich Town": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.6744,
-     "home_win": 0.7773,
-     "draw": 0.6832,
-     "away_win": 0.5295,
-     "swing": 0.2478
-    }
-   }
-  },
   {
    "kickoff_utc": "2026-12-02T19:30Z",
    "round": 13,

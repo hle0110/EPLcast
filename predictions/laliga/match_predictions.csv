@@ -11,3 +11,4 @@ predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_aw
 2026-12-01,2026,2026-12-06 17:30,Getafe,Valencia,0.3405,0.3594,0.3001
 2026-12-01,2026,2026-12-06 20:00,Atlético Madrid,Real Betis,0.5972,0.1852,0.2176
 2026-12-01,2026,2026-12-07 20:00,Sevilla,Málaga,0.7038,0.1898,0.1064
+2026-12-02,2026,2026-12-09 19:00,Rayo Vallecano,Athletic Club,0.4514,0.271,0.2775
