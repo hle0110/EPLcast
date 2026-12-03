@@ -8,7 +8,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from features import load_data, engineer_features, FEATURE_COLUMNS, TOP_DIVISION
 from models import ScaledLogisticModel, DrawCalibratedModel, adjust_draws, fit_draw_factor
 from simulate import (run_simulations, summarize_simulations, predict_fixtures, finishing_positions,
-                      table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS)
+                      table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS,
+                      LADDERS)
 from schedule import load_schedule, SCHEDULE_PATH
 from insights import (position_probabilities, points_ranges, upcoming_fixtures, fixtures_to_log, remaining_for_team, match_stakes,
                       update_prediction_log, score_prediction_log, score_probabilities, bookmaker_probabilities,
@@ -163,6 +164,8 @@ def actual_table(season_matches, teams, head_to_head=LEAGUE['head_to_head']):
         mutual = head_to_head_from_results(season_matches, names)
         arrays = {key: np.array([[played[team][key] for team in names]]) for key in TABLE_KEYS}
         arrays.update({key: mutual[key][None, :, :] for key in mutual})
+        if head_to_head in LADDERS:
+            arrays['Ladder'] = head_to_head
         if head_to_head == 'spain':
             arrays['Restart'] = True
         place = dict(zip(names, finishing_positions(arrays)[0]))
@@ -190,7 +193,9 @@ def recent_form(season_matches, history, teams, window=5):
 
 def record_history(projection, season, matches_played, path=HISTORY_PATH):
     today = datetime.date.today().isoformat()
-    snapshot = projection[projection['Season'] == season][['Team', 'Rank', 'Points', 'TitleProb', 'Top4Prob', 'RelegationProb']].copy()
+    columns = ['Team', 'Rank', 'Points', 'TitleProb', 'Top4Prob', 'RelegationProb']
+    columns += ['PlayoffProb'] if 'PlayoffProb' in projection.columns else []
+    snapshot = projection[projection['Season'] == season][columns].copy()
     snapshot.insert(0, 'recorded_on', today)
     snapshot.insert(1, 'season', season)
     snapshot.insert(2, 'matches_played', matches_played)
@@ -298,7 +303,8 @@ def main():
     headline = projection[projection['Season'] == headline_season]
     label = f"{headline_season}-{str(headline_season + 1)[-2:]}"
     print(f"\nProjected final {label} table (average of {N_SIMULATIONS:,} simulations)")
-    display = headline[['Rank', 'Team', 'Points', 'Wins', 'Draws', 'Losses', 'GoalDiff', 'TitleProb', 'Top4Prob', 'RelegationProb']]
+    shown = ['Rank', 'Team', 'Points', 'Wins', 'Draws', 'Losses', 'GoalDiff', 'TitleProb', 'Top4Prob', 'RelegationProb']
+    display = headline[shown + (['PlayoffProb'] if 'PlayoffProb' in headline.columns else [])]
     print(display.to_string(index=False))
 
     position_table = position_probabilities(results['tables'][headline_season], current_teams)

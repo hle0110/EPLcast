@@ -222,7 +222,7 @@ def _position_bars(positions):
     peak = max(max(positions), 1e-9)
     bars = []
     for i, value in enumerate(positions, start=1):
-        css = '' if i <= 4 else ('low' if i > count - 3 else 'mid')
+        css = '' if i <= 4 else ('low' if i > count - LEAGUE['direct_relegation'] else 'mid')
         bars.append(f'<div class="{css}" style="height:{value / peak * 100:.1f}%" title="{i}: {value * 100:.1f}%"></div>')
     labels = ''.join(f'<span>{i}</span>' for i in range(1, count + 1))
     return ('<h2>Finishing position</h2><div class="posbar">' + ''.join(bars) + f'</div><div class="poslabels">{labels}</div>'
@@ -306,7 +306,10 @@ def build_club_page(team, record, standing, detail, form, season):
         cards.append(('Likely range', f'{detail["range"]["P10"]:.0f} to {detail["range"]["P90"]:.0f}'))
     cards.append(('Title', _pct(record['TitleProb'])))
     cards.append(('Top 4', _pct(record['Top4Prob'])))
-    cards.append(('Relegated', _pct(record['RelegationProb'])))
+    playoff = 'PlayoffProb' in record
+    cards.append(('Relegated directly' if playoff else 'Relegated', _pct(record['RelegationProb'])))
+    if playoff:
+        cards.append(('Play-off place', _pct(record['PlayoffProb'])))
     card_html = '<div class="cards">' + ''.join(
         f'<div class="card"><div class="label">{label}</div><div class="value">{value}</div></div>' for label, value in cards) + '</div>'
 
@@ -342,18 +345,21 @@ def build_club_page(team, record, standing, detail, form, season):
             f'{how_to_read}{card_html}'
             f'{_position_bars(detail.get("positions"))}{scenarios_html}{_elo_chart(detail.get("elo"))}{recent}{fixtures}')
     description = (f'{team} {_season_label(season)}: projected {record["Points"]:.0f} points, '
-                   f'title {_pct(record["TitleProb"])}, top four {_pct(record["Top4Prob"])}, relegation {_pct(record["RelegationProb"])}.')
+                   f'title {_pct(record["TitleProb"])}, top four {_pct(record["Top4Prob"])}, relegation {_pct(record["RelegationProb"])}'
+                   + (f', relegation play-off {_pct(record["PlayoffProb"])}.' if playoff else '.'))
     return page_shell(f'{LEAGUE["title_prefix"]} - {team}', description, body, f'clubs/{club_slug(team)}.html', '../')
 
 
 def build_clubs_index(headline, season):
+    playoff = 'PlayoffProb' in headline.columns
     rows = ''.join(
         f'<tr><td class="rank">{int(r["Rank"])}</td><td class="team">{club_link(r["Team"], "../")}</td>'
         f'<td>{r["Points"]:.1f}</td><td>{_pct(r["TitleProb"])}</td><td>{_pct(r["Top4Prob"])}</td>'
-        f'<td>{_pct(r["RelegationProb"])}</td></tr>' for r in headline.sort_values('Rank').to_dict('records'))
+        f'<td>{_pct(r["RelegationProb"])}</td>' + (f'<td>{_pct(r["PlayoffProb"])}</td>' if playoff else '') + '</tr>'
+        for r in headline.sort_values('Rank').to_dict('records'))
     body = (f'<h1>Clubs</h1><p class="sub">{_season_label(season)}, ordered by projected finish.</p>'
             '<div class="scroll"><table><thead><tr><th class="rank"></th><th class="team">Club</th><th>Proj</th><th>Title</th><th>Top 4</th>'
-            f'<th>Rel</th></tr></thead><tbody>{rows}</tbody></table></div>')
+            '<th>Rel</th>' + ('<th>Play-off</th>' if playoff else '') + f'</tr></thead><tbody>{rows}</tbody></table></div>')
     return page_shell(f'{LEAGUE["title_prefix"]} - clubs', f'Every {LEAGUE["name"]} club\'s {_season_label(season)} projection.', body, 'clubs/index.html', '../')
 
 
@@ -383,6 +389,8 @@ def api_payloads(projection, season, meta):
         entry = {key.lower() if key != 'GoalDiff' else 'goal_diff': record[key] for key in
                  ['Rank', 'Team', 'Points', 'Wins', 'Draws', 'Losses', 'GoalDiff']}
         entry.update({'title': record['TitleProb'], 'top4': record['Top4Prob'], 'relegation': record['RelegationProb']})
+        if 'PlayoffProb' in record:
+            entry['relegation_playoff'] = record['PlayoffProb']
         if detail.get('range'):
             entry.update({'points_p10': detail['range']['P10'], 'points_p50': detail['range']['P50'], 'points_p90': detail['range']['P90']})
         if detail.get('positions'):

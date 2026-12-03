@@ -13,6 +13,9 @@ FORM_DEFAULTS = {'points': 1.35, 'gf': LEAGUE_AVG_GOALS, 'ga': LEAGUE_AVG_GOALS,
                  'sot_for': LEAGUE_AVG_SOT, 'sot_against': LEAGUE_AVG_SOT}
 TABLE_KEYS = ['Points', 'Wins', 'Draws', 'Losses', 'GoalsFor', 'GoalsAgainst']
 HEAD_TO_HEAD_KEYS = ['MutualPoints', 'MutualGoalDiff', 'MutualPlayed']
+AWAY_KEYS = ['MutualAwayGoals', 'MutualAwayWins']
+LADDERS = {'germany': ['goal_diff', 'goals_for', 'mutual_goal_diff', 'mutual_away_goals', 'away_goals'],
+           'france': ['goal_diff', 'mutual_points', 'mutual_goal_diff', 'goals_for', 'wins', 'away_wins']}
 LOT_SEED = 7
 SAFETY_PLACE = 17
 OUTCOME_ORDER = ['away team win', 'draw', 'home team win']
@@ -136,7 +139,7 @@ def table_from_results(season_matches, teams):
 
 def head_to_head_from_results(season_matches, teams):
     index = {team: i for i, team in enumerate(teams)}
-    mutual = {key: np.zeros((len(teams), len(teams)), dtype=int) for key in HEAD_TO_HEAD_KEYS}
+    mutual = {key: np.zeros((len(teams), len(teams)), dtype=int) for key in HEAD_TO_HEAD_KEYS + AWAY_KEYS}
     for row in season_matches.itertuples():
         if row.home_team_name not in index or row.away_team_name not in index:
             continue
@@ -148,6 +151,8 @@ def head_to_head_from_results(season_matches, teams):
         mutual['MutualGoalDiff'][a, h] += ag - hg
         mutual['MutualPlayed'][h, a] += 1
         mutual['MutualPlayed'][a, h] += 1
+        mutual['MutualAwayGoals'][a, h] += ag
+        mutual['MutualAwayWins'][a, h] += ag > hg
     return mutual
 
 
@@ -312,6 +317,9 @@ def _record(table, sims, home, away, hg, ag):
         table['MutualGoalDiff'][sims, away, home] += ag - hg
         table['MutualPlayed'][sims, home, away] += 1
         table['MutualPlayed'][sims, away, home] += 1
+    if 'MutualAwayGoals' in table:
+        table['MutualAwayGoals'][sims, away, home] += ag
+        table['MutualAwayWins'][sims, away, home] += ag > hg
     return home_points, away_points
 
 
@@ -375,6 +383,10 @@ def _table_arrays(n_simulations, start, mutual=None, rule=None):
             table[key] = np.tile(mutual[key], (n_simulations, 1, 1))
         if rule == 'spain':
             table['Restart'] = True
+        if rule in LADDERS:
+            for key in AWAY_KEYS:
+                table[key] = np.tile(mutual[key], (n_simulations, 1, 1))
+            table['Ladder'] = rule
     return table
 
 
@@ -546,7 +558,56 @@ def restart_positions(table):
     return positions
 
 
+def _ladder_order(ids, steps, table, s, totals, lots):
+    ids = np.asarray(ids)
+    if len(ids) == 1:
+        return list(ids)
+    if not steps:
+        return list(ids[np.argsort(lots[ids], kind='mergesort')])
+    step, rest = steps[0], steps[1:]
+    among = np.ix_(ids, ids)
+    complete = bool(((table['MutualPlayed'][s][among] >= 2) | np.eye(len(ids), dtype=bool)).all())
+    meetings = {'mutual_points': 'MutualPoints', 'mutual_goal_diff': 'MutualGoalDiff', 'mutual_away_goals': 'MutualAwayGoals'}
+    if step in meetings:
+        if not complete:
+            return _ladder_order(ids, rest, table, s, totals, lots)
+        values = table[meetings[step]][s][among].sum(axis=1)
+    elif step == 'away_goals' and table['Ladder'] == 'germany' and not complete:
+        return _ladder_order(ids, rest, table, s, totals, lots)
+    else:
+        values = totals[step][s][ids]
+    ordered = []
+    for level in np.unique(values)[::-1]:
+        ordered.extend(_ladder_order(ids[values == level], rest, table, s, totals, lots))
+    return ordered
+
+
+def ladder_positions(table):
+    points = table['Points']
+    n_sims, n_teams = points.shape
+    totals = {'goals_for': table['GoalsFor'], 'goal_diff': table['GoalsFor'] - table['GoalsAgainst'], 'wins': table['Wins'],
+              'away_goals': table['MutualAwayGoals'].sum(axis=2), 'away_wins': table['MutualAwayWins'].sum(axis=2)}
+    steps = LADDERS[table['Ladder']]
+    lots = np.random.default_rng(LOT_SEED).random((n_sims, n_teams))
+    order = np.argsort(-points, axis=1, kind='mergesort')
+    ranked = np.take_along_axis(points, order, axis=1)
+    for s in np.nonzero((ranked[:, 1:] == ranked[:, :-1]).any(axis=1))[0]:
+        start = 0
+        while start < n_teams:
+            end = start + 1
+            while end < n_teams and ranked[s, end] == ranked[s, start]:
+                end += 1
+            if end - start > 1:
+                order[s, start:end] = _ladder_order(order[s, start:end], steps, table, s, totals, lots[s])
+            start = end
+    positions = np.zeros((n_sims, n_teams), dtype=int)
+    np.put_along_axis(positions, order, np.broadcast_to(np.arange(1, n_teams + 1), (n_sims, n_teams)), axis=1)
+    return positions
+
+
 def finishing_positions(table):
+    if table.get('Ladder'):
+        return ladder_positions(table)
     if table.get('Restart'):
         return restart_positions(table)
     if 'MutualPoints' in table:
@@ -562,10 +623,10 @@ def finishing_positions(table):
     return positions
 
 
-def summarize_simulations(results, current_teams):
+def summarize_simulations(results, current_teams, direct=LEAGUE['direct_relegation'], playoff=LEAGUE['playoff']):
     frames = []
     teams = list(current_teams)
-    relegation_line = len(teams) - 2
+    relegation_line = len(teams) - direct + 1
     for season, table in results['tables'].items():
         positions = finishing_positions(table)
         frame = pd.DataFrame({
@@ -582,14 +643,16 @@ def summarize_simulations(results, current_teams):
             'Top4Prob': (positions <= 4).mean(axis=0),
             'RelegationProb': (positions >= relegation_line).mean(axis=0),
         })
+        if playoff:
+            frame['PlayoffProb'] = (positions == relegation_line - 1).mean(axis=0)
         frame = frame.sort_values(['Points', 'GoalDiff'], ascending=False, kind='mergesort')
         frame['Rank'] = np.arange(1, len(teams) + 1)
         frames.append(frame)
     summary = pd.concat(frames, ignore_index=True)
     round_cols = ['Points', 'Wins', 'Draws', 'Losses', 'GoalsFor', 'GoalsAgainst', 'GoalDiff']
     summary[round_cols] = summary[round_cols].round(2)
-    prob_cols = ['TitleProb', 'Top4Prob', 'RelegationProb']
+    prob_cols = ['TitleProb', 'Top4Prob', 'RelegationProb'] + (['PlayoffProb'] if playoff else [])
     summary[prob_cols] = summary[prob_cols].round(4)
     cols = ['Season', 'Rank', 'Team', 'Points', 'Wins', 'Draws', 'Losses',
-            'GoalsFor', 'GoalsAgainst', 'GoalDiff', 'TitleProb', 'Top4Prob', 'RelegationProb']
+            'GoalsFor', 'GoalsAgainst', 'GoalDiff'] + prob_cols
     return summary[cols].reset_index(drop=True)

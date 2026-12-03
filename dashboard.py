@@ -415,7 +415,8 @@ def _main_table(projection, headline_season, standings, form):
     if live:
         header.append('<th class="hide">Form</th><th>Pl</th><th>Pts</th><th class="hide">GD</th>')
     header.append('<th class="group">Proj</th><th>Finish</th>')
-    header.append('<th class="group">Title</th><th>Top 4</th><th>Rel</th></tr>')
+    playoff = 'PlayoffProb' in headline.columns
+    header.append('<th class="group">Title</th><th>Top 4</th><th>Rel</th>' + ('<th>Play-off</th>' if playoff else '') + '</tr>')
 
     rows = []
     for position, team in order:
@@ -425,7 +426,7 @@ def _main_table(projection, headline_season, standings, form):
         finish = int(record['Rank'])
         if finish <= 4:
             row_class = 'ucl'
-        elif finish > team_count - 3:
+        elif finish > team_count - LEAGUE['direct_relegation']:
             row_class = 'drop'
         else:
             row_class = ''
@@ -439,7 +440,7 @@ def _main_table(projection, headline_season, standings, form):
             cells.append(f'<td class="hide">{int(stat.GoalDiff):+d}</td>')
         cells.append(f'<td class="group">{record["Points"]:.1f}</td>')
         cells.append(f'<td class="finish">{finish}{_movement(finish, position if live else None)}</td>')
-        for key in ['TitleProb', 'Top4Prob', 'RelegationProb']:
+        for key in ['TitleProb', 'Top4Prob', 'RelegationProb'] + (['PlayoffProb'] if playoff else []):
             value = record[key]
             css = 'class="group"' if key == 'TitleProb' else ''
             cells.append(f'<td {css} style="background:linear-gradient(to left, var(--bar) {_bar(value)}%, transparent {_bar(value)}%)">{_pct(value)}</td>')
@@ -545,7 +546,9 @@ def build_page(projection, headline_season, meta):
         race_chart(history, headline_season, 'Top4Prob', 'Top four race',
                    'Probability of a top four finish for the clubs nearest the line, recorded after each update.', 0.05),
         race_chart(history, headline_season, 'RelegationProb', 'Relegation fight',
-                   'Probability of finishing in the bottom three, recorded after each update.', 0.05),
+                   f'Probability of finishing in the bottom {"two" if LEAGUE["direct_relegation"] == 2 else "three"}, recorded after each update.', 0.05),
+        race_chart(history, headline_season, 'PlayoffProb', 'Relegation play-off place',
+                   'Probability of finishing in the play-off place, recorded after each update.', 0.05) if LEAGUE['playoff'] else '',
     ])
     heatmap_html = position_heatmap(meta.get('positions'), projection, headline_season)
     future_html = _future_block(projection, headline_season)
@@ -553,6 +556,9 @@ def build_page(projection, headline_season, meta):
             'position, with the arrow showing the expected move from where each club sits now. '
             'Select a club for its own page.') if standings is not None else (
             'Projected points are the average across every simulation.')
+    if LEAGUE['playoff']:
+        note += (' Rel is direct relegation. Play-off is the chance of finishing one place higher, which means a two-leg tie '
+                 'against a second-division club; its result is not predicted.')
     label = _season_label(headline_season)
     leader = projection[projection['Season'] == headline_season].sort_values('TitleProb', ascending=False).iloc[0]
     description = (f"{label} {LEAGUE['name']} projection: {leader['Team']} {leader['TitleProb'] * 100:.0f}% to win the title. "

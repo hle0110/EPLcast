@@ -11,9 +11,16 @@ LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_
 MIN_STAKE_SAMPLES = 100
 LOG_HORIZON_DAYS = 8
 STRAGGLER_DAYS = 7
-METRICS = [('TitleProb', 'win the title', lambda pos, n: pos == 1),
-           ('Top4Prob', 'finish top four', lambda pos, n: pos <= 4),
-           ('RelegationProb', 'be relegated', lambda pos, n: pos >= n - 2)]
+def stake_metrics(direct, playoff):
+    metrics = [('TitleProb', 'win the title', lambda pos, n: pos == 1),
+               ('Top4Prob', 'finish top four', lambda pos, n: pos <= 4),
+               ('RelegationProb', 'be relegated directly' if playoff else 'be relegated', lambda pos, n: pos > n - direct)]
+    if playoff:
+        metrics.append(('PlayoffProb', 'finish in the relegation play-off place', lambda pos, n: pos == n - direct))
+    return metrics
+
+
+METRICS = stake_metrics(LEAGUE['direct_relegation'], LEAGUE['playoff'])
 
 
 def position_probabilities(table, teams):
@@ -126,9 +133,22 @@ def match_stakes(results, season, fixtures):
     return stakes
 
 
-SCENARIO_TARGETS = [('stay up', lambda pos, n: pos <= n - 3, lambda others, n: np.sort(others, axis=1)[:, 2]),
-                    ('finish top four', lambda pos, n: pos <= 4, lambda others, n: -np.sort(-others, axis=1)[:, 3]),
-                    ('win the title', lambda pos, n: pos == 1, lambda others, n: others.max(axis=1))]
+def _finish_within(places_below):
+    return (lambda pos, n: pos <= n - places_below,
+            lambda others, n: -np.sort(-others, axis=1)[:, n - places_below - 1])
+
+
+def scenario_targets(direct, playoff):
+    if playoff:
+        survival = [('avoid direct relegation', *_finish_within(direct)),
+                    ('stay up without a play-off', *_finish_within(direct + 1))]
+    else:
+        survival = [('stay up', *_finish_within(direct))]
+    return survival + [('finish top four', lambda pos, n: pos <= 4, lambda others, n: -np.sort(-others, axis=1)[:, 3]),
+                       ('win the title', lambda pos, n: pos == 1, lambda others, n: others.max(axis=1))]
+
+
+SCENARIO_TARGETS = scenario_targets(LEAGUE['direct_relegation'], LEAGUE['playoff'])
 SCENARIO_RANGE = (0.005, 0.995)
 KEY_FIXTURES = 3
 KEY_FIXTURE_HORIZON = 5
