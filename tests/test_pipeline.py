@@ -1003,7 +1003,7 @@ def _remaining_fixture_rows(page):
     return [row for row in body.split('<tr>')[1:]]
 
 
-@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga')])
+@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga'), ('docs', 'bundesliga')])
 def test_generated_club_pages_have_scenarios_and_fixture_probabilities(site):
     import glob
     import re
@@ -1262,7 +1262,7 @@ def test_head_to_head_simulation_records_every_meeting(engineered):
         assert group['RelegationProb'].sum() == pytest.approx(3.0)
 
 
-@pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga')])
+@pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga'), ('bundesliga', 'Bundesliga')])
 def test_saved_league_fixture_list_is_complete_and_matches_the_results(folder, top):
     base = os.path.join(ROOT, 'data', folder)
     if not os.path.exists(os.path.join(base, 'fixtures.csv')):
@@ -1271,7 +1271,7 @@ def test_saved_league_fixture_list_is_complete_and_matches_the_results(folder, t
     results = pd.read_csv(os.path.join(base, 'matches.csv'), low_memory=False)
     season = int(results['season'].max())
     current = fixtures[fixtures['season'] == season]
-    assert schedule.schedule_problems(current) == []
+    assert schedule.schedule_problems(current, leagues.LEAGUES[folder]['teams']) == []
     played = results[(results['division'] == top) & (results['season'] == season)]
     listed = set(current['home_team_name']) | set(current['away_team_name'])
     assert set(played['home_team_name']) | set(played['away_team_name']) <= listed
@@ -1401,4 +1401,74 @@ def test_track_record_orders_a_moved_match_by_when_it_was_played():
     cumulative = insights.cumulative_track_record(records)
     assert [row['round'] for row in cumulative] == [14, 23, 15]
     assert [row['matches'] for row in cumulative] == [1, 2, 3]
+
+
+def test_relegation_settings_per_league():
+    for key in ['premier-league', 'serie-a', 'laliga']:
+        assert (leagues.LEAGUES[key]['direct_relegation'], leagues.LEAGUES[key]['playoff']) == (3, False)
+    assert (leagues.LEAGUES['bundesliga']['direct_relegation'], leagues.LEAGUES['bundesliga']['playoff']) == (2, True)
+
+
+def _eighteen_club_results(engineered, rule):
+    season = int(engineered['season'].max())
+    top = engineered[(engineered['division'] == 'Premier League') & (engineered['season'] == season - 1)]
+    teams = sorted(set(top['home_team_name']))[:18]
+    history = engineered[engineered['season'] < season]
+    history = history[~((history['division'] == 'Premier League') & (history['season'] == season - 1))]
+    _, ratings = features.compute_elo(history)
+    results = simulate.run_simulations(_FixedModel(), history, season - 1, teams, ratings, n_future_seasons=1,
+                                       n_simulations=40, project_current=True, head_to_head=rule)
+    return results, teams, season
+
+
+def test_eighteen_club_season_separates_direct_relegation_from_the_playoff(engineered):
+    results, teams, _ = _eighteen_club_results(engineered, 'germany')
+    summary = simulate.summarize_simulations(results, teams, direct=2, playoff=True)
+    for _, group in summary.groupby('Season'):
+        assert (group['Wins'] + group['Draws'] + group['Losses']).round(1).eq(34).all()
+        assert group['TitleProb'].sum() == pytest.approx(1.0)
+        assert group['RelegationProb'].sum() == pytest.approx(2.0)
+        assert group['PlayoffProb'].sum() == pytest.approx(1.0)
+    plain = simulate.summarize_simulations(results, teams, direct=3, playoff=False)
+    assert 'PlayoffProb' not in plain.columns
+    assert plain.groupby('Season')['RelegationProb'].sum().iloc[0] == pytest.approx(3.0)
+
+
+def test_playoff_leagues_have_their_own_targets_and_stakes():
+    assert [label for label, _, _ in insights.scenario_targets(3, False)] == ['stay up', 'finish top four', 'win the title']
+    targets = insights.scenario_targets(2, True)
+    assert [label for label, _, _ in targets] == ['avoid direct relegation', 'stay up without a play-off',
+                                                  'finish top four', 'win the title']
+    positions = np.arange(1, 19)
+    assert positions[targets[0][1](positions, 18)].max() == 16
+    assert positions[targets[1][1](positions, 18)].max() == 15
+    others = np.tile(np.arange(17, 0, -1), (2, 1))
+    assert list(targets[0][2](others, 18)) == [2, 2]
+    assert list(targets[1][2](others, 18)) == [3, 3]
+    twenty = np.tile(np.arange(19, 0, -1), (1, 1))
+    assert insights.scenario_targets(3, False)[0][2](twenty, 20)[0] == 3
+    metrics = {key: test for key, _, test in insights.stake_metrics(2, True)}
+    assert list(positions[metrics['RelegationProb'](positions, 18)]) == [17, 18]
+    assert list(positions[metrics['PlayoffProb'](positions, 18)]) == [16]
+
+
+def test_germany_ranks_goal_difference_and_goals_before_meetings():
+    rows = [('A', 'B', 1, 0), ('B', 'A', 0, 0), ('B', 'C', 5, 0), ('C', 'A', 1, 0)]
+    assert _ranked(rows, ['A', 'B', 'C'], head_to_head='germany')[0] == 'B'
+
+
+def test_germany_uses_the_meetings_when_goals_are_level():
+    rows = [('A', 'B', 2, 1), ('B', 'A', 1, 1), ('A', 'C', 0, 1), ('B', 'C', 1, 0), ('C', 'B', 0, 0), ('C', 'A', 0, 0)]
+    table = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head='germany')
+    level = table[table['Team'].isin(['A', 'B'])]
+    assert level['Points'].nunique() == 1 and level['GoalDiff'].nunique() == 1
+    assert list(level['Team']) == ['A', 'B']
+
+
+def test_bundesliga_names_reach_one_spelling():
+    league = leagues.LEAGUES['bundesliga']
+    assert league['names']["M'gladbach"] == league['aliases']['Borussia Mönchengladbach']
+    assert league['names']['FC Koln'] == league['aliases']['1. FC Köln']
+    assert len(set(league['aliases'].values())) == len(league['aliases']) == 17
+    assert dashboard.club_slug(league['aliases']['1. FC Köln']) == 'koln'
 

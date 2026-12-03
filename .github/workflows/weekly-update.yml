@@ -97,6 +97,29 @@ jobs:
           git checkout -- data/laliga docs/laliga predictions/laliga
           git clean -fdq data/laliga docs/laliga predictions/laliga
 
+      - name: Update Bundesliga
+        id: bundesliga
+        continue-on-error: true
+        env:
+          EPLCAST_LEAGUE: bundesliga
+        run: |
+          set +e
+          python update_data.py
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "update_data.py failed with exit code $status"
+            exit "$status"
+          fi
+          python pipeline_checks.py
+          python main.py
+
+      - name: Discard a failed Bundesliga build
+        if: steps.bundesliga.outcome == 'failure'
+        run: |
+          git checkout -- data/bundesliga docs/bundesliga predictions/bundesliga
+          git clean -fdq data/bundesliga docs/bundesliga predictions/bundesliga
+
       - name: Run tests
         run: |
           pip install pytest==9.1.1
@@ -134,6 +157,12 @@ jobs:
         if: steps.laliga.outcome == 'failure'
         run: |
           echo "::error::La Liga update failed, its last good build was kept"
+          exit 1
+
+      - name: Report a failed Bundesliga update
+        if: steps.bundesliga.outcome == 'failure'
+        run: |
+          echo "::error::Bundesliga update failed, its last good build was kept"
           exit 1
 
   keepalive:

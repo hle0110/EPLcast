@@ -37,12 +37,12 @@ def parse_schedule(entries, season):
     return frame.sort_values(['kickoff_utc', 'home_team_name'], kind='mergesort').reset_index(drop=True)
 
 
-def schedule_problems(frame):
+def schedule_problems(frame, size=TEAMS_PER_SEASON):
     problems = []
     teams = set(frame['home_team_name']) | set(frame['away_team_name'])
-    expected = TEAMS_PER_SEASON * (TEAMS_PER_SEASON - 1)
-    if len(teams) != TEAMS_PER_SEASON:
-        problems.append(f"{len(teams)} clubs instead of {TEAMS_PER_SEASON}")
+    expected = size * (size - 1)
+    if len(teams) != size:
+        problems.append(f"{len(teams)} clubs instead of {size}")
     if len(frame) != expected:
         problems.append(f"{len(frame)} fixtures instead of {expected}")
     if frame.duplicated(subset=['home_team_name', 'away_team_name']).any():

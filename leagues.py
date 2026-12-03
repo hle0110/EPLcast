@@ -140,6 +140,66 @@ LEAGUES = {
                        'still level. Meetings count once all of them have been played. Fair play points and a neutral-ground '
                        'play-off, the final steps, are replaced by lots.'),
     },
+    'bundesliga': {
+        'key': 'bundesliga',
+        'name': 'Bundesliga',
+        'divisions': {
+            'D1': ('Bundesliga', 1),
+            'D2': ('2. Bundesliga', 2),
+        },
+        'folder': 'bundesliga',
+        'feed': 'bundesliga',
+        'teams': 18,
+        'aliases': {
+            '1. FC Köln': 'Köln',
+            '1. FC Union Berlin': 'Union Berlin',
+            '1. FSV Mainz 05': 'Mainz',
+            'Bayer 04 Leverkusen': 'Bayer Leverkusen',
+            'Borussia Dortmund': 'Borussia Dortmund',
+            'Borussia Mönchengladbach': 'Borussia Mönchengladbach',
+            'Eintracht Frankfurt': 'Eintracht Frankfurt',
+            'FC Augsburg': 'Augsburg',
+            'FC Bayern München': 'Bayern Munich',
+            'FC Schalke 04': 'Schalke 04',
+            'Hamburger SV': 'Hamburg',
+            'SC Paderborn 07': 'Paderborn',
+            'SV Elversberg': 'Elversberg',
+            'SV Werder Bremen': 'Werder Bremen',
+            'Sport-Club Freiburg': 'Freiburg',
+            'TSG Hoffenheim': 'Hoffenheim',
+            'VfB Stuttgart': 'Stuttgart',
+        },
+        'direct_relegation': 2,
+        'playoff': True,
+        'names': {
+            'Braunschweig': 'Eintracht Braunschweig',
+            'Dortmund': 'Borussia Dortmund',
+            'Dresden': 'Dynamo Dresden',
+            'Ein Frankfurt': 'Eintracht Frankfurt',
+            'FC Koln': 'Köln',
+            'Fortuna Dusseldorf': 'Fortuna Düsseldorf',
+            'Greuther Furth': 'Greuther Fürth',
+            'Leverkusen': 'Bayer Leverkusen',
+            "M'gladbach": 'Borussia Mönchengladbach',
+            'Nurnberg': 'Nürnberg',
+            'Osnabruck': 'Osnabrück',
+            'St Pauli': 'St. Pauli',
+            'Wurzburger Kickers': 'Würzburger Kickers',
+        },
+        'timezone': 'Europe/Berlin',
+        'time_label': 'German time',
+        'head_to_head': 'germany',
+        'title_prefix': 'EPLcast Bundesliga',
+        'heading_prefix': 'Bundesliga ',
+        'data_note': ('top two German divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
+                      'the model learns from 2021-22 onward.'),
+        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for Germany.',
+        'ties_note': 'Ties are broken by goal difference, then goals scored, then the meetings between the level clubs.',
+        'rules_note': ('Clubs level on points are separated by goal difference, goals scored, the aggregate score of their '
+                       'meetings, away goals in those meetings and all away goals. Meetings count once both have been played. '
+                       'A final neutral-ground play-off is replaced by lots. Seventeenth and eighteenth go down; sixteenth '
+                       'plays a two-leg tie against a second-division club, which is not predicted.'),
+    },
 }
 
 
