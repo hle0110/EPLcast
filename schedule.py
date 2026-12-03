@@ -52,6 +52,20 @@ def schedule_problems(frame, size=TEAMS_PER_SEASON):
     return problems
 
 
+def repair_reversed_legs(frame):
+    frame = frame.copy()
+    pairs = list(zip(frame['home_team_name'], frame['away_team_name']))
+    for home, away in sorted(set(pairs)):
+        rows = [i for i, pair in zip(frame.index, pairs) if pair == (home, away)]
+        if len(rows) != 2 or (away, home) in pairs:
+            continue
+        later = frame.loc[rows, 'kickoff_utc'].astype(str).idxmax()
+        frame.loc[later, ['home_team_name', 'away_team_name']] = [away, home]
+        print(f"::warning::fixture feed lists {home} v {away} twice and never the return, "
+              f"treating the later one as {away} v {home}")
+    return frame
+
+
 def fetch_schedule(season):
     url = SCHEDULE_URL.format(season=season)
     last_error = None
@@ -73,6 +87,7 @@ def update_schedule(season, path=SCHEDULE_PATH):
     if fresh is None:
         print("::warning::fixture list download failed, using the last saved copy")
         return False
+    fresh = repair_reversed_legs(fresh)
     problems = schedule_problems(fresh)
     if problems:
         print(f"::warning::fixture list rejected ({', '.join(problems)}), using the last saved copy")

@@ -200,6 +200,64 @@ LEAGUES = {
                        'A final neutral-ground play-off is replaced by lots. Seventeenth and eighteenth go down; sixteenth '
                        'plays a two-leg tie against a second-division club, which is not predicted.'),
     },
+    'ligue-1': {
+        'key': 'ligue-1',
+        'name': 'Ligue 1',
+        'divisions': {
+            'F1': ('Ligue 1', 1),
+            'F2': ('Ligue 2', 2),
+        },
+        'folder': 'ligue-1',
+        'feed': 'ligue-1',
+        'teams': 18,
+        'aliases': {
+            'AJ Auxerre': 'Auxerre',
+            'AS Monaco': 'Monaco',
+            'Angers SCO': 'Angers',
+            'Estac Troyes': 'Troyes',
+            'FC Lorient': 'Lorient',
+            'Havre Athletic Club': 'Le Havre',
+            'LOSC Lille': 'Lille',
+            'Le Mans FC': 'Le Mans',
+            'OGC Nice': 'Nice',
+            'Olympique Lyonnais': 'Lyon',
+            'Olympique de Marseille': 'Marseille',
+            'Paris Saint-Germain': 'Paris Saint-Germain',
+            'RC Lens': 'Lens',
+            'RC Strasbourg Alsace': 'Strasbourg',
+            'Stade Brestois 29': 'Brest',
+            'Stade Rennais FC': 'Rennes',
+            'Toulouse FC': 'Toulouse',
+        },
+        'direct_relegation': 2,
+        'playoff': True,
+        'names': {
+            'Ajaccio GFCO': 'Gazélec Ajaccio',
+            'Beziers': 'Béziers',
+            'Bourg Peronnas': 'Bourg-Péronnas',
+            'Chateauroux': 'Châteauroux',
+            'Nimes': 'Nîmes',
+            'Orleans': 'Orléans',
+            'Paris SG': 'Paris Saint-Germain',
+            'Pau FC': 'Pau',
+            'Quevilly Rouen': 'Quevilly-Rouen',
+            'St Etienne': 'Saint-Étienne',
+        },
+        'timezone': 'Europe/Paris',
+        'time_label': 'French time',
+        'head_to_head': 'france',
+        'title_prefix': 'EPLcast Ligue 1',
+        'heading_prefix': 'Ligue 1 ',
+        'data_note': ('top two French divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
+                      'the model learns from 2021-22 onward.'),
+        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for France.',
+        'ties_note': 'Ties are broken by goal difference, then the meetings between the level clubs.',
+        'rules_note': ('Clubs level on points are separated by goal difference, then points and goal difference in their '
+                       'meetings, goals scored, wins and away wins. Meetings count once both have been played. The disciplinary '
+                       'record and the draw that follow are replaced by lots. Seventeenth and eighteenth go down; sixteenth '
+                       'plays a two-leg tie against a second-division club, which is not predicted. The fourth club may have to '
+                       'qualify for the Champions League.'),
+    },
 }
 
 

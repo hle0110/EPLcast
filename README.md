@@ -1,8 +1,8 @@
 # EPLcast
 
-Premier League, Serie A, La Liga and Bundesliga match prediction and season projection.
+Premier League, Serie A, La Liga, Bundesliga and Ligue 1 match prediction and season projection.
 
-**[Premier League](https://hle0110.github.io/EPLcast/)**, **[Serie A](https://hle0110.github.io/EPLcast/serie-a/)**, **[La Liga](https://hle0110.github.io/EPLcast/laliga/)** and **[Bundesliga](https://hle0110.github.io/EPLcast/bundesliga/)**, updated automatically twice a week.
+**[Premier League](https://hle0110.github.io/EPLcast/)**, **[Serie A](https://hle0110.github.io/EPLcast/serie-a/)**, **[La Liga](https://hle0110.github.io/EPLcast/laliga/)**, **[Bundesliga](https://hle0110.github.io/EPLcast/bundesliga/)** and **[Ligue 1](https://hle0110.github.io/EPLcast/ligue-1/)**, updated automatically twice a week.
 
 ## What it does
 
@@ -16,13 +16,13 @@ Each league's site has five sections:
 - **Accuracy**: season by season results against held-out matches, a comparison with bookmakers' closing odds, a calibration check, and a live record of predictions saved before kick-off.
 - **Method**: how the model and simulation work, and what they cannot see.
 
-The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`, with the same three files under `serie-a/api/`, `laliga/api/` and `bundesliga/api/`.
+The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`, with the same three files under `serie-a/api/`, `laliga/api/`, `bundesliga/api/` and `ligue-1/api/`.
 
-Each league has its own model, trained on every match since the 2021/22 season in the top four English divisions, or the top two Italian, Spanish or German divisions, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first top-flight season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
+Each league has its own model, trained on every match since the 2021/22 season in the top four English divisions, or the top two Italian, Spanish, German or French divisions, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first top-flight season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
 
 ## Leagues
 
-Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; the others use `data/<league>/`, `predictions/<league>/` and `docs/<league>/`, where `<league>` is `serie-a`, `laliga` or `bundesliga`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE` to run the same commands for another league:
+Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; the others use `data/<league>/`, `predictions/<league>/` and `docs/<league>/`, where `<league>` is `serie-a`, `laliga`, `bundesliga` or `ligue-1`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE` to run the same commands for another league:
 
 ```bash
 EPLCAST_LEAGUE=serie-a python update_data.py
@@ -35,11 +35,13 @@ La Liga follows [article 29 of the Spanish federation's competition rules](https
 
 The Bundesliga follows [section 2 of the DFL match rules](https://media.bundesliga-gruppe.de/sites/2/2026/08/Spielordnung-SpOL-2026-08-04-Stand.pdf): goal difference, goals scored, the aggregate of the meetings between level clubs, away goals in them and all away goals, with lots in place of the final play-off. Two clubs go down directly and the third from bottom plays a two-leg tie against a second-division club. The two chances are shown separately and the tie is not predicted.
 
+Ligue 1 follows [article 518 ter of the LFP competition rules for 2026/27](https://www.lfp.fr/assets/26_27_LFP_STATUTS_REGLEMENTS_08_09_2026_f2aaaaa325.pdf): goal difference, then points and goal difference in the meetings between level clubs, goals scored, wins and away wins, with lots in place of the disciplinary record. Relegation works as in the Bundesliga. Its fixture feed has listed one return match with the clubs the wrong way round; where a pairing appears twice and its reverse never, the later one is reversed and the run logs a warning.
+
 If an update for a league other than the Premier League fails, the other leagues still publish, the failed one keeps its last good build and the run is marked failed.
 
 ## Accuracy
 
-Current accuracy and log loss, with bookmakers' closing odds and an always-home-win baseline for comparison, are on each league's Accuracy page: [Premier League](https://hle0110.github.io/EPLcast/accuracy.html), [Serie A](https://hle0110.github.io/EPLcast/serie-a/accuracy.html), [La Liga](https://hle0110.github.io/EPLcast/laliga/accuracy.html) and [Bundesliga](https://hle0110.github.io/EPLcast/bundesliga/accuracy.html). They are recalculated on every run over that league's matches from 2023/24 onward, each season predicted by a model trained only on games played before it started, so they move as the season goes on. Published football models rarely clear the mid 50s on three way outcome prediction, since a team can dominate a match and still lose to a deflection.
+Current accuracy and log loss, with bookmakers' closing odds and an always-home-win baseline for comparison, are on each league's Accuracy page: [Premier League](https://hle0110.github.io/EPLcast/accuracy.html), [Serie A](https://hle0110.github.io/EPLcast/serie-a/accuracy.html), [La Liga](https://hle0110.github.io/EPLcast/laliga/accuracy.html), [Bundesliga](https://hle0110.github.io/EPLcast/bundesliga/accuracy.html) and [Ligue 1](https://hle0110.github.io/EPLcast/ligue-1/accuracy.html). They are recalculated on every run over that league's matches from 2023/24 onward, each season predicted by a model trained only on games played before it started, so they move as the season goes on. Published football models rarely clear the mid 50s on three way outcome prediction, since a team can dominate a match and still lose to a deflection.
 
 Premier League season projections are checked separately by replaying 2023/24 to 2025/26 from three points in each season; this has not been done for the other leagues. In England, clubs in their first Premier League season had been overrated all season long, by about 0.16 points a game, so the model now learns that effect directly.
 

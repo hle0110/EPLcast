@@ -27,6 +27,8 @@ def local_time(timestamp):
         return stamp.tz_convert('UTC').strftime('%a %-d %b, time TBC')
     if LOCAL_ZONE is not None:
         stamp = stamp.tz_convert(LOCAL_ZONE)
+    if stamp.strftime('%H:%M') == '00:00':
+        return stamp.strftime('%a %-d %b, time TBC')
     return stamp.strftime('%a %-d %b, %H:%M')
 
 

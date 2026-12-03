@@ -120,6 +120,29 @@ jobs:
           git checkout -- data/bundesliga docs/bundesliga predictions/bundesliga
           git clean -fdq data/bundesliga docs/bundesliga predictions/bundesliga
 
+      - name: Update Ligue 1
+        id: ligue1
+        continue-on-error: true
+        env:
+          EPLCAST_LEAGUE: ligue-1
+        run: |
+          set +e
+          python update_data.py
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "update_data.py failed with exit code $status"
+            exit "$status"
+          fi
+          python pipeline_checks.py
+          python main.py
+
+      - name: Discard a failed Ligue 1 build
+        if: steps.ligue1.outcome == 'failure'
+        run: |
+          git checkout -- data/ligue-1 docs/ligue-1 predictions/ligue-1
+          git clean -fdq data/ligue-1 docs/ligue-1 predictions/ligue-1
+
       - name: Run tests
         run: |
           pip install pytest==9.1.1
@@ -163,6 +186,12 @@ jobs:
         if: steps.bundesliga.outcome == 'failure'
         run: |
           echo "::error::Bundesliga update failed, its last good build was kept"
+          exit 1
+
+      - name: Report a failed Ligue 1 update
+        if: steps.ligue1.outcome == 'failure'
+        run: |
+          echo "::error::Ligue 1 update failed, its last good build was kept"
           exit 1
 
   keepalive:

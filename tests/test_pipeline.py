@@ -1003,7 +1003,7 @@ def _remaining_fixture_rows(page):
     return [row for row in body.split('<tr>')[1:]]
 
 
-@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga'), ('docs', 'bundesliga')])
+@pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga'), ('docs', 'bundesliga'), ('docs', 'ligue-1')])
 def test_generated_club_pages_have_scenarios_and_fixture_probabilities(site):
     import glob
     import re
@@ -1262,7 +1262,7 @@ def test_head_to_head_simulation_records_every_meeting(engineered):
         assert group['RelegationProb'].sum() == pytest.approx(3.0)
 
 
-@pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga'), ('bundesliga', 'Bundesliga')])
+@pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga'), ('bundesliga', 'Bundesliga'), ('ligue-1', 'Ligue 1')])
 def test_saved_league_fixture_list_is_complete_and_matches_the_results(folder, top):
     base = os.path.join(ROOT, 'data', folder)
     if not os.path.exists(os.path.join(base, 'fixtures.csv')):
@@ -1406,7 +1406,8 @@ def test_track_record_orders_a_moved_match_by_when_it_was_played():
 def test_relegation_settings_per_league():
     for key in ['premier-league', 'serie-a', 'laliga']:
         assert (leagues.LEAGUES[key]['direct_relegation'], leagues.LEAGUES[key]['playoff']) == (3, False)
-    assert (leagues.LEAGUES['bundesliga']['direct_relegation'], leagues.LEAGUES['bundesliga']['playoff']) == (2, True)
+    for key in ['bundesliga', 'ligue-1']:
+        assert (leagues.LEAGUES[key]['direct_relegation'], leagues.LEAGUES[key]['playoff']) == (2, True)
 
 
 def _eighteen_club_results(engineered, rule):
@@ -1471,4 +1472,74 @@ def test_bundesliga_names_reach_one_spelling():
     assert league['names']['FC Koln'] == league['aliases']['1. FC Köln']
     assert len(set(league['aliases'].values())) == len(league['aliases']) == 17
     assert dashboard.club_slug(league['aliases']['1. FC Köln']) == 'koln'
+
+
+def test_france_uses_the_meetings_before_goals_scored():
+    rows = [('A', 'B', 1, 0), ('B', 'A', 1, 1), ('A', 'C', 0, 1), ('B', 'C', 5, 4)]
+    table = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head='france')
+    assert table['Points'].tolist() == [4, 4, 3]
+    assert table['GoalDiff'].tolist() == [0, 0, 0]
+    assert table['Team'].tolist() == ['A', 'B', 'C']
+    goals_first = main.actual_table(_mini_results(rows), ['A', 'B', 'C'], head_to_head=False)
+    assert goals_first.set_index('Team')['GoalDiff'].eq(0).all()
+
+
+def test_france_ranks_goal_difference_before_the_meetings():
+    rows = [('A', 'B', 1, 0), ('B', 'A', 0, 0), ('B', 'C', 9, 0), ('C', 'A', 1, 0)]
+    assert _ranked(rows, ['A', 'B', 'C'], head_to_head='france')[0] == 'B'
+
+
+def test_eighteen_club_french_season_ranks_every_simulation(engineered):
+    results, teams, season = _eighteen_club_results(engineered, 'france')
+    for table in results['tables'].values():
+        assert table['Ladder'] == 'france' and 'TitleSwap' not in table
+        positions = simulate.finishing_positions(table)
+        assert all(sorted(row) == list(range(1, 19)) for row in positions)
+        ordered = np.take_along_axis(table['Points'], np.argsort(positions, axis=1), axis=1)
+        assert (np.diff(ordered, axis=1) <= 0).all()
+
+
+def _double_listed_fixtures():
+    teams = [f'Club{i}' for i in range(18)]
+    rows = [(home, away) for home in teams for away in teams if home != away]
+    frame = pd.DataFrame(rows, columns=['home_team_name', 'away_team_name'])
+    frame['kickoff_utc'] = '2026-09-01 19:00'
+    broken = frame.index[(frame['home_team_name'] == 'Club1') & (frame['away_team_name'] == 'Club0')][0]
+    frame.loc[broken, ['home_team_name', 'away_team_name', 'kickoff_utc']] = ['Club0', 'Club1', '2027-03-05 23:00']
+    return frame
+
+
+def test_a_return_leg_listed_the_wrong_way_round_is_corrected_with_a_warning(capsys):
+    frame = _double_listed_fixtures()
+    assert 'duplicate fixtures' in schedule.schedule_problems(frame, 18)
+    repaired = schedule.repair_reversed_legs(frame)
+    assert schedule.schedule_problems(repaired, 18) == []
+    moved = repaired[(repaired['home_team_name'] == 'Club1') & (repaired['away_team_name'] == 'Club0')]
+    assert moved['kickoff_utc'].tolist() == ['2027-03-05 23:00']
+    assert '::warning::' in capsys.readouterr().out
+
+
+def test_other_duplicate_fixtures_are_still_rejected(capsys):
+    frame = _double_listed_fixtures()
+    tripled = pd.concat([frame, frame[(frame['home_team_name'] == 'Club0') & (frame['away_team_name'] == 'Club1')].head(1)])
+    assert schedule.schedule_problems(schedule.repair_reversed_legs(tripled), 18) != []
+    clean = schedule.repair_reversed_legs(_double_listed_fixtures())
+    capsys.readouterr()
+    pd.testing.assert_frame_equal(schedule.repair_reversed_legs(clean), clean)
+    assert capsys.readouterr().out == ''
+
+
+def test_ligue_1_names_reach_one_spelling():
+    league = leagues.LEAGUES['ligue-1']
+    assert league['names']['Paris SG'] == league['aliases']['Paris Saint-Germain']
+    assert len(set(league['aliases'].values())) == len(league['aliases']) == 17
+    assert dashboard.club_slug(league['names']['St Etienne']) == 'saint-etienne'
+
+
+def test_a_local_midnight_placeholder_is_not_shown_as_a_time(monkeypatch):
+    from zoneinfo import ZoneInfo
+    monkeypatch.setattr(site_builder, 'LOCAL_ZONE', ZoneInfo('Europe/Paris'))
+    assert site_builder.local_time(pd.Timestamp('2027-03-05 23:00', tz='UTC')) == 'Sat 6 Mar, time TBC'
+    assert site_builder.local_time(pd.Timestamp('2027-05-01 22:00', tz='UTC')) == 'Sun 2 May, time TBC'
+    assert site_builder.local_time(pd.Timestamp('2027-03-05 19:45', tz='UTC')) == 'Fri 5 Mar, 20:45'
 
