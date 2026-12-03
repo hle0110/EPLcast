@@ -1,0 +1,86 @@
+{
+ "generated": "2026-12-03",
+ "held_out": {
+  "matches": 1017,
+  "accuracy": 0.5221,
+  "log_loss": 0.9878,
+  "baseline": 0.4267,
+  "book_accuracy": 0.5526,
+  "book_log_loss": 0.9641
+ },
+ "seasons": [
+  {
+   "season": "2023-24",
+   "matches": 306,
+   "baseline": 0.4379,
+   "accuracy": 0.5065,
+   "log_loss": 0.9898,
+   "book_accuracy": 0.5654,
+   "book_log_loss": 0.9459,
+   "draw_factor": 1.09
+  },
+  {
+   "season": "2024-25",
+   "matches": 306,
+   "baseline": 0.3856,
+   "accuracy": 0.4739,
+   "log_loss": 1.0156,
+   "book_accuracy": 0.5294,
+   "book_log_loss": 0.987,
+   "draw_factor": 1.15
+  },
+  {
+   "season": "2025-26",
+   "matches": 306,
+   "baseline": 0.4379,
+   "accuracy": 0.5588,
+   "log_loss": 0.9611,
+   "book_accuracy": 0.5654,
+   "book_log_loss": 0.951,
+   "draw_factor": 1.12
+  },
+  {
+   "season": "2026-27",
+   "matches": 99,
+   "baseline": 0.4848,
+   "accuracy": 0.6061,
+   "log_loss": 0.978,
+   "book_accuracy": 0.5455,
+   "book_log_loss": 0.9898,
+   "draw_factor": 1.09
+  }
+ ],
+ "calibration": [
+  {
+   "range": "0-20%",
+   "predicted": 0.1435,
+   "observed": 0.1487,
+   "count": 558
+  },
+  {
+   "range": "20-35%",
+   "predicted": 0.2697,
+   "observed": 0.2739,
+   "count": 1413
+  },
+  {
+   "range": "35-50%",
+   "predicted": 0.4201,
+   "observed": 0.4044,
+   "count": 549
+  },
+  {
+   "range": "50-65%",
+   "predicted": 0.5685,
+   "observed": 0.5535,
+   "count": 374
+  },
+  {
+   "range": "65-100%",
+   "predicted": 0.7169,
+   "observed": 0.7516,
+   "count": 157
+  }
+ ],
+ "live": null
+}
