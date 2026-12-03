@@ -8,7 +8,7 @@ Premier League, Serie A and La Liga match prediction and season projection.
 
 Points already won are taken from real results, and every remaining fixture is simulated 5,000 times in its published order to project how the season finishes, with title, top four and relegation probabilities. Once a season ends the projection rolls forward to the next one.
 
-The site has five sections:
+Each league's site has five sections:
 
 - **Table**: live table, projected finish, title, top four and relegation chances, the live track record against bookmakers, the title, top four and relegation races over the season, and the probability of every club finishing in every position.
 - **Matches**: home, draw and away probabilities for the next round, and how each result would change the season for both clubs.
@@ -16,9 +16,9 @@ The site has five sections:
 - **Accuracy**: season by season results against held-out matches, a comparison with bookmakers' closing odds, a calibration check, and a live record of predictions saved before kick-off.
 - **Method**: how the model and simulation work, and what they cannot see.
 
-The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`.
+The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`, with the same three files under `serie-a/api/` and `laliga/api/`.
 
-The model is trained on every match in the top four English divisions since the 2021/22 season, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first Premier League season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
+Each league has its own model, trained on every match since the 2021/22 season in the top four English divisions, or the top two Italian or Spanish divisions, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first top-flight season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
 
 ## Leagues
 
@@ -29,7 +29,7 @@ EPLCAST_LEAGUE=serie-a python update_data.py
 EPLCAST_LEAGUE=serie-a python main.py
 ```
 
-Serie A is ranked by points, then head-to-head points and goal difference, goal difference and goals scored, with a play-off for first place or between 17th and 18th ([FIGC notice 244/A, 2026-27](https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf)). Play-offs are estimated from the match model, and the exception for clubs in a European final is not modelled. Points deductions are not modelled. The model settings were tuned on English data. 
+Serie A is ranked by points, then head-to-head points and goal difference, goal difference and goals scored, with a play-off for first place or between 17th and 18th ([FIGC notice 244/A, 2026-27](https://files.figc.it/version/c:ZmUzYzk0MzUtMzU0Zi00:YTk3YzZiZGEtYmExYi00/244%20-%20Deroga%20art.%2051%20NOIF%20-%20Determinazione%20classifica%20Campionato%20Serie%20A%20ss%202026%20-%202027.pdf)). Play-offs are estimated from the match model, and the exception for clubs in a European final is not modelled. Points deductions are not modelled. The model settings were tuned on English data.
 
 La Liga follows [article 29 of the Spanish federation's competition rules](https://rfef.es/sites/default/files/2025-11/20251112_Reglamento_de_Competiciones_2025.pdf): clubs level on points are separated by their meetings, then overall goal difference and goals scored, starting again for any clubs still level. Fair play points and the final play-off are replaced by lots.
 
@@ -37,13 +37,13 @@ If a Serie A or La Liga update fails, the other leagues still publish, the faile
 
 ## Accuracy
 
-Current accuracy and log loss, with bookmakers' closing odds and an always-home-win baseline for comparison, are on the [Accuracy page](https://hle0110.github.io/EPLcast/accuracy.html). They are recalculated on every run over Premier League matches from 2023/24 onward, each season predicted by a model trained only on games played before it started, so they move as the season goes on. Published football models rarely clear the mid 50s on three way outcome prediction, since a team can dominate a match and still lose to a deflection.
+Current accuracy and log loss, with bookmakers' closing odds and an always-home-win baseline for comparison, are on each league's Accuracy page: [Premier League](https://hle0110.github.io/EPLcast/accuracy.html), [Serie A](https://hle0110.github.io/EPLcast/serie-a/accuracy.html) and [La Liga](https://hle0110.github.io/EPLcast/laliga/accuracy.html). They are recalculated on every run over that league's matches from 2023/24 onward, each season predicted by a model trained only on games played before it started, so they move as the season goes on. Published football models rarely clear the mid 50s on three way outcome prediction, since a team can dominate a match and still lose to a deflection.
 
-Season projections are checked separately by replaying 2023/24 to 2025/26 from three points in each season. Clubs in their first Premier League season had been overrated all season long, by about 0.16 points a game, so the model now learns that effect directly.
+Premier League season projections are checked separately by replaying 2023/24 to 2025/26 from three points in each season; this has not been done for Serie A or La Liga. In England, clubs in their first Premier League season had been overrated all season long, by about 0.16 points a game, so the model now learns that effect directly.
 
 ## Staying current
 
-A GitHub Actions workflow runs every Tuesday and Friday on GitHub's servers. Tuesday picks up the weekend round, Friday picks up midweek fixtures, which account for about a fifth of all matches across the four divisions. It downloads the latest results and closing odds from football data co uk and the fixture list from fixturedownload.com, retrains, rebuilds the projection and publishes the updated site. No local machine involved.
+A GitHub Actions workflow is scheduled every Tuesday and Friday on GitHub's servers, and often starts hours late. Tuesday picks up the weekend round, Friday picks up midweek fixtures. For each league it downloads the latest results and closing odds from football data co uk and the fixture list from fixturedownload.com, retrains, rebuilds the projection and publishes the updated site. Predictions are saved for the next round and every other match in the following eight days. No local machine involved.
 
 ## Running locally
 
@@ -53,11 +53,11 @@ python update_data.py
 python main.py
 ```
 
-Needs pandas, numpy and scikit learn. A full run takes under a minute and writes the site to `docs/`, plus these files in `predictions/`:
+Needs pandas, numpy and scikit learn. These commands run the Premier League. A full run takes under a minute and writes the site to `docs/`, plus these files in `predictions/`:
 
 | File | Contents |
 |---|---|
-| `epl_season_projection.csv` | Projected points and probabilities for every club |
+| `epl_season_projection.csv` (`season_projection.csv` for other leagues) | Projected points and probabilities for every club |
 | `position_probabilities.csv` | Chance of each club finishing in each position |
 | `probability_history.csv` | Probabilities recorded whenever they move, for the race charts |
 | `match_predictions.csv` | Every match prediction, saved before kick-off |
@@ -68,9 +68,9 @@ Tests run with `python -m pytest tests`, covering data integrity, projection mat
 
 ## Limitations
 
-Promotion and relegation are not modelled for future seasons, so anything beyond the current one uses today's 20 clubs. Injuries, transfers and fixture congestion are not represented. If the fixture list cannot be fetched, the last saved copy is used, and without one the remaining fixtures are simulated in a random order and the Matches page stays empty.
+Promotion and relegation are not modelled for future seasons, so anything beyond the current one uses each league's current 20 clubs. Injuries, transfers and fixture congestion are not represented. If the fixture list cannot be fetched, the last saved copy is used, and without one the remaining fixtures are simulated in a random order and the Matches page stays empty.
 
-Season rollover is not automated. Promotion and relegation for 2027-28 require a manual update of the team list: when the promoted clubs are known, check that the fixture source's spellings map to the names in the results data (`SCHEDULE_ALIASES` in `schedule.py`). If a spelling does not map, the scheduled run fails its data health check once the new season's clubs can be inferred from the results data, usually after the Championship's opening weekend and before the Premier League starts, and keeps failing until the alias is added. Before that point a misspelling cannot be detected.
+Season rollover is not automated. Promotion and relegation for 2027-28 require a manual check of club names: when the promoted clubs are known, make sure the fixture source's spellings map to the names in the results data (`aliases`, and for La Liga `names`, in `leagues.py`). In England, if a spelling does not map, the scheduled run fails its data health check once the new season's clubs can be inferred from the results data, usually after the Championship's opening weekend and before the Premier League starts, and keeps failing until the alias is added. For Italy and Spain only two divisions are loaded, so the new clubs may not be inferred until they have played.
 
 Data from [football-data.co.uk](https://www.football-data.co.uk/) and [fixturedownload.com](https://fixturedownload.com/). Predictions are statistical estimates, not betting advice.
 
