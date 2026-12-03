@@ -1,0 +1,307 @@
+season,round,kickoff_utc,home_team_name,away_team_name
+2026,1,2026-08-21 18:45,Marseille,Strasbourg
+2026,1,2026-08-22 15:15,Lens,Auxerre
+2026,1,2026-08-22 18:45,Le Mans,Brest
+2026,1,2026-08-22 18:45,Nice,Lorient
+2026,1,2026-08-22 18:45,Toulouse,Lyon
+2026,1,2026-08-22 18:45,Troyes,Paris FC
+2026,1,2026-08-23 13:00,Angers,Lille
+2026,1,2026-08-23 15:15,Le Havre,Monaco
+2026,1,2026-08-23 18:45,Rennes,Paris Saint-Germain
+2026,2,2026-08-28 18:45,Lille,Paris Saint-Germain
+2026,2,2026-08-29 15:15,Strasbourg,Lens
+2026,2,2026-08-29 18:45,Auxerre,Angers
+2026,2,2026-08-29 18:45,Brest,Toulouse
+2026,2,2026-08-29 18:45,Lorient,Troyes
+2026,2,2026-08-29 18:45,Lyon,Le Havre
+2026,2,2026-08-30 13:00,Paris FC,Nice
+2026,2,2026-08-30 15:15,Rennes,Le Mans
+2026,2,2026-08-30 18:45,Monaco,Marseille
+2026,3,2026-09-03 18:45,Toulouse,Lille
+2026,3,2026-09-04 17:00,Lyon,Auxerre
+2026,3,2026-09-04 19:05,Paris Saint-Germain,Monaco
+2026,3,2026-09-05 15:15,Lens,Lorient
+2026,3,2026-09-05 18:45,Le Havre,Brest
+2026,3,2026-09-05 18:45,Nice,Le Mans
+2026,3,2026-09-06 13:00,Troyes,Strasbourg
+2026,3,2026-09-06 15:15,Angers,Rennes
+2026,3,2026-09-06 18:45,Marseille,Paris FC
+2026,4,2026-09-11 18:45,Rennes,Marseille
+2026,4,2026-09-12 15:15,Strasbourg,Monaco
+2026,4,2026-09-12 18:45,Auxerre,Nice
+2026,4,2026-09-12 18:45,Le Havre,Angers
+2026,4,2026-09-12 18:45,Lorient,Toulouse
+2026,4,2026-09-12 18:45,Paris FC,Lyon
+2026,4,2026-09-13 13:00,Lille,Troyes
+2026,4,2026-09-13 15:15,Le Mans,Lens
+2026,4,2026-09-13 18:45,Brest,Paris Saint-Germain
+2026,5,2026-09-18 18:45,Monaco,Lens
+2026,5,2026-09-19 15:15,Paris FC,Strasbourg
+2026,5,2026-09-19 18:45,Angers,Troyes
+2026,5,2026-09-19 18:45,Le Mans,Lorient
+2026,5,2026-09-19 18:45,Lyon,Rennes
+2026,5,2026-09-19 18:45,Toulouse,Le Havre
+2026,5,2026-09-20 13:00,Auxerre,Brest
+2026,5,2026-09-20 15:15,Nice,Lille
+2026,5,2026-09-20 18:45,Marseille,Paris Saint-Germain
+2026,6,2026-10-09 18:45,Lens,Lyon
+2026,6,2026-10-10 15:15,Lille,Le Havre
+2026,6,2026-10-10 18:45,Brest,Angers
+2026,6,2026-10-10 18:45,Lorient,Paris FC
+2026,6,2026-10-10 18:45,Monaco,Toulouse
+2026,6,2026-10-10 18:45,Paris Saint-Germain,Le Mans
+2026,6,2026-10-11 13:00,Nice,Strasbourg
+2026,6,2026-10-11 15:15,Rennes,Auxerre
+2026,6,2026-10-11 18:45,Troyes,Marseille
+2026,7,2026-10-16 18:45,Le Mans,Toulouse
+2026,7,2026-10-17 15:15,Strasbourg,Paris Saint-Germain
+2026,7,2026-10-17 18:45,Lille,Brest
+2026,7,2026-10-17 18:45,Troyes,Lens
+2026,7,2026-10-18 13:00,Angers,Marseille
+2026,7,2026-10-18 15:15,Le Havre,Auxerre
+2026,7,2026-10-18 15:15,Lorient,Monaco
+2026,7,2026-10-18 15:15,Paris FC,Rennes
+2026,7,2026-10-18 18:45,Lyon,Nice
+2026,8,2026-10-23 18:45,Brest,Nice
+2026,8,2026-10-24 18:45,Lens,Paris FC
+2026,8,2026-10-25 14:00,Monaco,Lille
+2026,8,2026-10-25 16:15,Angers,Lorient
+2026,8,2026-10-25 16:15,Auxerre,Le Mans
+2026,8,2026-10-25 16:15,Marseille,Le Havre
+2026,8,2026-10-25 16:15,Rennes,Strasbourg
+2026,8,2026-10-25 16:15,Toulouse,Troyes
+2026,8,2026-10-26 19:30,Paris Saint-Germain,Lyon
+2026,9,2026-10-30 18:00,Le Havre,Paris Saint-Germain
+2026,9,2026-10-30 18:00,Nice,Rennes
+2026,9,2026-10-30 20:05,Lille,Lens
+2026,9,2026-10-31 19:45,Troyes,Le Mans
+2026,9,2026-11-01 14:00,Strasbourg,Auxerre
+2026,9,2026-11-01 16:15,Lyon,Angers
+2026,9,2026-11-01 16:15,Paris FC,Monaco
+2026,9,2026-11-01 19:45,Marseille,Toulouse
+2026,9,2026-11-02 19:45,Lorient,Brest
+2026,10,2026-11-06 19:45,Toulouse,Strasbourg
+2026,10,2026-11-07 18:00,Auxerre,Paris FC
+2026,10,2026-11-07 20:05,Paris Saint-Germain,Troyes
+2026,10,2026-11-08 14:00,Rennes,Lille
+2026,10,2026-11-08 16:15,Angers,Nice
+2026,10,2026-11-08 16:15,Brest,Lyon
+2026,10,2026-11-08 16:15,Le Havre,Lorient
+2026,10,2026-11-08 16:15,Le Mans,Monaco
+2026,10,2026-11-08 19:45,Lens,Marseille
+2026,11,2026-11-20 19:45,Troyes,Le Havre
+2026,11,2026-11-21 16:15,Nice,Paris Saint-Germain
+2026,11,2026-11-21 19:45,Lens,Toulouse
+2026,11,2026-11-21 19:45,Lille,Lyon
+2026,11,2026-11-21 19:45,Monaco,Auxerre
+2026,11,2026-11-21 19:45,Strasbourg,Brest
+2026,11,2026-11-22 14:00,Paris FC,Angers
+2026,11,2026-11-22 16:15,Lorient,Rennes
+2026,11,2026-11-22 19:45,Marseille,Le Mans
+2026,12,2026-11-27 19:45,Brest,Paris FC
+2026,12,2026-11-28 16:15,Angers,Lens
+2026,12,2026-11-28 19:45,Le Havre,Strasbourg
+2026,12,2026-11-28 19:45,Le Mans,Lille
+2026,12,2026-11-28 19:45,Nice,Troyes
+2026,12,2026-11-28 19:45,Paris Saint-Germain,Lorient
+2026,12,2026-11-29 14:00,Auxerre,Marseille
+2026,12,2026-11-29 16:15,Toulouse,Rennes
+2026,12,2026-11-29 19:45,Lyon,Monaco
+2026,13,2026-12-04 19:45,Toulouse,Paris Saint-Germain
+2026,13,2026-12-05 16:15,Lille,Auxerre
+2026,13,2026-12-05 19:45,Lens,Le Havre
+2026,13,2026-12-05 19:45,Monaco,Angers
+2026,13,2026-12-05 19:45,Paris FC,Le Mans
+2026,13,2026-12-05 19:45,Strasbourg,Lorient
+2026,13,2026-12-06 14:00,Troyes,Lyon
+2026,13,2026-12-06 16:15,Rennes,Brest
+2026,13,2026-12-06 19:45,Marseille,Nice
+2026,14,2026-12-11 19:45,Auxerre,Toulouse
+2026,14,2026-12-12 16:15,Paris Saint-Germain,Paris FC
+2026,14,2026-12-12 19:45,Angers,Strasbourg
+2026,14,2026-12-12 19:45,Brest,Troyes
+2026,14,2026-12-12 19:45,Le Havre,Le Mans
+2026,14,2026-12-12 19:45,Nice,Lens
+2026,14,2026-12-13 14:00,Lorient,Lille
+2026,14,2026-12-13 16:15,Rennes,Monaco
+2026,14,2026-12-13 19:45,Lyon,Marseille
+2026,15,2027-01-02 16:00,Brest,Marseille
+2026,15,2027-01-02 20:00,Lorient,Auxerre
+2026,15,2027-01-02 20:00,Monaco,Nice
+2026,15,2027-01-02 20:00,Toulouse,Angers
+2026,15,2027-01-02 20:00,Troyes,Rennes
+2026,15,2027-01-03 14:00,Le Mans,Lyon
+2026,15,2027-01-03 16:15,Lille,Strasbourg
+2026,15,2027-01-03 16:15,Paris FC,Le Havre
+2026,15,2027-01-03 19:45,Lens,Paris Saint-Germain
+2026,16,2027-01-15 19:45,Marseille,Lille
+2026,16,2027-01-16 16:15,Angers,Paris Saint-Germain
+2026,16,2027-01-16 19:45,Auxerre,Troyes
+2026,16,2027-01-16 19:45,Nice,Le Havre
+2026,16,2027-01-16 19:45,Rennes,Lens
+2026,16,2027-01-16 19:45,Strasbourg,Le Mans
+2026,16,2027-01-17 14:00,Paris FC,Toulouse
+2026,16,2027-01-17 16:15,Monaco,Brest
+2026,16,2027-01-17 19:45,Lyon,Lorient
+2026,17,2027-01-22 19:45,Troyes,Monaco
+2026,17,2027-01-23 16:15,Lille,Paris FC
+2026,17,2027-01-23 19:45,Le Mans,Angers
+2026,17,2027-01-23 19:45,Lens,Brest
+2026,17,2027-01-23 19:45,Paris Saint-Germain,Auxerre
+2026,17,2027-01-23 19:45,Toulouse,Nice
+2026,17,2027-01-24 14:00,Le Havre,Rennes
+2026,17,2027-01-24 16:15,Lorient,Marseille
+2026,17,2027-01-24 19:45,Strasbourg,Lyon
+2026,18,2027-01-29 19:45,Brest,Strasbourg
+2026,18,2027-01-30 16:15,Monaco,Paris Saint-Germain
+2026,18,2027-01-30 19:45,Angers,Le Havre
+2026,18,2027-01-30 19:45,Le Mans,Nice
+2026,18,2027-01-30 19:45,Paris FC,Auxerre
+2026,18,2027-01-30 19:45,Toulouse,Lens
+2026,18,2027-01-31 14:00,Rennes,Lorient
+2026,18,2027-01-31 16:15,Marseille,Troyes
+2026,18,2027-01-31 19:45,Lyon,Lille
+2026,19,2027-02-05 23:00,Auxerre,Monaco
+2026,19,2027-02-05 23:00,Le Havre,Toulouse
+2026,19,2027-02-05 23:00,Lens,Angers
+2026,19,2027-02-05 23:00,Lorient,Le Mans
+2026,19,2027-02-05 23:00,Nice,Brest
+2026,19,2027-02-05 23:00,Paris Saint-Germain,Marseille
+2026,19,2027-02-05 23:00,Rennes,Lyon
+2026,19,2027-02-05 23:00,Strasbourg,Paris FC
+2026,19,2027-02-05 23:00,Troyes,Lille
+2026,20,2027-02-12 23:00,Auxerre,Strasbourg
+2026,20,2027-02-12 23:00,Brest,Rennes
+2026,20,2027-02-12 23:00,Le Mans,Paris Saint-Germain
+2026,20,2027-02-12 23:00,Lille,Nice
+2026,20,2027-02-12 23:00,Lorient,Le Havre
+2026,20,2027-02-12 23:00,Lyon,Lens
+2026,20,2027-02-12 23:00,Marseille,Angers
+2026,20,2027-02-12 23:00,Paris FC,Troyes
+2026,20,2027-02-12 23:00,Toulouse,Monaco
+2026,21,2027-02-19 23:00,Angers,Paris FC
+2026,21,2027-02-19 23:00,Le Havre,Lyon
+2026,21,2027-02-19 23:00,Lens,Troyes
+2026,21,2027-02-19 23:00,Lille,Lorient
+2026,21,2027-02-19 23:00,Monaco,Le Mans
+2026,21,2027-02-19 23:00,Nice,Auxerre
+2026,21,2027-02-19 23:00,Paris Saint-Germain,Brest
+2026,21,2027-02-19 23:00,Rennes,Toulouse
+2026,21,2027-02-19 23:00,Strasbourg,Marseille
+2026,22,2027-02-26 23:00,Auxerre,Lille
+2026,22,2027-02-26 23:00,Brest,Monaco
+2026,22,2027-02-26 23:00,Le Mans,Paris FC
+2026,22,2027-02-26 23:00,Lorient,Angers
+2026,22,2027-02-26 23:00,Lyon,Toulouse
+2026,22,2027-02-26 23:00,Marseille,Rennes
+2026,22,2027-02-26 23:00,Paris Saint-Germain,Lens
+2026,22,2027-02-26 23:00,Strasbourg,Le Havre
+2026,22,2027-02-26 23:00,Troyes,Nice
+2026,23,2027-03-05 23:00,Angers,Auxerre
+2026,23,2027-03-05 23:00,Le Havre,Nice
+2026,23,2027-03-05 23:00,Lens,Strasbourg
+2026,23,2027-03-05 23:00,Lille,Marseille
+2026,23,2027-03-05 23:00,Monaco,Lyon
+2026,23,2027-03-05 23:00,Paris FC,Brest
+2026,23,2027-03-05 23:00,Paris Saint-Germain,Rennes
+2026,23,2027-03-05 23:00,Toulouse,Le Mans
+2026,23,2027-03-05 23:00,Troyes,Lorient
+2026,24,2027-03-12 23:00,Auxerre,Paris Saint-Germain
+2026,24,2027-03-12 23:00,Brest,Lille
+2026,24,2027-03-12 23:00,Le Havre,Lens
+2026,24,2027-03-12 23:00,Le Mans,Rennes
+2026,24,2027-03-12 23:00,Lyon,Troyes
+2026,24,2027-03-12 23:00,Marseille,Monaco
+2026,24,2027-03-12 23:00,Nice,Toulouse
+2026,24,2027-03-12 23:00,Paris FC,Lorient
+2026,24,2027-03-12 23:00,Strasbourg,Angers
+2026,25,2027-03-19 23:00,Angers,Le Mans
+2026,25,2027-03-19 23:00,Lens,Lille
+2026,25,2027-03-19 23:00,Lorient,Nice
+2026,25,2027-03-19 23:00,Marseille,Lyon
+2026,25,2027-03-19 23:00,Monaco,Le Havre
+2026,25,2027-03-19 23:00,Paris Saint-Germain,Strasbourg
+2026,25,2027-03-19 23:00,Rennes,Paris FC
+2026,25,2027-03-19 23:00,Toulouse,Brest
+2026,25,2027-03-19 23:00,Troyes,Auxerre
+2026,26,2027-04-02 22:00,Angers,Monaco
+2026,26,2027-04-02 22:00,Auxerre,Lens
+2026,26,2027-04-02 22:00,Brest,Lorient
+2026,26,2027-04-02 22:00,Le Havre,Troyes
+2026,26,2027-04-02 22:00,Le Mans,Marseille
+2026,26,2027-04-02 22:00,Lille,Rennes
+2026,26,2027-04-02 22:00,Nice,Lyon
+2026,26,2027-04-02 22:00,Paris FC,Paris Saint-Germain
+2026,26,2027-04-02 22:00,Strasbourg,Toulouse
+2026,27,2027-04-09 22:00,Le Mans,Auxerre
+2026,27,2027-04-09 22:00,Lille,Toulouse
+2026,27,2027-04-09 22:00,Lorient,Lens
+2026,27,2027-04-09 22:00,Lyon,Strasbourg
+2026,27,2027-04-09 22:00,Marseille,Brest
+2026,27,2027-04-09 22:00,Monaco,Rennes
+2026,27,2027-04-09 22:00,Nice,Paris FC
+2026,27,2027-04-09 22:00,Paris Saint-Germain,Le Havre
+2026,27,2027-04-09 22:00,Troyes,Angers
+2026,28,2027-04-16 22:00,Angers,Lyon
+2026,28,2027-04-16 22:00,Auxerre,Lorient
+2026,28,2027-04-16 22:00,Brest,Le Mans
+2026,28,2027-04-16 22:00,Le Havre,Marseille
+2026,28,2027-04-16 22:00,Lens,Nice
+2026,28,2027-04-16 22:00,Monaco,Strasbourg
+2026,28,2027-04-16 22:00,Paris Saint-Germain,Lille
+2026,28,2027-04-16 22:00,Rennes,Troyes
+2026,28,2027-04-16 22:00,Toulouse,Paris FC
+2026,29,2027-04-23 22:00,Le Mans,Le Havre
+2026,29,2027-04-23 22:00,Lille,Monaco
+2026,29,2027-04-23 22:00,Lorient,Paris Saint-Germain
+2026,29,2027-04-23 22:00,Lyon,Brest
+2026,29,2027-04-23 22:00,Marseille,Auxerre
+2026,29,2027-04-23 22:00,Nice,Angers
+2026,29,2027-04-23 22:00,Paris FC,Lens
+2026,29,2027-04-23 22:00,Strasbourg,Rennes
+2026,29,2027-04-23 22:00,Troyes,Toulouse
+2026,30,2027-04-30 22:00,Auxerre,Lyon
+2026,30,2027-04-30 22:00,Le Havre,Paris FC
+2026,30,2027-04-30 22:00,Lens,Le Mans
+2026,30,2027-04-30 22:00,Monaco,Lorient
+2026,30,2027-04-30 22:00,Paris Saint-Germain,Angers
+2026,30,2027-04-30 22:00,Rennes,Nice
+2026,30,2027-04-30 22:00,Strasbourg,Lille
+2026,30,2027-04-30 22:00,Toulouse,Marseille
+2026,30,2027-04-30 22:00,Troyes,Brest
+2026,31,2027-05-07 22:00,Angers,Toulouse
+2026,31,2027-05-07 22:00,Brest,Auxerre
+2026,31,2027-05-07 22:00,Le Mans,Troyes
+2026,31,2027-05-07 22:00,Lens,Monaco
+2026,31,2027-05-07 22:00,Lorient,Strasbourg
+2026,31,2027-05-07 22:00,Lyon,Paris Saint-Germain
+2026,31,2027-05-07 22:00,Nice,Marseille
+2026,31,2027-05-07 22:00,Paris FC,Lille
+2026,31,2027-05-07 22:00,Rennes,Le Havre
+2026,32,2027-05-15 22:00,Auxerre,Rennes
+2026,32,2027-05-15 22:00,Brest,Le Havre
+2026,32,2027-05-15 22:00,Lille,Angers
+2026,32,2027-05-15 22:00,Lyon,Le Mans
+2026,32,2027-05-15 22:00,Marseille,Lens
+2026,32,2027-05-15 22:00,Monaco,Paris FC
+2026,32,2027-05-15 22:00,Paris Saint-Germain,Nice
+2026,32,2027-05-15 22:00,Strasbourg,Troyes
+2026,32,2027-05-15 22:00,Toulouse,Lorient
+2026,33,2027-05-21 22:00,Angers,Brest
+2026,33,2027-05-21 22:00,Le Havre,Lille
+2026,33,2027-05-21 22:00,Le Mans,Strasbourg
+2026,33,2027-05-21 22:00,Lens,Rennes
+2026,33,2027-05-21 22:00,Lorient,Lyon
+2026,33,2027-05-21 22:00,Nice,Monaco
+2026,33,2027-05-21 22:00,Paris FC,Marseille
+2026,33,2027-05-21 22:00,Toulouse,Auxerre
+2026,33,2027-05-21 22:00,Troyes,Paris Saint-Germain
+2026,34,2027-05-28 22:00,Auxerre,Le Havre
+2026,34,2027-05-28 22:00,Brest,Lens
+2026,34,2027-05-28 22:00,Lille,Le Mans
+2026,34,2027-05-28 22:00,Lyon,Paris FC
+2026,34,2027-05-28 22:00,Marseille,Lorient
+2026,34,2027-05-28 22:00,Monaco,Troyes
+2026,34,2027-05-28 22:00,Paris Saint-Germain,Toulouse
+2026,34,2027-05-28 22:00,Rennes,Angers
+2026,34,2027-05-28 22:00,Strasbourg,Nice

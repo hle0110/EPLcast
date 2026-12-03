@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPLcast Ligue 1 - next round predictions</title>
+<meta name="description" content="Ligue 1 match predictions for the next round, with what each result means for the title, top four and relegation.">
+<link rel="canonical" href="https://hle0110.github.io/EPLcast/ligue-1/matches.html">
+<meta property="og:site_name" content="EPLcast">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EPLcast Ligue 1 - next round predictions">
+<meta property="og:description" content="Ligue 1 match predictions for the next round, with what each result means for the title, top four and relegation.">
+<meta property="og:url" content="https://hle0110.github.io/EPLcast/ligue-1/matches.html">
+<meta property="og:image" content="https://hle0110.github.io/EPLcast/og-image.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hle0110.github.io/EPLcast/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171a21'/%3E%3Crect x='6' y='8' width='5' height='18' rx='1' fill='%234ade80'/%3E%3Crect x='13.5' y='13' width='5' height='13' rx='1' fill='%2360a5fa'/%3E%3Crect x='21' y='18' width='5' height='8' rx='1' fill='%23f87171'/%3E%3C/svg%3E">
+<meta name="twitter:title" content="EPLcast Ligue 1 - next round predictions">
+<meta name="twitter:description" content="Ligue 1 match predictions for the next round, with what each result means for the title, top four and relegation.">
+<style>
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --line: #262b35;
+  --text: #e8eaee;
+  --muted: #9aa3b2;
+  --accent: #4ade80;
+  --warn: #f87171;
+  --bar: #2b3240;
+  --win: #22c55e;
+  --draw: #eab308;
+  --loss: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px 20px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 40px 0 12px; }
+.sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; flex: 1 1 170px; }
+.card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { padding: 9px 11px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; white-space: nowrap; }
+th.team, td.team { text-align: left; white-space: nowrap; }
+th.group { border-left: 1px solid var(--line); }
+td.group { border-left: 1px solid var(--line); }
+td.rank { color: var(--muted); width: 38px; }
+td.finish { white-space: nowrap; }
+tbody tr:last-child td { border-bottom: none; }
+tr.ucl td.finish { color: var(--accent); font-weight: 600; }
+tr.drop td.finish { color: var(--warn); font-weight: 600; }
+.form { display: inline-flex; gap: 3px; }
+.form i { width: 16px; height: 16px; border-radius: 3px; font-style: normal; font-size: 11px; line-height: 16px; text-align: center; color: #0f1115; font-weight: 700; }
+.form i.W { background: var(--win); }
+.form i.D { background: var(--draw); }
+.form i.L { background: var(--loss); }
+.move { font-size: 12px; color: var(--muted); }
+.legend { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.chart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px 10px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.keys { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+.keys b { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.footer { color: var(--muted); font-size: 13px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; }
+.footer a { color: var(--text); }
+a { color: inherit; }
+td.team a { text-decoration: none; }
+td.team a:hover { text-decoration: underline; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 26px; }
+.nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.nav a.on, .nav a:hover { color: var(--text); background: var(--card); }
+.scroll { overflow-x: auto; }
+.heat td { padding: 6px 4px; font-size: 11px; text-align: center; min-width: 26px; }
+.heat th { padding: 6px 4px; text-align: center; }
+.heat td.team { text-align: left; font-size: 13px; padding-left: 11px; }
+.prob3 { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; min-width: 120px; }
+.prob3 b { display: block; height: 100%; }
+.muted { color: var(--muted); }
+.stake { font-size: 13px; color: var(--muted); }
+.posbar { display: flex; align-items: flex-end; gap: 3px; height: 120px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 0; }
+.posbar div { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
+.posbar div.mid { background: #60a5fa; }
+.posbar div.low { background: var(--warn); }
+.poslabels { display: flex; gap: 3px; padding: 4px 12px 0; font-size: 11px; color: var(--muted); }
+.poslabels span { flex: 1; text-align: center; }
+.prose { max-width: 760px; }
+table.track td.team, table.track th { white-space: normal; min-width: 0; }
+.prose p, .prose li { color: var(--text); }
+@media (max-width: 760px) {
+  body { padding: 20px 12px 48px; }
+  th.hide, td.hide { display: none; }
+  table.track td, table.track th { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a href="index.html">Table</a><a class="on" href="matches.html">Matches</a><a href="clubs/index.html">Clubs</a><a href="accuracy.html">Accuracy</a><a href="methodology.html">Method</a><a href="../index.html">Premier League</a><a href="../serie-a/index.html">Serie A</a><a href="../laliga/index.html">La Liga</a><a href="../bundesliga/index.html">Bundesliga</a></nav>
+<h1>Round 13</h1><p class="sub">Match probabilities from the current model, and what each result would mean for the season.</p><div class="scroll"><table><thead><tr><th class="team">Kick-off (French time)</th><th class="team">Match</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody><tr><td class="team">Fri 4 Dec, 20:45</td><td class="team"><a href="clubs/toulouse.html">Toulouse</a> v <a href="clubs/paris-saint-germain.html">Paris Saint-Germain</a><div class="prob3"><b style="width:25.0%;background:var(--win)"></b><b style="width:18.1%;background:var(--draw)"></b><b style="width:56.9%;background:var(--loss)"></b></div><div class="stake">Toulouse’s chance to finish top four: now 10%, if they win 16%, draw 10%, lose 7%</div><div class="stake">Paris Saint-Germain’s chance to win the title: now 90%, if they win 93%, draw 88%, lose 85%</div></td><td>25%</td><td>18%</td><td>57%</td></tr><tr><td class="team">Sat 5 Dec, 17:15</td><td class="team"><a href="clubs/lille.html">Lille</a> v <a href="clubs/auxerre.html">Auxerre</a><div class="prob3"><b style="width:61.1%;background:var(--win)"></b><b style="width:24.2%;background:var(--draw)"></b><b style="width:14.7%;background:var(--loss)"></b></div><div class="stake">Lille’s chance to finish top four: now 50%, if they win 57%, draw 41%, lose 33%</div><div class="stake">Auxerre’s chance to be relegated directly: now 9%, if they win 4%, draw 8%, lose 12%</div></td><td>61%</td><td>24%</td><td>15%</td></tr><tr><td class="team">Sat 5 Dec, 20:45</td><td class="team"><a href="clubs/lens.html">Lens</a> v <a href="clubs/le-havre.html">Le Havre</a><div class="prob3"><b style="width:68.9%;background:var(--win)"></b><b style="width:18.4%;background:var(--draw)"></b><b style="width:12.7%;background:var(--loss)"></b></div><div class="stake">Lens’s chance to finish top four: now 20%, if they win 23%, draw 15%, lose 11%</div><div class="stake">Le Havre’s chance to be relegated directly: now 80%, if they win 71%, draw 77%, lose 83%</div></td><td>69%</td><td>18%</td><td>13%</td></tr><tr><td class="team">Sat 5 Dec, 20:45</td><td class="team"><a href="clubs/monaco.html">Monaco</a> v <a href="clubs/angers.html">Angers</a><div class="prob3"><b style="width:69.4%;background:var(--win)"></b><b style="width:21.1%;background:var(--draw)"></b><b style="width:9.6%;background:var(--loss)"></b></div><div class="stake">Monaco’s chance to finish top four: now 42%, if they win 47%, draw 34%, lose 28%</div><div class="stake">Angers’s chance to be relegated directly: now 69%, if they win 53%, draw 67%, lose 72%</div></td><td>69%</td><td>21%</td><td>10%</td></tr><tr><td class="team">Sat 5 Dec, 20:45</td><td class="team"><a href="clubs/paris-fc.html">Paris FC</a> v <a href="clubs/le-mans.html">Le Mans</a><div class="prob3"><b style="width:71.5%;background:var(--win)"></b><b style="width:17.6%;background:var(--draw)"></b><b style="width:10.9%;background:var(--loss)"></b></div><div class="stake">Paris FC’s chance to finish top four: now 65%, if they win 70%, draw 55%, lose 48%</div><div class="stake">Le Mans’s chance to be relegated directly: now 10%, if they win 3%, draw 7%, lose 12%</div></td><td>71%</td><td>18%</td><td>11%</td></tr><tr><td class="team">Sat 5 Dec, 20:45</td><td class="team"><a href="clubs/strasbourg.html">Strasbourg</a> v <a href="clubs/lorient.html">Lorient</a><div class="prob3"><b style="width:54.0%;background:var(--win)"></b><b style="width:25.7%;background:var(--draw)"></b><b style="width:20.3%;background:var(--loss)"></b></div><div class="stake">Strasbourg’s chance to finish top four: now 11%, if they win 15%, draw 7%, lose 5%</div><div class="stake">Lorient’s chance to finish in the relegation play-off place: now 5%, if they win 3%, draw 5%, lose 6%</div></td><td>54%</td><td>26%</td><td>20%</td></tr><tr><td class="team">Sun 6 Dec, 15:00</td><td class="team"><a href="clubs/troyes.html">Troyes</a> v <a href="clubs/lyon.html">Lyon</a><div class="prob3"><b style="width:22.8%;background:var(--win)"></b><b style="width:22.2%;background:var(--draw)"></b><b style="width:55.0%;background:var(--loss)"></b></div><div class="stake">Troyes’s chance to be relegated directly: now 28%, if they win 16%, draw 26%, lose 34%</div><div class="stake">Lyon’s chance to finish top four: now 34%, if they win 41%, draw 30%, lose 21%</div></td><td>23%</td><td>22%</td><td>55%</td></tr><tr><td class="team">Sun 6 Dec, 17:15</td><td class="team"><a href="clubs/rennes.html">Rennes</a> v <a href="clubs/brest.html">Brest</a><div class="prob3"><b style="width:48.1%;background:var(--win)"></b><b style="width:26.1%;background:var(--draw)"></b><b style="width:25.9%;background:var(--loss)"></b></div><div class="stake">Rennes’s chance to finish top four: now 15%, if they win 21%, draw 12%, lose 8%</div><div class="stake">Brest’s chance to finish top four: now 16%, if they win 27%, draw 17%, lose 11%</div></td><td>48%</td><td>26%</td><td>26%</td></tr><tr><td class="team">Sun 6 Dec, 20:45</td><td class="team"><a href="clubs/marseille.html">Marseille</a> v <a href="clubs/nice.html">Nice</a><div class="prob3"><b style="width:54.8%;background:var(--win)"></b><b style="width:23.1%;background:var(--draw)"></b><b style="width:22.0%;background:var(--loss)"></b></div><div class="stake">Marseille’s chance to finish top four: now 21%, if they win 26%, draw 17%, lose 13%</div><div class="stake">Nice’s chance to finish top four: now 15%, if they win 25%, draw 15%, lose 10%</div></td><td>55%</td><td>23%</td><td>22%</td></tr></tbody></table></div><p class="legend">Bars show home win, draw and away win. The lines under each match show how the result moves the most affected season outcome for each club, measured across every simulation.</p><h2>Live track record</h2><p class="muted">Live tracking has started. Scores appear here once the first predicted matches are played.</p><p class="legend">Every prediction is saved before kick-off in <a href="https://github.com/hle0110/EPLcast/blob/main/predictions/ligue-1/match_predictions.csv">match_predictions.csv</a> and committed to the public repository, so each one has a dated history.</p>
+<div class="footer">
+Built by <a href="https://github.com/hle0110/EPLcast">EPLcast</a>. Match data from football-data.co.uk, fixture dates from fixturedownload.com.
+Data as JSON: <a href="api/projection.json">projection</a>, <a href="api/fixtures.json">fixtures</a>, <a href="api/accuracy.json">accuracy</a>.
+Predictions are statistical estimates, not betting advice.
+</div>
+</div>
+</body>
+</html>
