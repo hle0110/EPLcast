@@ -106,24 +106,24 @@ table.track td.team, table.track th { white-space: normal; min-width: 0; }
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><a href="index.html">Table</a><a href="matches.html">Matches</a><a href="clubs/index.html">Clubs</a><a href="accuracy.html">Accuracy</a><a class="on" href="methodology.html">Method</a><a href="../index.html">Premier League</a><a href="../laliga/index.html">La Liga</a></nav>
+<nav class="nav"><a href="index.html">Table</a><a href="matches.html">Matches</a><a href="clubs/index.html">Clubs</a><a href="accuracy.html">Accuracy</a><a class="on" href="methodology.html">Method</a><a href="../index.html">Premier League</a><a href="../laliga/index.html">La Liga</a><a href="../bundesliga/index.html">Bundesliga</a><a href="../ligue-1/index.html">Ligue 1</a></nav>
 <h1>How it works</h1>
 <div class="prose">
 <h2>Data</h2>
 <p>Results, shots on target and closing odds for the top two Italian divisions come from football-data.co.uk, and fixture
 dates from fixturedownload.com. Seasons from 2017-18 to 2020-21 only warm up the ratings; the model learns from 2021-22 onward.</p>
 <h2>The match model</h2>
-<p>A multinomial logistic regression gives the probability of a home win, draw and away win from fifteen inputs: the gap in
-Elo rating, each club's average points, goals and shots on target over its last nine matches, the division each club played
-in last season, and whether a club is in its first Serie A season after promotion. The model settings were tuned on English football
-and have not been tuned separately for Italy. The draw probability is then scaled by a factor fitted only on
+<p>A multinomial logistic regression gives the probability of a home win, draw and away win from seventeen inputs: the gap in
+Elo rating, the goals each side would be expected to score from running attack and defence ratings (two inputs), each club's average points, goals and shots on target over its last nine matches, the division each club played
+in last season, and whether a club is in its first Serie A season after promotion. The rating settings were tuned on English football
+and have not been tuned separately for Italy. This league’s model is trained on matches from all five leagues the site covers, which tested better than training on this league alone. The draw probability is then scaled by a factor fitted only on
 earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order 5,000 times. Each
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
 reality. Title, top four and relegation chances are the share of simulations in which each happens. Clubs level on points are separated by head-to-head points, head-to-head goal difference, goal difference, goals scored and then lots. A tie for first place or between 17th and 18th is settled by a play-off, estimated here from the match model. The exception for clubs playing a European final is not modelled.</p>
 <h2>How good is it</h2>
-<p>Over held-out seasons the model picks the right result 53.1% of the time. Bookmakers manage a little more, because
+<p>Over held-out seasons the model picks the right result 53.3% of the time. Bookmakers manage a little more, because
 they also see injuries, line-ups and team news. Three-way football results are hard to predict: published models rarely clear
 the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
 <h2>What it cannot see</h2>

@@ -1,0 +1,11 @@
+predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_away
+2026-12-04,2026,2026-12-04 19:30,Bayern Munich,Paderborn,0.8928,0.0826,0.0246
+2026-12-04,2026,2026-12-05 14:30,Augsburg,Köln,0.5026,0.2532,0.2442
+2026-12-04,2026,2026-12-05 14:30,Bayer Leverkusen,Borussia Mönchengladbach,0.7162,0.1849,0.0989
+2026-12-04,2026,2026-12-05 14:30,Freiburg,Hoffenheim,0.5033,0.2599,0.2368
+2026-12-04,2026,2026-12-05 14:30,RB Leipzig,Mainz,0.6513,0.2032,0.1455
+2026-12-04,2026,2026-12-05 14:30,Union Berlin,Hamburg,0.3034,0.3325,0.3641
+2026-12-04,2026,2026-12-05 17:30,Eintracht Frankfurt,Werder Bremen,0.4629,0.2603,0.2768
+2026-12-04,2026,2026-12-06 14:30,Schalke 04,Borussia Dortmund,0.0868,0.1932,0.72
+2026-12-04,2026,2026-12-06 16:30,Elversberg,Stuttgart,0.2371,0.2541,0.5089
+2026-12-04,2026,2026-12-11 19:30,Hamburg,Schalke 04,0.5522,0.2903,0.1575

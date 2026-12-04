@@ -1,32 +1,32 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "fixtures": [
   {
    "kickoff_utc": "2026-12-04T19:45Z",
    "round": 14,
    "home": "Bologna",
    "away": "Roma",
-   "home_win": 0.2198,
-   "draw": 0.2534,
-   "away_win": 0.5267,
+   "home_win": 0.2864,
+   "draw": 0.3033,
+   "away_win": 0.4103,
    "stakes": {
     "Bologna": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0182,
-     "home_win": 0.0385,
-     "draw": 0.0206,
-     "away_win": 0.0087,
-     "swing": 0.0298
+     "overall": 0.0124,
+     "home_win": 0.0238,
+     "draw": 0.0093,
+     "away_win": 0.0068,
+     "swing": 0.017
     },
     "Roma": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.269,
-     "home_win": 0.1622,
-     "draw": 0.2324,
-     "away_win": 0.3306,
-     "swing": 0.1683
+     "overall": 0.2142,
+     "home_win": 0.1523,
+     "draw": 0.1862,
+     "away_win": 0.2777,
+     "swing": 0.1253
     }
    }
   },
@@ -35,27 +35,27 @@
    "round": 14,
    "home": "Monza",
    "away": "Como",
-   "home_win": 0.1022,
-   "draw": 0.1711,
-   "away_win": 0.7267,
+   "home_win": 0.1216,
+   "draw": 0.2387,
+   "away_win": 0.6397,
    "stakes": {
     "Monza": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.5876,
-     "home_win": 0.406,
-     "draw": 0.5663,
-     "away_win": 0.6203,
-     "swing": 0.2143
+     "overall": 0.6458,
+     "home_win": 0.5039,
+     "draw": 0.5913,
+     "away_win": 0.6955,
+     "swing": 0.1916
     },
     "Como": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.7956,
-     "home_win": 0.6331,
-     "draw": 0.7692,
-     "away_win": 0.8267,
-     "swing": 0.1935
+     "overall": 0.715,
+     "home_win": 0.5752,
+     "draw": 0.6689,
+     "away_win": 0.7611,
+     "swing": 0.1859
     }
    }
   },
@@ -64,27 +64,27 @@
    "round": 14,
    "home": "Frosinone",
    "away": "Inter",
-   "home_win": 0.152,
-   "draw": 0.1477,
-   "away_win": 0.7003,
+   "home_win": 0.1399,
+   "draw": 0.2246,
+   "away_win": 0.6356,
    "stakes": {
     "Frosinone": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.011,
-     "home_win": 0.0249,
-     "draw": 0.0094,
-     "away_win": 0.0083,
-     "swing": 0.0166
+     "overall": 0.0048,
+     "home_win": 0.0128,
+     "draw": 0.0052,
+     "away_win": 0.0029,
+     "swing": 0.01
     },
     "Inter": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.5146,
-     "home_win": 0.356,
-     "draw": 0.4455,
-     "away_win": 0.564,
-     "swing": 0.208
+     "overall": 0.6056,
+     "home_win": 0.4516,
+     "draw": 0.5548,
+     "away_win": 0.6585,
+     "swing": 0.2069
     }
    }
   },
@@ -93,27 +93,27 @@
    "round": 14,
    "home": "Napoli",
    "away": "Lecce",
-   "home_win": 0.7367,
-   "draw": 0.1697,
-   "away_win": 0.0937,
+   "home_win": 0.7203,
+   "draw": 0.1911,
+   "away_win": 0.0886,
    "stakes": {
     "Napoli": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1872,
-     "home_win": 0.2166,
-     "draw": 0.1214,
-     "away_win": 0.0811,
-     "swing": 0.1356
+     "overall": 0.231,
+     "home_win": 0.2588,
+     "draw": 0.183,
+     "away_win": 0.1127,
+     "swing": 0.1461
     },
     "Lecce": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.3242,
-     "home_win": 0.3586,
-     "draw": 0.2648,
-     "away_win": 0.1644,
-     "swing": 0.1942
+     "overall": 0.289,
+     "home_win": 0.3214,
+     "draw": 0.2423,
+     "away_win": 0.1291,
+     "swing": 0.1923
     }
    }
   },
@@ -122,27 +122,27 @@
    "round": 14,
    "home": "Genoa",
    "away": "Torino",
-   "home_win": 0.3836,
-   "draw": 0.3294,
-   "away_win": 0.287,
+   "home_win": 0.4021,
+   "draw": 0.3483,
+   "away_win": 0.2496,
    "stakes": {
     "Genoa": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0196,
-     "home_win": 0.0072,
-     "draw": 0.019,
-     "away_win": 0.0369,
-     "swing": 0.0297
+     "overall": 0.0186,
+     "home_win": 0.0088,
+     "draw": 0.0205,
+     "away_win": 0.0321,
+     "swing": 0.0233
     },
     "Torino": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.096,
-     "home_win": 0.1404,
-     "draw": 0.0885,
-     "away_win": 0.0446,
-     "swing": 0.0958
+     "overall": 0.0862,
+     "home_win": 0.1117,
+     "draw": 0.0915,
+     "away_win": 0.0369,
+     "swing": 0.0748
     }
    }
   },
@@ -151,27 +151,27 @@
    "round": 14,
    "home": "Lazio",
    "away": "Atalanta",
-   "home_win": 0.5259,
-   "draw": 0.2677,
-   "away_win": 0.2064,
+   "home_win": 0.4821,
+   "draw": 0.2781,
+   "away_win": 0.2398,
    "stakes": {
     "Lazio": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.6392,
-     "home_win": 0.725,
-     "draw": 0.5873,
-     "away_win": 0.4882,
-     "swing": 0.2368
+     "overall": 0.6398,
+     "home_win": 0.7183,
+     "draw": 0.6012,
+     "away_win": 0.5278,
+     "swing": 0.1905
     },
     "Atalanta": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0096,
-     "home_win": 0.0087,
-     "draw": 0.0054,
-     "away_win": 0.017,
-     "swing": 0.0116
+     "overall": 0.015,
+     "home_win": 0.007,
+     "draw": 0.011,
+     "away_win": 0.0352,
+     "swing": 0.0281
     }
    }
   },
@@ -180,27 +180,27 @@
    "round": 14,
    "home": "Juventus",
    "away": "Udinese",
-   "home_win": 0.6237,
-   "draw": 0.2548,
-   "away_win": 0.1215,
+   "home_win": 0.6567,
+   "draw": 0.2347,
+   "away_win": 0.1086,
    "stakes": {
     "Juventus": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0802,
-     "home_win": 0.1001,
-     "draw": 0.0583,
-     "away_win": 0.0237,
-     "swing": 0.0764
+     "overall": 0.1256,
+     "home_win": 0.1504,
+     "draw": 0.0885,
+     "away_win": 0.0563,
+     "swing": 0.0941
     },
     "Udinese": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.3132,
-     "home_win": 0.3657,
-     "draw": 0.2609,
-     "away_win": 0.1523,
-     "swing": 0.2135
+     "overall": 0.3478,
+     "home_win": 0.3832,
+     "draw": 0.3238,
+     "away_win": 0.1806,
+     "swing": 0.2026
     }
    }
   },
@@ -209,27 +209,27 @@
    "round": 14,
    "home": "Milan",
    "away": "Parma",
-   "home_win": 0.7089,
-   "draw": 0.2075,
-   "away_win": 0.0836,
+   "home_win": 0.6919,
+   "draw": 0.2199,
+   "away_win": 0.0882,
    "stakes": {
     "Milan": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.3882,
-     "home_win": 0.4255,
-     "draw": 0.3143,
-     "away_win": 0.2599,
-     "swing": 0.1656
+     "overall": 0.4016,
+     "home_win": 0.4403,
+     "draw": 0.3403,
+     "away_win": 0.2556,
+     "swing": 0.1848
     },
     "Parma": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.538,
-     "home_win": 0.5805,
-     "draw": 0.4594,
-     "away_win": 0.3782,
-     "swing": 0.2023
+     "overall": 0.5274,
+     "home_win": 0.5559,
+     "draw": 0.495,
+     "away_win": 0.3889,
+     "swing": 0.167
     }
    }
   },
@@ -238,27 +238,27 @@
    "round": 14,
    "home": "Venezia",
    "away": "Sassuolo",
-   "home_win": 0.4048,
-   "draw": 0.2857,
-   "away_win": 0.3095,
+   "home_win": 0.3775,
+   "draw": 0.2861,
+   "away_win": 0.3364,
    "stakes": {
     "Venezia": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.5606,
-     "home_win": 0.4663,
-     "draw": 0.5648,
-     "away_win": 0.6797,
-     "swing": 0.2134
+     "overall": 0.5954,
+     "home_win": 0.4915,
+     "draw": 0.6037,
+     "away_win": 0.7046,
+     "swing": 0.2131
     },
     "Sassuolo": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.38,
-     "home_win": 0.4791,
-     "draw": 0.3896,
-     "away_win": 0.2422,
-     "swing": 0.237
+     "overall": 0.339,
+     "home_win": 0.4335,
+     "draw": 0.338,
+     "away_win": 0.2341,
+     "swing": 0.1994
     }
    }
   },
@@ -267,27 +267,27 @@
    "round": 14,
    "home": "Fiorentina",
    "away": "Cagliari",
-   "home_win": 0.4835,
-   "draw": 0.267,
-   "away_win": 0.2495,
+   "home_win": 0.5067,
+   "draw": 0.2847,
+   "away_win": 0.2086,
    "stakes": {
     "Fiorentina": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1156,
-     "home_win": 0.078,
-     "draw": 0.1268,
-     "away_win": 0.1761,
-     "swing": 0.0981
+     "overall": 0.0848,
+     "home_win": 0.0606,
+     "draw": 0.0948,
+     "away_win": 0.1298,
+     "swing": 0.0692
     },
     "Cagliari": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0528,
-     "home_win": 0.0714,
-     "draw": 0.0485,
-     "away_win": 0.0216,
-     "swing": 0.0498
+     "overall": 0.0592,
+     "home_win": 0.0752,
+     "draw": 0.0523,
+     "away_win": 0.0298,
+     "swing": 0.0454
     }
    }
   }
