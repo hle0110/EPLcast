@@ -18,9 +18,11 @@ Each league's site has five sections:
 
 The same numbers are published as JSON at `api/projection.json`, `api/fixtures.json` and `api/accuracy.json`, with the same three files under `serie-a/api/`, `laliga/api/`, `bundesliga/api/` and `ligue-1/api/`.
 
-Each league has its own model, trained on every match since the 2021/22 season in the top four English divisions, or the top two Italian, Spanish, German or French divisions, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first top-flight season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
+The Premier League model is trained on every match since the 2021/22 season in the top four English divisions, using Elo ratings, rolling 9 match form, shots on target, last season's division and whether a club is in its first top-flight season after promotion. Draw probabilities are then scaled by a factor fitted only on earlier seasons. Seasons from 2017/18 to 2020/21 are loaded too, but only to warm up the ratings and form, never as training rows, so no club starts the training period on a blank rating.
 
 ## Leagues
+
+The Serie A, La Liga, Bundesliga and Ligue 1 models are trained on matches from all five leagues, with two extra inputs: the goals each side would be expected to score from running attack and defence ratings. Measured on 5,852 held-out matches across the five leagues from 2023/24, this lowered log loss in every one of the four, and no full season in any of them got worse by more than 0.005. Pick accuracy did not rise everywhere: it fell slightly in La Liga and the Bundesliga. It made one Premier League season clearly worse, so the Premier League keeps its own model. `experiments/multi_league.py` reproduces the comparison.
 
 Each league has its own data, model fit, prediction log and pages. The Premier League keeps the root paths; the others use `data/<league>/`, `predictions/<league>/` and `docs/<league>/`, where `<league>` is `serie-a`, `laliga`, `bundesliga` or `ligue-1`. Settings live in `leagues.py`. Set `EPLCAST_LEAGUE` to run the same commands for another league:
 

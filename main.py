@@ -17,7 +17,7 @@ from insights import (position_probabilities, points_ranges, upcoming_fixtures, 
                       cumulative_track_record, simulated_fixture_probabilities, club_scenarios, log_loss_gap,
                       PREDICTION_LOG_PATH)
 from site_builder import write_site
-from leagues import LEAGUE, league_path
+from leagues import LEAGUE, LEAGUES, league_path
 
 DATA_PATH = league_path("data", LEAGUE, "matches.csv")
 PRED_TABLE_PATH = league_path("predictions", LEAGUE, "epl_season_projection.csv" if not LEAGUE['folder'] else "season_projection.csv")
@@ -36,6 +36,24 @@ DRAW_INDEX = OUTCOME_ORDER.index('draw')
 def training_rows(df):
     return df[df['season'] >= FIRST_TRAINING_SEASON]
 
+OTHER_LEAGUE_CACHE = {}
+
+def other_league_matches(key):
+    if key not in OTHER_LEAGUE_CACHE:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), league_path("data", LEAGUES[key], "matches.csv"))
+        OTHER_LEAGUE_CACHE[key], _ = engineer_features(load_data(path))
+    return OTHER_LEAGUE_CACHE[key]
+
+def model_data(df, league=LEAGUE):
+    if not league['pooled']:
+        return df
+    others = [other_league_matches(key) for key in LEAGUES if key != league['key']]
+    return pd.concat([df] + others, ignore_index=True)
+
+def training_before(df, cutoff, league=LEAGUE):
+    pool = model_data(df, league)
+    return training_rows(pool[pool['match_date'] < cutoff])
+
 def rolling_origin_folds(top_flight):
     seasons = sorted(s for s in top_flight['season'].unique() if s >= FIRST_TRAINING_SEASON)
     folds = []
@@ -48,7 +66,7 @@ def rolling_origin_folds(top_flight):
 
 def season_probabilities(df, top_flight, season):
     test = top_flight[top_flight['season'] == season]
-    train = training_rows(df[df['match_date'] < test['match_date'].min()])
+    train = training_before(df, test['match_date'].min())
     model = ScaledLogisticModel(C=MODEL_C)
     model.fit(train[FEATURE_COLUMNS], train['result'])
     classes = list(model.classes_)
@@ -263,8 +281,9 @@ def main():
     held_out = held_out_probabilities(df, top_flight)
     metrics = evaluate_model(df, top_flight, held_out)
 
-    train = training_rows(df)
-    print(f"Training final model on {len(train):,} matches from {FIRST_TRAINING_SEASON}-{str(FIRST_TRAINING_SEASON + 1)[-2:]} onward, "
+    train = training_rows(model_data(df))
+    print(f"Training final model on {len(train):,} matches{' from all five leagues' if LEAGUE['pooled'] else ''} "
+          f"from {FIRST_TRAINING_SEASON}-{str(FIRST_TRAINING_SEASON + 1)[-2:]} onward, "
           f"earlier seasons only warm up the ratings")
     base_model = ScaledLogisticModel(C=MODEL_C)
     base_model.fit(train[FEATURE_COLUMNS], train['result'])

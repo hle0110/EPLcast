@@ -1543,3 +1543,77 @@ def test_a_local_midnight_placeholder_is_not_shown_as_a_time(monkeypatch):
     assert site_builder.local_time(pd.Timestamp('2027-05-01 22:00', tz='UTC')) == 'Sun 2 May, time TBC'
     assert site_builder.local_time(pd.Timestamp('2027-03-05 19:45', tz='UTC')) == 'Fri 5 Mar, 20:45'
 
+
+def test_premier_league_keeps_its_own_model():
+    assert leagues.LEAGUE['pooled'] is False
+    assert not set(features.STRENGTH_COLUMNS) & set(features.FEATURE_COLUMNS)
+    assert [key for key, league in leagues.LEAGUES.items() if league['pooled']] == ['serie-a', 'laliga', 'bundesliga', 'ligue-1']
+
+
+def _strength_rows(goals):
+    return pd.DataFrame([{'home_team_name': h, 'away_team_name': a, 'home_team_score': hg, 'away_team_score': ag}
+                         for h, a, hg, ag in goals])
+
+
+def test_goal_strengths_only_use_earlier_matches():
+    base = [('A', 'B', 3, 0), ('B', 'A', 1, 1), ('A', 'C', 2, 2)]
+    changed = base[:2] + [('A', 'C', 9, 0)]
+    first, attack, defence = features.goal_strengths(_strength_rows(base))
+    second, _, _ = features.goal_strengths(_strength_rows(changed))
+    np.testing.assert_array_equal(first, second)
+    assert first[0] == pytest.approx(np.log([features.STRENGTH_HOME_GOALS, features.STRENGTH_AWAY_GOALS]))
+    step = features.STRENGTH_RATE * (3 - 1.5) / 1.5
+    concede = features.STRENGTH_RATE * (0 - 1.2) / 1.5
+    assert first[1][1] == pytest.approx(np.log(1.2) + step - (-step))
+    assert first[1][0] == pytest.approx(np.log(1.5) + concede - (-concede))
+
+
+def test_simulator_updates_goal_strengths_like_training(engineered):
+    history = engineered[engineered['season'] < int(engineered['season'].max())]
+    teams = ['Arsenal', 'Chelsea']
+    _, ratings = features.compute_elo(history)
+    state = simulate.init_state(history, ratings, teams, 1)
+    hg, ag = np.array([3]), np.array([1])
+    simulate._update_ratings(state, np.array([0]), np.array([0]), np.array([1]), hg, ag, np.array([6]), np.array([3]))
+    extra = pd.DataFrame([{'home_team_name': 'Arsenal', 'away_team_name': 'Chelsea', 'home_team_score': 3, 'away_team_score': 1}])
+    columns = ['home_team_name', 'away_team_name', 'home_team_score', 'away_team_score']
+    ordered = history.sort_values(['match_date', 'tier', 'match_id'], kind='mergesort')
+    _, attack, defence = features.goal_strengths(pd.concat([ordered[columns], extra], ignore_index=True))
+    assert state['goal_attack'][0].tolist() == pytest.approx([attack['Arsenal'], attack['Chelsea']])
+    assert state['goal_defence'][0].tolist() == pytest.approx([defence['Arsenal'], defence['Chelsea']])
+
+
+def test_pooled_league_simulation_features_match_training_features():
+    import subprocess
+    script = """
+import numpy as np, features, simulate, main
+assert features.FEATURE_COLUMNS[-2:] == features.STRENGTH_COLUMNS
+frame, _ = features.engineer_features(features.load_data(main.DATA_PATH))
+top = frame[(frame['division'] == features.TOP_DIVISION) & (frame['season'] < frame['season'].max())]
+season = int(top['season'].max())
+day = top[top['season'] == season]['match_date'].sort_values().iloc[150]
+fixtures = top[top['match_date'] == day]
+history = frame[frame['match_date'] < day]
+_, ratings = features.compute_elo(history)
+teams = sorted(set(fixtures['home_team_name']) | set(fixtures['away_team_name']))
+index = {t: i for i, t in enumerate(teams)}
+state = simulate.init_state(history, ratings, teams, 1)
+previous = features.team_prev_tier_map(history, season)
+prev = np.array([previous.get(t, 1.0) for t in teams])
+home = np.array([index[t] for t in fixtures['home_team_name']])
+away = np.array([index[t] for t in fixtures['away_team_name']])
+simulated = simulate.fixture_features(state, np.zeros(len(home), dtype=int), home, away, prev)
+np.testing.assert_allclose(simulated.values, fixtures[features.FEATURE_COLUMNS].values, rtol=1e-9, atol=1e-9)
+cutoff = day
+pool = main.training_before(frame, cutoff)
+assert pool['match_date'].max() < cutoff
+assert set(pool['division']) >= {'Premier League', features.TOP_DIVISION}
+assert len(pool) > 3 * len(main.training_rows(frame[frame['match_date'] < cutoff]))
+print('ok', len(fixtures))
+"""
+    for key in ['serie-a', 'ligue-1']:
+        out = subprocess.run([sys.executable, '-c', script], cwd=ROOT, capture_output=True, text=True,
+                             env=dict(os.environ, EPLCAST_LEAGUE=key))
+        assert out.returncode == 0, out.stderr[-2000:]
+        assert out.stdout.startswith('ok')
+

@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
 from features import (BASE_ELO, ELO_K, HOME_ADVANTAGE, ELO_MARGIN_MULTIPLIER, FORM_WINDOW,
-                      FEATURE_COLUMNS, TIER_ADJUSTMENT, TOP_DIVISION, team_prev_tier_map, promoted_to_top)
+                      FEATURE_COLUMNS, TIER_ADJUSTMENT, TOP_DIVISION, STRENGTH_RATE, team_prev_tier_map, promoted_to_top,
+                      goal_strengths, expected_goals, strength_errors)
 from leagues import LEAGUE
 
 LEAGUE_AVG_GOALS = 1.35
@@ -185,7 +186,9 @@ def _long_mean(values, default):
 def init_state(history, elo_ratings, teams, n_simulations, target_tier=1, window=FORM_WINDOW):
     tiers = last_played_tier(history)
     n_teams = len(teams)
-    base = {key: np.zeros(n_teams) for key in ['elo', 'attack', 'defense', 'sot_attack', 'sot_defense']}
+    base = {key: np.zeros(n_teams) for key in ['elo', 'attack', 'defense', 'sot_attack', 'sot_defense',
+                                               'goal_attack', 'goal_defence']}
+    _, goal_attack, goal_defence = goal_strengths(history.sort_values(['match_date', 'tier', 'match_id'], kind='mergesort'))
     buffers = {key: np.zeros((n_teams, window)) for key in FORM_KEYS}
     counts = np.zeros(n_teams, dtype=int)
     for i, team in enumerate(teams):
@@ -202,6 +205,8 @@ def init_state(history, elo_ratings, teams, n_simulations, target_tier=1, window
         rating = elo_ratings.get(team, BASE_ELO)
         rating -= (tiers.get(team, target_tier) - target_tier) * TIER_ADJUSTMENT
         base['elo'][i] = rating
+        base['goal_attack'][i] = goal_attack.get(team, 0.0)
+        base['goal_defence'][i] = goal_defence.get(team, 0.0)
     state = {key: np.tile(values, (n_simulations, 1)) for key, values in base.items()}
     state['buffers'] = {key: np.tile(values, (n_simulations, 1, 1)) for key, values in buffers.items()}
     state['counts'] = np.tile(counts, (n_simulations, 1))
@@ -233,7 +238,11 @@ def _push_form(state, sims, teams, values):
 
 def fixture_features(state, sims, home, away, prev_tier):
     form = _form_means(state)
+    strength_home, strength_away = expected_goals(state['goal_attack'][sims, home], state['goal_defence'][sims, home],
+                                                  state['goal_attack'][sims, away], state['goal_defence'][sims, away])
     columns = {
+        'home_goal_strength': np.log(strength_home),
+        'away_goal_strength': np.log(strength_away),
         'elo_diff': state['elo'][sims, home] - state['elo'][sims, away],
         'home_form_points': form['points'][sims, home],
         'away_form_points': form['points'][sims, away],
@@ -287,6 +296,13 @@ def _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot):
     delta = ELO_K * (1.0 + ELO_MARGIN_MULTIPLIER * np.log1p(np.abs(hg - ag))) * (actual - expected)
     state['elo'][sims, home] = rh + delta
     state['elo'][sims, away] = ra - delta
+    expected_home, expected_away = expected_goals(state['goal_attack'][sims, home], state['goal_defence'][sims, home],
+                                                  state['goal_attack'][sims, away], state['goal_defence'][sims, away])
+    error_home, error_away = strength_errors(hg, ag, expected_home, expected_away)
+    state['goal_attack'][sims, home] += STRENGTH_RATE * error_home
+    state['goal_defence'][sims, away] -= STRENGTH_RATE * error_home
+    state['goal_attack'][sims, away] += STRENGTH_RATE * error_away
+    state['goal_defence'][sims, home] -= STRENGTH_RATE * error_away
     for key, low, high, home_value, away_value in [
         ('attack', 0.15, 5.0, hg, ag), ('defense', 0.15, 5.0, ag, hg),
         ('sot_attack', 0.5, 15.0, home_sot, away_sot), ('sot_defense', 0.5, 15.0, away_sot, home_sot),

@@ -24,6 +24,7 @@ LEAGUES = {
         'timezone': 'Europe/London',
         'time_label': 'UK time',
         'head_to_head': False,
+        'pooled': False,
         'direct_relegation': 3,
         'playoff': False,
         'names': {},
@@ -51,6 +52,7 @@ LEAGUES = {
         'timezone': 'Europe/Rome',
         'time_label': 'Italian time',
         'head_to_head': 'italy',
+        'pooled': True,
         'direct_relegation': 3,
         'playoff': False,
         'names': {},
@@ -58,7 +60,7 @@ LEAGUES = {
         'heading_prefix': 'Serie A ',
         'data_note': ('top two Italian divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
                       'the model learns from 2021-22 onward.'),
-        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for Italy.',
+        'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Italy.',
         'ties_note': 'Ties are broken by head-to-head record first, with a play-off for the title or for 17th place.',
         'rules_note': ('Clubs level on points are separated by head-to-head points, head-to-head goal difference, goal '
                        'difference, goals scored and then lots. A tie for first place or between 17th and 18th is settled by a '
@@ -96,6 +98,7 @@ LEAGUES = {
             'Valencia CF': 'Valencia',
             'Villarreal CF': 'Villarreal',
         },
+        'pooled': True,
         'direct_relegation': 3,
         'playoff': False,
         'names': {
@@ -132,7 +135,7 @@ LEAGUES = {
         'heading_prefix': 'La Liga ',
         'data_note': ('top two Spanish divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
                       'the model learns from 2021-22 onward.'),
-        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for Spain.',
+        'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Spain.',
         'ties_note': 'Ties are broken by the meetings between the level clubs first.',
         'rules_note': ('Two clubs level on points are separated by goal difference in their meetings, then overall goal '
                        'difference and goals scored. Three or more are separated by points and then goal difference in the '
@@ -169,6 +172,7 @@ LEAGUES = {
             'TSG Hoffenheim': 'Hoffenheim',
             'VfB Stuttgart': 'Stuttgart',
         },
+        'pooled': True,
         'direct_relegation': 2,
         'playoff': True,
         'names': {
@@ -193,7 +197,7 @@ LEAGUES = {
         'heading_prefix': 'Bundesliga ',
         'data_note': ('top two German divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
                       'the model learns from 2021-22 onward.'),
-        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for Germany.',
+        'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Germany.',
         'ties_note': 'Ties are broken by goal difference, then goals scored, then the meetings between the level clubs.',
         'rules_note': ('Clubs level on points are separated by goal difference, goals scored, the aggregate score of their '
                        'meetings, away goals in those meetings and all away goals. Meetings count once both have been played. '
@@ -229,6 +233,7 @@ LEAGUES = {
             'Stade Rennais FC': 'Rennes',
             'Toulouse FC': 'Toulouse',
         },
+        'pooled': True,
         'direct_relegation': 2,
         'playoff': True,
         'names': {
@@ -250,7 +255,7 @@ LEAGUES = {
         'heading_prefix': 'Ligue 1 ',
         'data_note': ('top two French divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
                       'the model learns from 2021-22 onward.'),
-        'promoted_note': ' The model settings were tuned on English football\nand have not been tuned separately for France.',
+        'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for France.',
         'ties_note': 'Ties are broken by goal difference, then the meetings between the level clubs.',
         'rules_note': ('Clubs level on points are separated by goal difference, then points and goal difference in their '
                        'meetings, goals scored, wins and away wins. Meetings count once both have been played. The disciplinary '

@@ -8,6 +8,11 @@ HOME_ADVANTAGE = 60.0
 ELO_MARGIN_MULTIPLIER = 0.35
 TIER_ADJUSTMENT = 330.0
 FORM_WINDOW = 9
+STRENGTH_RATE = 0.005
+STRENGTH_HOME_GOALS = 1.5
+STRENGTH_AWAY_GOALS = 1.2
+STRENGTH_ERROR_LIMIT = 3.0
+STRENGTH_COLUMNS = ['home_goal_strength', 'away_goal_strength']
 TOP_DIVISION = LEAGUE['name']
 
 STAT_PAIRS = [
@@ -24,7 +29,7 @@ FEATURE_COLUMNS = [
     'away_form_sot_for', 'away_form_sot_against',
     'home_prev_tier', 'away_prev_tier',
     'home_promoted_top', 'away_promoted_top',
-]
+] + (STRENGTH_COLUMNS if LEAGUE['pooled'] else [])
 
 def load_data(path):
     df = pd.read_csv(path, low_memory=False)
@@ -118,10 +123,41 @@ def compute_prev_tier(df):
 def promoted_to_top(tier, prev_tier):
     return ((tier == 1) & (prev_tier == 2)).astype(float)
 
+def expected_goals(home_attack, home_defence, away_attack, away_defence):
+    return (STRENGTH_HOME_GOALS * np.exp(home_attack - away_defence),
+            STRENGTH_AWAY_GOALS * np.exp(away_attack - home_defence))
+
+
+def strength_errors(home_goals, away_goals, expected_home, expected_away):
+    return (np.clip((home_goals - expected_home) / STRENGTH_HOME_GOALS, -STRENGTH_ERROR_LIMIT, STRENGTH_ERROR_LIMIT),
+            np.clip((away_goals - expected_away) / STRENGTH_HOME_GOALS, -STRENGTH_ERROR_LIMIT, STRENGTH_ERROR_LIMIT))
+
+
+def goal_strengths(df):
+    attack, defence = {}, {}
+    before = np.empty((len(df), 2))
+    rows = df[['home_team_name', 'away_team_name', 'home_team_score', 'away_team_score']].itertuples(index=False, name=None)
+    for i, (home, away, home_goals, away_goals) in enumerate(rows):
+        for team in (home, away):
+            attack.setdefault(team, 0.0)
+            defence.setdefault(team, 0.0)
+        expected_home, expected_away = expected_goals(attack[home], defence[home], attack[away], defence[away])
+        before[i] = np.log(expected_home), np.log(expected_away)
+        error_home, error_away = strength_errors(home_goals, away_goals, expected_home, expected_away)
+        attack[home] += STRENGTH_RATE * float(error_home)
+        defence[away] -= STRENGTH_RATE * float(error_home)
+        attack[away] += STRENGTH_RATE * float(error_away)
+        defence[home] -= STRENGTH_RATE * float(error_away)
+    return before, attack, defence
+
+
 def engineer_features(df):
     df, elo_ratings = compute_elo(df)
     df = compute_rolling_form(df)
     df = compute_prev_tier(df)
+    before, _, _ = goal_strengths(df)
+    df[STRENGTH_COLUMNS[0]] = before[:, 0]
+    df[STRENGTH_COLUMNS[1]] = before[:, 1]
     return df, elo_ratings
 
 def team_prev_tier_map(df, season):

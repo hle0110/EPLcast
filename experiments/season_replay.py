@@ -10,9 +10,9 @@ sys.path.insert(0, ROOT)
 from features import load_data, engineer_features, compute_elo, FEATURE_COLUMNS, TOP_DIVISION
 from models import ScaledLogisticModel, DrawCalibratedModel
 from simulate import run_simulations, table_from_results, finishing_positions, TABLE_KEYS
-from main import MODEL_C, training_rows, held_out_probabilities, draw_factor_before
+from main import MODEL_C, DATA_PATH as LEAGUE_DATA, training_before, held_out_probabilities, draw_factor_before
 
-DATA_PATH = os.path.join(ROOT, 'data', 'matches.csv')
+DATA_PATH = os.path.join(ROOT, LEAGUE_DATA)
 SEASONS = [2023, 2024, 2025]
 CHECKPOINTS = [0, 100, 200]
 SIGMAS = [0.0, 15.0, 30.0, 45.0, 60.0]
@@ -34,7 +34,7 @@ def replay_points(df, calibrated=False):
         season_matches = top[top['season'] == season].sort_values('match_date', kind='mergesort')
         teams = sorted(set(season_matches['home_team_name']) | set(season_matches['away_team_name']))
         model = ScaledLogisticModel(C=MODEL_C)
-        train = training_rows(df[df['match_date'] < season_matches['match_date'].min()])
+        train = training_before(df, season_matches['match_date'].min())
         model.fit(train[FEATURE_COLUMNS], train['result'])
         if calibrated:
             model = DrawCalibratedModel(model, draw_factor_before(held_out, season))

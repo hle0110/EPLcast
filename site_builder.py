@@ -149,15 +149,19 @@ def build_methodology_page(meta):
     metrics = meta.get('metrics') or {}
     accuracy = _percent(metrics.get('accuracy'))
     rules = f' {LEAGUE["rules_note"]}' if LEAGUE['rules_note'] else ''
+    pooled_inputs = (' the goals each side would be expected to score from running attack and defence ratings (two inputs),'
+                     if LEAGUE['pooled'] else '')
+    pooled_note = (' This league\u2019s model is trained on matches from all five leagues the site covers, which tested better '
+                   'than training on this league alone.' if LEAGUE['pooled'] else '')
     body = f"""<h1>How it works</h1>
 <div class="prose">
 <h2>Data</h2>
 <p>Results, shots on target and closing odds for the {LEAGUE['data_note'][0]} come from football-data.co.uk, and fixture
 dates from fixturedownload.com. {LEAGUE['data_note'][1]}</p>
 <h2>The match model</h2>
-<p>A multinomial logistic regression gives the probability of a home win, draw and away win from fifteen inputs: the gap in
-Elo rating, each club's average points, goals and shots on target over its last nine matches, the division each club played
-in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']} The draw probability is then scaled by a factor fitted only on
+<p>A multinomial logistic regression gives the probability of a home win, draw and away win from {"seventeen" if LEAGUE['pooled'] else "fifteen"} inputs: the gap in
+Elo rating,{pooled_inputs} each club's average points, goals and shots on target over its last nine matches, the division each club played
+in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']}{pooled_note} The draw probability is then scaled by a factor fitted only on
 earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order {meta['simulations']:,} times. Each
