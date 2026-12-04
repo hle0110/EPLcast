@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-04",
  "held_out": {
-  "matches": 1269,
-  "accuracy": 0.5272,
-  "log_loss": 0.9841,
-  "baseline": 0.4318,
-  "book_accuracy": 0.5437,
-  "book_log_loss": 0.9661
+  "matches": 1270,
+  "accuracy": 0.5268,
+  "log_loss": 0.9843,
+  "baseline": 0.4315,
+  "book_accuracy": 0.5433,
+  "book_log_loss": 0.9664
  },
  "seasons": [
   {
@@ -41,12 +41,12 @@
   },
   {
    "season": "2026-27",
-   "matches": 129,
-   "baseline": 0.4341,
-   "accuracy": 0.4419,
-   "log_loss": 1.0426,
-   "book_accuracy": 0.4884,
-   "book_log_loss": 1.0223,
+   "matches": 130,
+   "baseline": 0.4308,
+   "accuracy": 0.4385,
+   "log_loss": 1.0445,
+   "book_accuracy": 0.4846,
+   "book_log_loss": 1.0245,
    "draw_factor": 1.1
   }
  ],
@@ -60,14 +60,14 @@
   {
    "range": "20-35%",
    "predicted": 0.2599,
-   "observed": 0.2674,
-   "count": 1668
+   "observed": 0.2677,
+   "count": 1670
   },
   {
    "range": "35-50%",
    "predicted": 0.4243,
-   "observed": 0.4222,
-   "count": 630
+   "observed": 0.4216,
+   "count": 631
   },
   {
    "range": "50-65%",
@@ -83,11 +83,11 @@
   }
  ],
  "live": {
-  "matches": 79,
-  "accuracy": 0.481,
-  "log_loss": 1.022,
+  "matches": 80,
+  "accuracy": 0.475,
+  "log_loss": 1.0254,
   "first": "2026-10-06",
-  "book_accuracy": 0.5063,
-  "book_log_loss": 1.0016
+  "book_accuracy": 0.5,
+  "book_log_loss": 1.0054
  }
 }
