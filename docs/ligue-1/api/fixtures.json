@@ -1,32 +1,32 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "fixtures": [
   {
    "kickoff_utc": "2026-12-04T19:45Z",
    "round": 13,
    "home": "Toulouse",
    "away": "Paris Saint-Germain",
-   "home_win": 0.2504,
-   "draw": 0.1807,
-   "away_win": 0.5689,
+   "home_win": 0.166,
+   "draw": 0.2131,
+   "away_win": 0.6209,
    "stakes": {
     "Toulouse": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0988,
-     "home_win": 0.1648,
-     "draw": 0.0968,
-     "away_win": 0.0676,
-     "swing": 0.0972
+     "overall": 0.0706,
+     "home_win": 0.1438,
+     "draw": 0.0711,
+     "away_win": 0.0487,
+     "swing": 0.0951
     },
     "Paris Saint-Germain": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.9004,
-     "home_win": 0.8517,
-     "draw": 0.881,
-     "away_win": 0.9302,
-     "swing": 0.0785
+     "overall": 0.9548,
+     "home_win": 0.9126,
+     "draw": 0.9412,
+     "away_win": 0.972,
+     "swing": 0.0594
     }
    }
   },
@@ -35,27 +35,27 @@
    "round": 13,
    "home": "Lille",
    "away": "Auxerre",
-   "home_win": 0.611,
-   "draw": 0.2425,
-   "away_win": 0.1465,
+   "home_win": 0.6424,
+   "draw": 0.2189,
+   "away_win": 0.1388,
    "stakes": {
     "Lille": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.4986,
-     "home_win": 0.5691,
-     "draw": 0.4108,
-     "away_win": 0.3284,
-     "swing": 0.2407
+     "overall": 0.5162,
+     "home_win": 0.5586,
+     "draw": 0.4763,
+     "away_win": 0.3688,
+     "swing": 0.1898
     },
     "Auxerre": {
-     "metric": "RelegationProb",
-     "label": "be relegated directly",
-     "overall": 0.0948,
-     "home_win": 0.1152,
-     "draw": 0.075,
-     "away_win": 0.0355,
-     "swing": 0.0797
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.146,
+     "home_win": 0.1649,
+     "draw": 0.1148,
+     "away_win": 0.1031,
+     "swing": 0.0618
     }
    }
   },
@@ -64,27 +64,27 @@
    "round": 13,
    "home": "Lens",
    "away": "Le Havre",
-   "home_win": 0.6893,
-   "draw": 0.1842,
-   "away_win": 0.1265,
+   "home_win": 0.6897,
+   "draw": 0.1983,
+   "away_win": 0.1121,
    "stakes": {
     "Lens": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1984,
-     "home_win": 0.2277,
-     "draw": 0.1514,
-     "away_win": 0.1125,
-     "swing": 0.1152
+     "overall": 0.1752,
+     "home_win": 0.1994,
+     "draw": 0.1373,
+     "away_win": 0.0969,
+     "swing": 0.1024
     },
     "Le Havre": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.8046,
-     "home_win": 0.8333,
-     "draw": 0.7665,
-     "away_win": 0.7088,
-     "swing": 0.1245
+     "overall": 0.8044,
+     "home_win": 0.8355,
+     "draw": 0.7653,
+     "away_win": 0.6858,
+     "swing": 0.1497
     }
    }
   },
@@ -93,27 +93,27 @@
    "round": 13,
    "home": "Monaco",
    "away": "Angers",
-   "home_win": 0.6936,
-   "draw": 0.2108,
-   "away_win": 0.0955,
+   "home_win": 0.7434,
+   "draw": 0.1677,
+   "away_win": 0.0888,
    "stakes": {
     "Monaco": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.4204,
-     "home_win": 0.4651,
-     "draw": 0.3366,
-     "away_win": 0.2757,
-     "swing": 0.1893
+     "overall": 0.4696,
+     "home_win": 0.5063,
+     "draw": 0.401,
+     "away_win": 0.2923,
+     "swing": 0.214
     },
     "Angers": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.6932,
-     "home_win": 0.7231,
-     "draw": 0.6703,
-     "away_win": 0.5267,
-     "swing": 0.1963
+     "overall": 0.7124,
+     "home_win": 0.7416,
+     "draw": 0.6748,
+     "away_win": 0.5407,
+     "swing": 0.201
     }
    }
   },
@@ -122,27 +122,27 @@
    "round": 13,
    "home": "Paris FC",
    "away": "Le Mans",
-   "home_win": 0.7149,
-   "draw": 0.1763,
-   "away_win": 0.1088,
+   "home_win": 0.726,
+   "draw": 0.1917,
+   "away_win": 0.0823,
    "stakes": {
     "Paris FC": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.6478,
-     "home_win": 0.6978,
-     "draw": 0.5489,
-     "away_win": 0.484,
-     "swing": 0.2137
+     "overall": 0.6254,
+     "home_win": 0.6588,
+     "draw": 0.5472,
+     "away_win": 0.5148,
+     "swing": 0.1441
     },
     "Le Mans": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.1024,
-     "home_win": 0.1222,
-     "draw": 0.069,
-     "away_win": 0.0284,
-     "swing": 0.0939
+     "overall": 0.0998,
+     "home_win": 0.1119,
+     "draw": 0.0832,
+     "away_win": 0.032,
+     "swing": 0.0799
     }
    }
   },
@@ -151,27 +151,27 @@
    "round": 13,
    "home": "Strasbourg",
    "away": "Lorient",
-   "home_win": 0.54,
-   "draw": 0.2569,
-   "away_win": 0.2031,
+   "home_win": 0.5659,
+   "draw": 0.2224,
+   "away_win": 0.2117,
    "stakes": {
     "Strasbourg": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1088,
-     "home_win": 0.1478,
-     "draw": 0.0746,
-     "away_win": 0.0478,
-     "swing": 0.1
+     "overall": 0.1046,
+     "home_win": 0.1319,
+     "draw": 0.0801,
+     "away_win": 0.0577,
+     "swing": 0.0742
     },
     "Lorient": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.0546,
-     "home_win": 0.0648,
-     "draw": 0.0548,
-     "away_win": 0.0273,
-     "swing": 0.0376
+     "overall": 0.0552,
+     "home_win": 0.0722,
+     "draw": 0.0419,
+     "away_win": 0.0242,
+     "swing": 0.048
     }
    }
   },
@@ -180,27 +180,27 @@
    "round": 13,
    "home": "Troyes",
    "away": "Lyon",
-   "home_win": 0.2283,
-   "draw": 0.2222,
-   "away_win": 0.5496,
+   "home_win": 0.2334,
+   "draw": 0.2354,
+   "away_win": 0.5312,
    "stakes": {
     "Troyes": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.279,
-     "home_win": 0.1605,
-     "draw": 0.2565,
-     "away_win": 0.3355,
-     "swing": 0.175
+     "overall": 0.2776,
+     "home_win": 0.1722,
+     "draw": 0.2637,
+     "away_win": 0.3285,
+     "swing": 0.1562
     },
     "Lyon": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.3434,
-     "home_win": 0.2143,
-     "draw": 0.3044,
-     "away_win": 0.4107,
-     "swing": 0.1964
+     "overall": 0.3746,
+     "home_win": 0.2417,
+     "draw": 0.3364,
+     "away_win": 0.4479,
+     "swing": 0.2063
     }
    }
   },
@@ -209,27 +209,27 @@
    "round": 13,
    "home": "Rennes",
    "away": "Brest",
-   "home_win": 0.4806,
-   "draw": 0.2607,
-   "away_win": 0.2586,
+   "home_win": 0.5045,
+   "draw": 0.2322,
+   "away_win": 0.2633,
    "stakes": {
     "Rennes": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.152,
-     "home_win": 0.2074,
-     "draw": 0.1162,
-     "away_win": 0.0835,
-     "swing": 0.1239
+     "overall": 0.1512,
+     "home_win": 0.2121,
+     "draw": 0.1058,
+     "away_win": 0.0717,
+     "swing": 0.1404
     },
     "Brest": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1642,
-     "home_win": 0.1095,
-     "draw": 0.1652,
-     "away_win": 0.2651,
-     "swing": 0.1557
+     "overall": 0.1436,
+     "home_win": 0.1016,
+     "draw": 0.1381,
+     "away_win": 0.2294,
+     "swing": 0.1279
     }
    }
   },
@@ -238,27 +238,27 @@
    "round": 13,
    "home": "Marseille",
    "away": "Nice",
-   "home_win": 0.5482,
-   "draw": 0.2313,
-   "away_win": 0.2205,
+   "home_win": 0.5207,
+   "draw": 0.2398,
+   "away_win": 0.2395,
    "stakes": {
     "Marseille": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.2128,
-     "home_win": 0.2638,
-     "draw": 0.1746,
-     "away_win": 0.1316,
-     "swing": 0.1321
+     "overall": 0.2218,
+     "home_win": 0.295,
+     "draw": 0.1627,
+     "away_win": 0.1294,
+     "swing": 0.1656
     },
     "Nice": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1474,
-     "home_win": 0.1012,
-     "draw": 0.1528,
-     "away_win": 0.2541,
-     "swing": 0.153
+     "overall": 0.139,
+     "home_win": 0.0911,
+     "draw": 0.154,
+     "away_win": 0.2245,
+     "swing": 0.1335
     }
    }
   }
