@@ -86,6 +86,9 @@ td.team a:hover { text-decoration: underline; }
 .heat td.team { text-align: left; font-size: 13px; padding-left: 11px; }
 .prob3 { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; min-width: 120px; }
 .prob3 b { display: block; height: 100%; }
+.bar-label { color: var(--muted); font-size: 11px; margin-top: 6px; }
+.bar-label + .prob3 { margin-top: 2px; }
+.book { color: var(--muted); font-size: 12px; }
 .muted { color: var(--muted); }
 .stake { font-size: 13px; color: var(--muted); }
 .posbar { display: flex; align-items: flex-end; gap: 3px; height: 120px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 0; }
@@ -123,9 +126,10 @@ earlier seasons, and the three probabilities are rebalanced to add up to 100%.</
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
 reality. Title, top four and relegation chances are the share of simulations in which each happens. Clubs level on points are separated by goal difference, goals scored, the aggregate score of their meetings, away goals in those meetings and all away goals. Meetings count once both have been played. A final neutral-ground play-off is replaced by lots. Seventeenth and eighteenth go down; sixteenth plays a two-leg tie against a second-division club, which is not predicted.</p>
 <h2>How good is it</h2>
-<p>Over held-out seasons the model picks the right result 51.6% of the time. Bookmakers manage a little more, because
+<p>Over held-out seasons the model picks the right result 51.8% of the time. Bookmakers manage a little more, because
 they also see injuries, line-ups and team news. Three-way football results are hard to predict: published models rarely clear
 the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
+<p>The Matches page also shows the bookmakers’ pre-match average odds, with their margin removed, beside the model. They are shown for comparison only: they are not an input to the model, the season projection or the track record.</p>
 <h2>What it cannot see</h2>
 <ul><li>Injuries, suspensions, transfers and managerial changes, until they show up in results.</li>
 <li>Fixture congestion and cup or European commitments.</li>

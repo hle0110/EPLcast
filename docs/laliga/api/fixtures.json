@@ -1,266 +1,335 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-08",
  "fixtures": [
   {
-   "kickoff_utc": "2026-12-05T13:00Z",
-   "round": 15,
-   "home": "Racing Santander",
-   "away": "Deportivo La Coru\u00f1a",
-   "home_win": 0.4807,
-   "draw": 0.2766,
-   "away_win": 0.2426,
-   "stakes": {
-    "Racing Santander": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.0932,
-     "home_win": 0.0553,
-     "draw": 0.1213,
-     "away_win": 0.1398,
-     "swing": 0.0845
-    },
-    "Deportivo La Coru\u00f1a": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.3834,
-     "home_win": 0.4626,
-     "draw": 0.366,
-     "away_win": 0.2379,
-     "swing": 0.2247
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T15:15Z",
-   "round": 15,
+   "kickoff_utc": "2026-12-09T19:00Z",
+   "round": 8,
    "home": "Rayo Vallecano",
-   "away": "Levante",
-   "home_win": 0.5047,
-   "draw": 0.2608,
-   "away_win": 0.2345,
+   "away": "Athletic Club",
+   "home_win": 0.4198,
+   "draw": 0.2888,
+   "away_win": 0.2914,
    "stakes": {
     "Rayo Vallecano": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0282,
-     "home_win": 0.0381,
-     "draw": 0.0245,
-     "away_win": 0.0098,
-     "swing": 0.0283
+     "overall": 0.0206,
+     "home_win": 0.0344,
+     "draw": 0.0153,
+     "away_win": 0.0061,
+     "swing": 0.0282
     },
+    "Athletic Club": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0604,
+     "home_win": 0.0401,
+     "draw": 0.0633,
+     "away_win": 0.0866,
+     "swing": 0.0466
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-11T20:00Z",
+   "round": 16,
+   "home": "Elche",
+   "away": "Sevilla",
+   "home_win": 0.3606,
+   "draw": 0.2649,
+   "away_win": 0.3746,
+   "stakes": {
+    "Elche": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.2272,
+     "home_win": 0.1486,
+     "draw": 0.2448,
+     "away_win": 0.2897,
+     "swing": 0.1411
+    },
+    "Sevilla": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0964,
+     "home_win": 0.0593,
+     "draw": 0.0788,
+     "away_win": 0.1435,
+     "swing": 0.0842
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-12T13:00Z",
+   "round": 16,
+   "home": "Levante",
+   "away": "Alav\u00e9s",
+   "home_win": 0.4058,
+   "draw": 0.2719,
+   "away_win": 0.3223,
+   "stakes": {
     "Levante": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.2296,
-     "home_win": 0.2748,
-     "draw": 0.2261,
-     "away_win": 0.1301,
-     "swing": 0.1447
+     "overall": 0.2962,
+     "home_win": 0.208,
+     "draw": 0.2949,
+     "away_win": 0.4092,
+     "swing": 0.2013
+    },
+    "Alav\u00e9s": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.0338,
+     "home_win": 0.056,
+     "draw": 0.0286,
+     "away_win": 0.01,
+     "swing": 0.0461
     }
-   }
+   },
+   "bookmaker": null
   },
   {
-   "kickoff_utc": "2026-12-05T17:30Z",
-   "round": 15,
+   "kickoff_utc": "2026-12-12T15:15Z",
+   "round": 16,
    "home": "Villarreal",
-   "away": "Real Sociedad",
-   "home_win": 0.6068,
-   "draw": 0.214,
-   "away_win": 0.1792,
+   "away": "Rayo Vallecano",
+   "home_win": 0.5693,
+   "draw": 0.2285,
+   "away_win": 0.2022,
    "stakes": {
     "Villarreal": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1764,
-     "home_win": 0.2138,
-     "draw": 0.1419,
-     "away_win": 0.0917,
-     "swing": 0.1221
+     "overall": 0.2036,
+     "home_win": 0.2437,
+     "draw": 0.1774,
+     "away_win": 0.1278,
+     "swing": 0.1159
     },
-    "Real Sociedad": {
+    "Rayo Vallecano": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0482,
-     "home_win": 0.033,
-     "draw": 0.0498,
-     "away_win": 0.0972,
-     "swing": 0.0642
+     "overall": 0.0206,
+     "home_win": 0.0125,
+     "draw": 0.0237,
+     "away_win": 0.0381,
+     "swing": 0.0256
     }
-   }
+   },
+   "bookmaker": null
   },
   {
-   "kickoff_utc": "2026-12-05T20:00Z",
-   "round": 15,
-   "home": "Barcelona",
-   "away": "Celta Vigo",
-   "home_win": 0.8349,
-   "draw": 0.1098,
-   "away_win": 0.0554,
+   "kickoff_utc": "2026-12-12T17:30Z",
+   "round": 16,
+   "home": "M\u00e1laga",
+   "away": "Barcelona",
+   "home_win": 0.0407,
+   "draw": 0.1233,
+   "away_win": 0.8361,
    "stakes": {
+    "M\u00e1laga": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.9826,
+     "home_win": 0.9476,
+     "draw": 0.9793,
+     "away_win": 0.9849,
+     "swing": 0.0372
+    },
     "Barcelona": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.8742,
-     "home_win": 0.889,
-     "draw": 0.7955,
-     "away_win": 0.8066,
-     "swing": 0.0935
-    },
-    "Celta Vigo": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.1438,
-     "home_win": 0.1519,
-     "draw": 0.1057,
-     "away_win": 0.0947,
-     "swing": 0.0573
+     "overall": 0.9154,
+     "home_win": 0.8143,
+     "draw": 0.8596,
+     "away_win": 0.9289,
+     "swing": 0.1146
     }
-   }
+   },
+   "bookmaker": null
   },
   {
-   "kickoff_utc": "2026-12-06T13:00Z",
-   "round": 15,
-   "home": "Osasuna",
-   "away": "Elche",
-   "home_win": 0.41,
-   "draw": 0.2925,
-   "away_win": 0.2975,
+   "kickoff_utc": "2026-12-12T20:00Z",
+   "round": 16,
+   "home": "Real Betis",
+   "away": "Racing Santander",
+   "home_win": 0.6447,
+   "draw": 0.2208,
+   "away_win": 0.1345,
    "stakes": {
-    "Osasuna": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.2096,
-     "home_win": 0.134,
-     "draw": 0.2288,
-     "away_win": 0.2942,
-     "swing": 0.1601
-    },
-    "Elche": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.1758,
-     "home_win": 0.2368,
-     "draw": 0.163,
-     "away_win": 0.1049,
-     "swing": 0.1319
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-06T15:15Z",
-   "round": 15,
-   "home": "Athletic Club",
-   "away": "Real Madrid",
-   "home_win": 0.2004,
-   "draw": 0.2391,
-   "away_win": 0.5605,
-   "stakes": {
-    "Athletic Club": {
+    "Real Betis": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0786,
-     "home_win": 0.1344,
-     "draw": 0.0815,
-     "away_win": 0.0581,
-     "swing": 0.0763
+     "overall": 0.6048,
+     "home_win": 0.6475,
+     "draw": 0.55,
+     "away_win": 0.4789,
+     "swing": 0.1685
     },
-    "Real Madrid": {
-     "metric": "TitleProb",
-     "label": "win the title",
-     "overall": 0.1084,
-     "home_win": 0.0656,
-     "draw": 0.0707,
-     "away_win": 0.1392,
-     "swing": 0.0736
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-06T17:30Z",
-   "round": 15,
-   "home": "Getafe",
-   "away": "Valencia",
-   "home_win": 0.3836,
-   "draw": 0.3267,
-   "away_win": 0.2896,
-   "stakes": {
-    "Getafe": {
+    "Racing Santander": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.3498,
-     "home_win": 0.2466,
-     "draw": 0.3504,
-     "away_win": 0.4849,
-     "swing": 0.2383
+     "overall": 0.1522,
+     "home_win": 0.1747,
+     "draw": 0.1315,
+     "away_win": 0.0718,
+     "swing": 0.103
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T13:00Z",
+   "round": 16,
+   "home": "Atl\u00e9tico Madrid",
+   "away": "Valencia",
+   "home_win": 0.6931,
+   "draw": 0.1958,
+   "away_win": 0.1111,
+   "stakes": {
+    "Atl\u00e9tico Madrid": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.9786,
+     "home_win": 0.9849,
+     "draw": 0.9741,
+     "away_win": 0.9451,
+     "swing": 0.0398
     },
     "Valencia": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.218,
-     "home_win": 0.2993,
-     "draw": 0.2081,
-     "away_win": 0.1221,
-     "swing": 0.1772
+     "overall": 0.1182,
+     "home_win": 0.1323,
+     "draw": 0.1037,
+     "away_win": 0.0511,
+     "swing": 0.0811
     }
-   }
+   },
+   "bookmaker": null
   },
   {
-   "kickoff_utc": "2026-12-06T20:00Z",
-   "round": 15,
-   "home": "Atl\u00e9tico Madrid",
-   "away": "Real Betis",
-   "home_win": 0.5862,
-   "draw": 0.2259,
-   "away_win": 0.1879,
+   "kickoff_utc": "2026-12-13T15:15Z",
+   "round": 16,
+   "home": "Deportivo La Coru\u00f1a",
+   "away": "Athletic Club",
+   "home_win": 0.2993,
+   "draw": 0.2652,
+   "away_win": 0.4354,
    "stakes": {
-    "Atl\u00e9tico Madrid": {
-     "metric": "TitleProb",
-     "label": "win the title",
-     "overall": 0.0174,
-     "home_win": 0.0219,
-     "draw": 0.0145,
-     "away_win": 0.0072,
-     "swing": 0.0146
-    },
-    "Real Betis": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.5226,
-     "home_win": 0.4595,
-     "draw": 0.5534,
-     "away_win": 0.678,
-     "swing": 0.2185
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-07T20:00Z",
-   "round": 15,
-   "home": "Sevilla",
-   "away": "M\u00e1laga",
-   "home_win": 0.6447,
-   "draw": 0.2378,
-   "away_win": 0.1176,
-   "stakes": {
-    "Sevilla": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.107,
-     "home_win": 0.1265,
-     "draw": 0.0763,
-     "away_win": 0.0629,
-     "swing": 0.0636
-    },
-    "M\u00e1laga": {
+    "Deportivo La Coru\u00f1a": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.9686,
-     "home_win": 0.9779,
-     "draw": 0.9661,
-     "away_win": 0.9238,
-     "swing": 0.0541
+     "overall": 0.2598,
+     "home_win": 0.1631,
+     "draw": 0.2654,
+     "away_win": 0.3276,
+     "swing": 0.1645
+    },
+    "Athletic Club": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0604,
+     "home_win": 0.0379,
+     "draw": 0.057,
+     "away_win": 0.0792,
+     "swing": 0.0413
     }
-   }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T17:30Z",
+   "round": 16,
+   "home": "Real Sociedad",
+   "away": "Getafe",
+   "home_win": 0.5031,
+   "draw": 0.2946,
+   "away_win": 0.2023,
+   "stakes": {
+    "Real Sociedad": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.025,
+     "home_win": 0.0401,
+     "draw": 0.0109,
+     "away_win": 0.0086,
+     "swing": 0.0315
+    },
+    "Getafe": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.4886,
+     "home_win": 0.5515,
+     "draw": 0.472,
+     "away_win": 0.3612,
+     "swing": 0.1904
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T20:00Z",
+   "round": 16,
+   "home": "Real Madrid",
+   "away": "Osasuna",
+   "home_win": 0.7945,
+   "draw": 0.1392,
+   "away_win": 0.0662,
+   "stakes": {
+    "Real Madrid": {
+     "metric": "TitleProb",
+     "label": "win the title",
+     "overall": 0.0808,
+     "home_win": 0.0907,
+     "draw": 0.0504,
+     "away_win": 0.0252,
+     "swing": 0.0655
+    },
+    "Osasuna": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.1266,
+     "home_win": 0.1391,
+     "draw": 0.0882,
+     "away_win": 0.0568,
+     "swing": 0.0823
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-14T20:00Z",
+   "round": 16,
+   "home": "Espanyol",
+   "away": "Celta Vigo",
+   "home_win": 0.3749,
+   "draw": 0.2724,
+   "away_win": 0.3527,
+   "stakes": {
+    "Espanyol": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.1548,
+     "home_win": 0.0811,
+     "draw": 0.1728,
+     "away_win": 0.2205,
+     "swing": 0.1394
+    },
+    "Celta Vigo": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.128,
+     "home_win": 0.1809,
+     "draw": 0.1331,
+     "away_win": 0.0659,
+     "swing": 0.115
+    }
+   },
+   "bookmaker": null
   }
  ]
 }

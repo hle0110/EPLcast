@@ -165,22 +165,22 @@ season,round,kickoff_utc,home_team_name,away_team_name
 2026,17,2026-12-19 15:15,Valencia,Espanyol
 2026,17,2026-12-19 17:30,Osasuna,Villarreal
 2026,17,2026-12-19 20:00,Barcelona,Real Sociedad
-2026,17,2026-12-20 00:00,Getafe,Levante
 2026,17,2026-12-20 13:00,Rayo Vallecano,Málaga
 2026,17,2026-12-20 15:15,Celta Vigo,Atlético Madrid
 2026,17,2026-12-20 17:30,Alavés,Elche
+2026,17,2026-12-20 17:30,Getafe,Levante
 2026,17,2026-12-20 20:00,Deportivo La Coruña,Real Madrid
 2026,17,2026-12-21 20:00,Athletic Club,Real Betis
-2026,18,2027-01-03 00:00,Celta Vigo,Deportivo La Coruña
-2026,18,2027-01-03 00:00,Espanyol,Barcelona
-2026,18,2027-01-03 00:00,Levante,Valencia
-2026,18,2027-01-03 00:00,Málaga,Elche
-2026,18,2027-01-03 00:00,Racing Santander,Athletic Club
-2026,18,2027-01-03 00:00,Rayo Vallecano,Atlético Madrid
-2026,18,2027-01-03 00:00,Real Betis,Alavés
-2026,18,2027-01-03 00:00,Real Madrid,Getafe
-2026,18,2027-01-03 00:00,Real Sociedad,Osasuna
-2026,18,2027-01-03 00:00,Villarreal,Sevilla
+2026,18,2027-01-02 13:00,Rayo Vallecano,Atlético Madrid
+2026,18,2027-01-02 15:15,Levante,Valencia
+2026,18,2027-01-02 17:30,Real Sociedad,Osasuna
+2026,18,2027-01-02 20:00,Espanyol,Barcelona
+2026,18,2027-01-03 13:00,Villarreal,Sevilla
+2026,18,2027-01-03 15:15,Real Madrid,Getafe
+2026,18,2027-01-03 17:30,Málaga,Elche
+2026,18,2027-01-03 17:30,Racing Santander,Athletic Club
+2026,18,2027-01-03 20:00,Celta Vigo,Deportivo La Coruña
+2026,18,2027-01-04 20:00,Real Betis,Alavés
 2026,19,2027-01-10 00:00,Alavés,Real Sociedad
 2026,19,2027-01-10 00:00,Athletic Club,Villarreal
 2026,19,2027-01-10 00:00,Atlético Madrid,Racing Santander

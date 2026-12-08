@@ -1,16 +1,19 @@
-predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_away
-2026-12-04,2026,2026-12-04 19:30,Bayern Munich,Paderborn,0.8928,0.0826,0.0246
-2026-12-04,2026,2026-12-05 14:30,Augsburg,Köln,0.5026,0.2532,0.2442
-2026-12-04,2026,2026-12-05 14:30,Bayer Leverkusen,Borussia Mönchengladbach,0.7161,0.185,0.0988
-2026-12-04,2026,2026-12-05 14:30,Freiburg,Hoffenheim,0.5032,0.2601,0.2367
-2026-12-04,2026,2026-12-05 14:30,RB Leipzig,Mainz,0.6513,0.2032,0.1455
-2026-12-04,2026,2026-12-05 14:30,Union Berlin,Hamburg,0.3034,0.3324,0.3642
-2026-12-04,2026,2026-12-05 17:30,Eintracht Frankfurt,Werder Bremen,0.4628,0.2605,0.2768
-2026-12-04,2026,2026-12-06 14:30,Schalke 04,Borussia Dortmund,0.0868,0.1933,0.7199
-2026-12-04,2026,2026-12-06 16:30,Elversberg,Stuttgart,0.237,0.2543,0.5087
-2026-12-04,2026,2026-12-11 19:30,Hamburg,Schalke 04,0.552,0.2906,0.1574
-2026-12-04,2026,2026-12-12 14:30,Borussia Dortmund,Augsburg,0.6646,0.1986,0.1368
-2026-12-04,2026,2026-12-12 14:30,Köln,RB Leipzig,0.253,0.2415,0.5054
-2026-12-04,2026,2026-12-12 14:30,Paderborn,Elversberg,0.4263,0.2889,0.2847
-2026-12-04,2026,2026-12-12 14:30,Stuttgart,Union Berlin,0.6462,0.2211,0.1327
-2026-12-04,2026,2026-12-12 17:30,Borussia Mönchengladbach,Eintracht Frankfurt,0.2597,0.2677,0.4726
+predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_away,m_home,m_draw,m_away
+2026-12-04,2026,2026-12-04 19:30,Bayern Munich,Paderborn,0.8928,0.0826,0.0246,,,
+2026-12-04,2026,2026-12-05 14:30,Augsburg,Köln,0.5026,0.2532,0.2442,,,
+2026-12-04,2026,2026-12-05 14:30,Bayer Leverkusen,Borussia Mönchengladbach,0.7161,0.185,0.0988,,,
+2026-12-04,2026,2026-12-05 14:30,Freiburg,Hoffenheim,0.5032,0.2601,0.2367,,,
+2026-12-04,2026,2026-12-05 14:30,RB Leipzig,Mainz,0.6513,0.2032,0.1455,,,
+2026-12-04,2026,2026-12-05 14:30,Union Berlin,Hamburg,0.3034,0.3324,0.3642,,,
+2026-12-04,2026,2026-12-05 17:30,Eintracht Frankfurt,Werder Bremen,0.4628,0.2605,0.2768,,,
+2026-12-04,2026,2026-12-06 14:30,Schalke 04,Borussia Dortmund,0.0868,0.1933,0.7199,,,
+2026-12-04,2026,2026-12-06 16:30,Elversberg,Stuttgart,0.237,0.2543,0.5087,,,
+2026-12-08,2026,2026-12-11 19:30,Hamburg,Schalke 04,0.5641,0.2804,0.1555,,,
+2026-12-08,2026,2026-12-12 14:30,Borussia Dortmund,Augsburg,0.6294,0.2153,0.1553,,,
+2026-12-08,2026,2026-12-12 14:30,Köln,RB Leipzig,0.249,0.2502,0.5009,,,
+2026-12-08,2026,2026-12-12 14:30,Paderborn,Elversberg,0.4187,0.2751,0.3062,,,
+2026-12-08,2026,2026-12-12 14:30,Stuttgart,Union Berlin,0.6183,0.2366,0.1452,,,
+2026-12-08,2026,2026-12-12 17:30,Borussia Mönchengladbach,Eintracht Frankfurt,0.2642,0.2571,0.4787,,,
+2026-12-08,2026,2026-12-13 14:30,Mainz,Freiburg,0.3097,0.3076,0.3827,,,
+2026-12-08,2026,2026-12-13 16:30,Hoffenheim,Bayern Munich,0.081,0.1679,0.7511,,,
+2026-12-08,2026,2026-12-13 18:30,Werder Bremen,Bayer Leverkusen,0.2642,0.2578,0.478,,,

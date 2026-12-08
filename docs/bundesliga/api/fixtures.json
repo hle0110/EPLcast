@@ -1,237 +1,275 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-08",
  "fixtures": [
   {
-   "kickoff_utc": "2026-12-05T14:30Z",
-   "round": 12,
-   "home": "Augsburg",
-   "away": "K\u00f6ln",
-   "home_win": 0.5026,
-   "draw": 0.2532,
-   "away_win": 0.2442,
+   "kickoff_utc": "2026-12-11T19:30Z",
+   "round": 13,
+   "home": "Hamburg",
+   "away": "Schalke 04",
+   "home_win": 0.5641,
+   "draw": 0.2804,
+   "away_win": 0.1555,
    "stakes": {
-    "Augsburg": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0328,
-     "home_win": 0.0443,
-     "draw": 0.021,
-     "away_win": 0.0206,
-     "swing": 0.0237
-    },
-    "K\u00f6ln": {
-     "metric": "PlayoffProb",
-     "label": "finish in the relegation play-off place",
-     "overall": 0.057,
-     "home_win": 0.0741,
-     "draw": 0.0512,
-     "away_win": 0.0258,
-     "swing": 0.0484
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T14:30Z",
-   "round": 12,
-   "home": "Bayer Leverkusen",
-   "away": "Borussia M\u00f6nchengladbach",
-   "home_win": 0.7161,
-   "draw": 0.185,
-   "away_win": 0.0988,
-   "stakes": {
-    "Bayer Leverkusen": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.7736,
-     "home_win": 0.8085,
-     "draw": 0.705,
-     "away_win": 0.6585,
-     "swing": 0.1499
-    },
-    "Borussia M\u00f6nchengladbach": {
-     "metric": "RelegationProb",
-     "label": "be relegated directly",
-     "overall": 0.4926,
-     "home_win": 0.5321,
-     "draw": 0.4245,
-     "away_win": 0.3435,
-     "swing": 0.1886
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T14:30Z",
-   "round": 12,
-   "home": "Freiburg",
-   "away": "Hoffenheim",
-   "home_win": 0.5032,
-   "draw": 0.2601,
-   "away_win": 0.2367,
-   "stakes": {
-    "Freiburg": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.3788,
-     "home_win": 0.456,
-     "draw": 0.3254,
-     "away_win": 0.2725,
-     "swing": 0.1835
-    },
-    "Hoffenheim": {
-     "metric": "PlayoffProb",
-     "label": "finish in the relegation play-off place",
-     "overall": 0.0356,
-     "home_win": 0.0468,
-     "draw": 0.0292,
-     "away_win": 0.0187,
-     "swing": 0.0281
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T14:30Z",
-   "round": 12,
-   "home": "RB Leipzig",
-   "away": "Mainz",
-   "home_win": 0.6513,
-   "draw": 0.2032,
-   "away_win": 0.1455,
-   "stakes": {
-    "RB Leipzig": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.6768,
-     "home_win": 0.7246,
-     "draw": 0.5996,
-     "away_win": 0.5741,
-     "swing": 0.1505
-    },
-    "Mainz": {
-     "metric": "RelegationProb",
-     "label": "be relegated directly",
-     "overall": 0.0284,
-     "home_win": 0.0364,
-     "draw": 0.0188,
-     "away_win": 0.0067,
-     "swing": 0.0297
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T14:30Z",
-   "round": 12,
-   "home": "Union Berlin",
-   "away": "Hamburg",
-   "home_win": 0.3034,
-   "draw": 0.3324,
-   "away_win": 0.3642,
-   "stakes": {
-    "Union Berlin": {
-     "metric": "RelegationProb",
-     "label": "be relegated directly",
-     "overall": 0.404,
-     "home_win": 0.2926,
-     "draw": 0.4116,
-     "away_win": 0.4889,
-     "swing": 0.1963
-    },
     "Hamburg": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.04,
-     "home_win": 0.0634,
-     "draw": 0.0432,
-     "away_win": 0.0179,
-     "swing": 0.0455
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-05T17:30Z",
-   "round": 12,
-   "home": "Eintracht Frankfurt",
-   "away": "Werder Bremen",
-   "home_win": 0.4628,
-   "draw": 0.2605,
-   "away_win": 0.2768,
-   "stakes": {
-    "Eintracht Frankfurt": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0596,
-     "home_win": 0.0879,
-     "draw": 0.0485,
-     "away_win": 0.024,
-     "swing": 0.0639
+     "overall": 0.0262,
+     "home_win": 0.0188,
+     "draw": 0.0335,
+     "away_win": 0.0415,
+     "swing": 0.0227
     },
-    "Werder Bremen": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0714,
-     "home_win": 0.0477,
-     "draw": 0.0731,
-     "away_win": 0.1081,
-     "swing": 0.0604
-    }
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-06T14:30Z",
-   "round": 12,
-   "home": "Schalke 04",
-   "away": "Borussia Dortmund",
-   "home_win": 0.0868,
-   "draw": 0.1933,
-   "away_win": 0.7199,
-   "stakes": {
     "Schalke 04": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.7748,
-     "home_win": 0.6354,
-     "draw": 0.7289,
-     "away_win": 0.8055,
-     "swing": 0.1701
-    },
-    "Borussia Dortmund": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.9074,
-     "home_win": 0.8231,
-     "draw": 0.8721,
-     "away_win": 0.928,
-     "swing": 0.1049
+     "overall": 0.7788,
+     "home_win": 0.8228,
+     "draw": 0.7571,
+     "away_win": 0.6493,
+     "swing": 0.1735
     }
-   }
+   },
+   "bookmaker": null
   },
   {
-   "kickoff_utc": "2026-12-06T16:30Z",
-   "round": 12,
-   "home": "Elversberg",
-   "away": "Stuttgart",
-   "home_win": 0.237,
-   "draw": 0.2543,
-   "away_win": 0.5087,
+   "kickoff_utc": "2026-12-12T14:30Z",
+   "round": 13,
+   "home": "Borussia Dortmund",
+   "away": "Augsburg",
+   "home_win": 0.6294,
+   "draw": 0.2153,
+   "away_win": 0.1553,
    "stakes": {
-    "Elversberg": {
-     "metric": "RelegationProb",
-     "label": "be relegated directly",
-     "overall": 0.083,
-     "home_win": 0.0366,
-     "draw": 0.0673,
-     "away_win": 0.111,
-     "swing": 0.0744
+    "Borussia Dortmund": {
+     "metric": "TitleProb",
+     "label": "win the title",
+     "overall": 0.1416,
+     "home_win": 0.174,
+     "draw": 0.0961,
+     "away_win": 0.0652,
+     "swing": 0.1088
     },
-    "Stuttgart": {
+    "Augsburg": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0772,
-     "home_win": 0.0392,
-     "draw": 0.0528,
-     "away_win": 0.1056,
-     "swing": 0.0664
+     "overall": 0.0598,
+     "home_win": 0.0443,
+     "draw": 0.069,
+     "away_win": 0.1151,
+     "swing": 0.0708
     }
-   }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-12T14:30Z",
+   "round": 13,
+   "home": "K\u00f6ln",
+   "away": "RB Leipzig",
+   "home_win": 0.249,
+   "draw": 0.2502,
+   "away_win": 0.5009,
+   "stakes": {
+    "K\u00f6ln": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.0722,
+     "home_win": 0.0448,
+     "draw": 0.0729,
+     "away_win": 0.0861,
+     "swing": 0.0413
+    },
+    "RB Leipzig": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.5774,
+     "home_win": 0.4725,
+     "draw": 0.5279,
+     "away_win": 0.6583,
+     "swing": 0.1858
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-12T14:30Z",
+   "round": 13,
+   "home": "Paderborn",
+   "away": "Elversberg",
+   "home_win": 0.4187,
+   "draw": 0.2751,
+   "away_win": 0.3062,
+   "stakes": {
+    "Paderborn": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.1418,
+     "home_win": 0.0942,
+     "draw": 0.1659,
+     "away_win": 0.1863,
+     "swing": 0.0921
+    },
+    "Elversberg": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.0678,
+     "home_win": 0.098,
+     "draw": 0.0587,
+     "away_win": 0.0338,
+     "swing": 0.0642
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-12T14:30Z",
+   "round": 13,
+   "home": "Stuttgart",
+   "away": "Union Berlin",
+   "home_win": 0.6183,
+   "draw": 0.2366,
+   "away_win": 0.1452,
+   "stakes": {
+    "Stuttgart": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.0144,
+     "home_win": 0.0058,
+     "draw": 0.0249,
+     "away_win": 0.0334,
+     "swing": 0.0275
+    },
+    "Union Berlin": {
+     "metric": "RelegationProb",
+     "label": "be relegated directly",
+     "overall": 0.4934,
+     "home_win": 0.546,
+     "draw": 0.4584,
+     "away_win": 0.3311,
+     "swing": 0.2149
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-12T17:30Z",
+   "round": 13,
+   "home": "Borussia M\u00f6nchengladbach",
+   "away": "Eintracht Frankfurt",
+   "home_win": 0.2642,
+   "draw": 0.2571,
+   "away_win": 0.4787,
+   "stakes": {
+    "Borussia M\u00f6nchengladbach": {
+     "metric": "RelegationProb",
+     "label": "be relegated directly",
+     "overall": 0.5354,
+     "home_win": 0.3905,
+     "draw": 0.533,
+     "away_win": 0.6181,
+     "swing": 0.2276
+    },
+    "Eintracht Frankfurt": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0956,
+     "home_win": 0.0489,
+     "draw": 0.079,
+     "away_win": 0.131,
+     "swing": 0.0821
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T14:30Z",
+   "round": 13,
+   "home": "Mainz",
+   "away": "Freiburg",
+   "home_win": 0.3097,
+   "draw": 0.3076,
+   "away_win": 0.3827,
+   "stakes": {
+    "Mainz": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.024,
+     "home_win": 0.0099,
+     "draw": 0.0325,
+     "away_win": 0.0281,
+     "swing": 0.0226
+    },
+    "Freiburg": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.4526,
+     "home_win": 0.3492,
+     "draw": 0.4305,
+     "away_win": 0.5517,
+     "swing": 0.2025
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T16:30Z",
+   "round": 13,
+   "home": "Hoffenheim",
+   "away": "Bayern Munich",
+   "home_win": 0.081,
+   "draw": 0.1679,
+   "away_win": 0.7511,
+   "stakes": {
+    "Hoffenheim": {
+     "metric": "PlayoffProb",
+     "label": "finish in the relegation play-off place",
+     "overall": 0.0308,
+     "home_win": 0.0119,
+     "draw": 0.0232,
+     "away_win": 0.0347,
+     "swing": 0.0228
+    },
+    "Bayern Munich": {
+     "metric": "TitleProb",
+     "label": "win the title",
+     "overall": 0.7888,
+     "home_win": 0.65,
+     "draw": 0.7346,
+     "away_win": 0.8171,
+     "swing": 0.1671
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-13T18:30Z",
+   "round": 13,
+   "home": "Werder Bremen",
+   "away": "Bayer Leverkusen",
+   "home_win": 0.2642,
+   "draw": 0.2578,
+   "away_win": 0.478,
+   "stakes": {
+    "Werder Bremen": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0518,
+     "home_win": 0.0877,
+     "draw": 0.0487,
+     "away_win": 0.0346,
+     "swing": 0.0532
+    },
+    "Bayer Leverkusen": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.7664,
+     "home_win": 0.684,
+     "draw": 0.7444,
+     "away_win": 0.8207,
+     "swing": 0.1367
+    }
+   },
+   "bookmaker": null
   }
  ]
 }
