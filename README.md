@@ -13,7 +13,7 @@ Match predictions and season projections for five football leagues, updated auto
 ## What you get
 
 - **Table:** projected finish, title, top four and relegation chances, and a live record against bookmakers.
-- **Matches:** probabilities for the next round and what each result would mean.
+- **Matches:** probabilities for the next round, shown beside the bookmakers' pre-match odds, and what each result would mean.
 - **Clubs:** finishing position chances, what each club needs, results and remaining fixtures.
 - **JSON:** `api/projection.json`, `api/fixtures.json` and `api/accuracy.json` under each league.
 

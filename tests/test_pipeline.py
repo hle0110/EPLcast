@@ -1617,3 +1617,37 @@ print('ok', len(fixtures))
         assert out.returncode == 0, out.stderr[-2000:]
         assert out.stdout.startswith('ok')
 
+
+
+def test_market_parse_removes_margin_and_skips_bad_rows():
+    import market
+    text = ('\ufeffDiv,Date,HomeTeam,AwayTeam,AvgH,AvgD,AvgA\n'
+            'E0,01/01/2027,Chelsea,Liverpool,2.0,4.0,4.0\n'
+            'E0,01/01/2027,Arsenal,Everton,,3.0,4.0\n'
+            'D1,01/01/2027,Bayern Munich,Paderborn,1.1,9,13\n')
+    result = market.parse_market(text, 'E0')
+    assert list(result) == [('Chelsea', 'Liverpool')]
+    away, draw, home = result[('Chelsea', 'Liverpool')]
+    assert abs(away + draw + home - 1) < 1e-9
+    assert abs(home - 0.5) < 1e-9 and abs(draw - 0.25) < 1e-9
+    assert market.parse_market('nonsense\n1\n', 'E0') == {}
+
+
+def test_prediction_log_keeps_old_market_values(tmp_path):
+    path = str(tmp_path / 'log.csv')
+    row = {'predicted_on': '2026-10-01', 'season': 2026, 'kickoff_utc': '2099-01-01 15:00', 'home_team_name': 'A',
+           'away_team_name': 'B', 'p_home': 0.5, 'p_draw': 0.3, 'p_away': 0.2,
+           'm_home': 0.6, 'm_draw': 0.25, 'm_away': 0.15}
+    insights.update_prediction_log([row], '2026-10-01', path)
+    blank = dict(row, m_home=float('nan'), m_draw=float('nan'), m_away=float('nan'))
+    combined = insights.update_prediction_log([blank], '2026-10-02', path)
+    assert combined.loc[0, 'm_home'] == 0.6 and combined.loc[0, 'predicted_on'] == '2026-10-01'
+
+
+def test_matches_page_labels_both_sources():
+    import site_builder
+    base = {'kickoff': pd.Timestamp('2099-01-01 15:00', tz='UTC'), 'home': 'Arsenal', 'away': 'Chelsea', 'round': 1,
+            'p': (0.2, 0.3, 0.5), 'stakes': {}}
+    both = site_builder.build_matches_page({'upcoming': [dict(base, market=(0.25, 0.25, 0.5))]})
+    assert 'Bookmakers' in both and 'margin removed' in both
+    assert 'Bookmakers' not in site_builder.build_matches_page({'upcoming': [dict(base, market=None)]})

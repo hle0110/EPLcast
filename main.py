@@ -11,6 +11,7 @@ from simulate import (run_simulations, summarize_simulations, predict_fixtures, 
                       table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS,
                       LADDERS)
 from schedule import load_schedule, SCHEDULE_PATH
+from market import fetch_market
 from insights import (position_probabilities, points_ranges, upcoming_fixtures, fixtures_to_log, remaining_for_team, match_stakes,
                       update_prediction_log, score_prediction_log, score_probabilities, bookmaker_probabilities,
                       calibration_bins, elo_history, recent_results, outcome_codes, live_match_records,
@@ -343,7 +344,9 @@ def main():
         pairs = [(home, away) for _, home, away, _ in upcoming]
         probabilities = predict_fixtures(final_model, df, elo_ratings, current_season, current_teams, pairs)
         stakes = match_stakes(results, current_season, pairs)
-        upcoming = [{'kickoff': kickoff, 'home': home, 'away': away, 'round': rnd, 'p': p, 'stakes': stake}
+        market = fetch_market()
+        upcoming = [{'kickoff': kickoff, 'home': home, 'away': away, 'round': rnd, 'p': p, 'stakes': stake,
+                     'market': market.get((home, away))}
                     for (kickoff, home, away, rnd), p, stake in zip(upcoming, probabilities, stakes)]
         to_log = fixtures_to_log(schedule, season_matches, now)
         log_probabilities = predict_fixtures(final_model, df, elo_ratings, current_season, current_teams,
@@ -351,7 +354,9 @@ def main():
         log_rows = [{'predicted_on': datetime.date.today().isoformat(), 'season': current_season,
                      'kickoff_utc': kickoff.strftime('%Y-%m-%d %H:%M'), 'home_team_name': home,
                      'away_team_name': away, 'p_home': round(float(p[2]), 4),
-                     'p_draw': round(float(p[1]), 4), 'p_away': round(float(p[0]), 4)}
+                     'p_draw': round(float(p[1]), 4), 'p_away': round(float(p[0]), 4),
+                     **dict(zip(['m_away', 'm_draw', 'm_home'],
+                                [round(v, 4) for v in market.get((home, away), (np.nan,) * 3)]))}
                     for (kickoff, home, away, _), p in zip(to_log, log_probabilities)]
         logged = len(log_rows)
         prediction_log = update_prediction_log(log_rows, datetime.date.today().isoformat(), PREDICTION_LOG_PATH)

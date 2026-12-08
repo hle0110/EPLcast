@@ -81,6 +81,9 @@ td.team a:hover { text-decoration: underline; }
 .heat td.team { text-align: left; font-size: 13px; padding-left: 11px; }
 .prob3 { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 6px; min-width: 120px; }
 .prob3 b { display: block; height: 100%; }
+.bar-label { color: var(--muted); font-size: 11px; margin-top: 6px; }
+.bar-label + .prob3 { margin-top: 2px; }
+.book { color: var(--muted); font-size: 12px; }
 .muted { color: var(--muted); }
 .stake { font-size: 13px; color: var(--muted); }
 .posbar { display: flex; align-items: flex-end; gap: 3px; height: 120px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 0; }

@@ -7,7 +7,9 @@ from features import TOP_DIVISION
 from leagues import LEAGUE, league_path
 
 PREDICTION_LOG_PATH = league_path("predictions", LEAGUE, "match_predictions.csv")
-LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_team_name', 'p_home', 'p_draw', 'p_away']
+LOG_COLUMNS = ['predicted_on', 'season', 'kickoff_utc', 'home_team_name', 'away_team_name', 'p_home', 'p_draw', 'p_away',
+               'm_home', 'm_draw', 'm_away']
+MARKET_LOG_COLUMNS = ['m_home', 'm_draw', 'm_away']
 MIN_STAKE_SAMPLES = 100
 LOG_HORIZON_DAYS = 8
 STRAGGLER_DAYS = 7
@@ -233,6 +235,9 @@ def update_prediction_log(rows, today, path=PREDICTION_LOG_PATH):
     fresh = pd.DataFrame(rows, columns=LOG_COLUMNS)
     if os.path.exists(path):
         existing = pd.read_csv(path)
+        for column in MARKET_LOG_COLUMNS:
+            if column not in existing.columns:
+                existing[column] = np.nan
     else:
         existing = pd.DataFrame(columns=LOG_COLUMNS)
     if len(fresh) == 0:
@@ -244,7 +249,10 @@ def update_prediction_log(rows, today, path=PREDICTION_LOG_PATH):
         os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
         combined.to_csv(path, index=False)
         return combined
-    merged = fresh.merge(existing[key + ['predicted_on', 'p_home', 'p_draw', 'p_away']], on=key, how='left', suffixes=('', '_old'))
+    old_columns = key + ['predicted_on', 'p_home', 'p_draw', 'p_away'] + MARKET_LOG_COLUMNS
+    merged = fresh.merge(existing[old_columns], on=key, how='left', suffixes=('', '_old'))
+    for column in MARKET_LOG_COLUMNS:
+        merged[column] = merged[column].fillna(merged[column + '_old'])
     unchanged = ((merged['p_home'].round(4) == merged['p_home_old'].round(4)) &
                  (merged['p_draw'].round(4) == merged['p_draw_old'].round(4)) &
                  (merged['p_away'].round(4) == merged['p_away_old'].round(4)))

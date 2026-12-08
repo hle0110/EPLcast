@@ -32,6 +32,11 @@ def local_time(timestamp):
     return stamp.strftime('%a %-d %b, %H:%M')
 
 
+BOOK_LEGEND = ('<p class="legend">Each percentage is our model\u2019s; the smaller grey figure under it is the bookmakers\u2019 '
+               'pre-match average with their margin removed, from football-data.co.uk. Our model is independent of the odds, '
+               'and the season projection uses the model only.</p>')
+
+
 def _probability_bar(p_home, p_draw, p_away):
     return (f'<div class="prob3"><b style="width:{p_home * 100:.1f}%;background:var(--win)"></b>'
             f'<b style="width:{p_draw * 100:.1f}%;background:var(--draw)"></b>'
@@ -70,21 +75,35 @@ def build_matches_page(meta):
     if upcoming:
         rows = []
         rounds = [match['round'] for match in upcoming]
+        any_market = False
         main_round = max(rounds, key=rounds.count)
         for match in upcoming:
             p_away, p_draw, p_home = (float(v) for v in match['p'])
             stakes = match.get('stakes') or {}
+            market = match.get('market')
+            has_market = market is not None
+            any_market = any_market or has_market
+            if has_market:
+                b_away, b_draw, b_home = (float(v) for v in market)
+                bar = (f'<div class="bar-label">Model</div>{_probability_bar(p_home, p_draw, p_away)}'
+                       f'<div class="bar-label">Bookmakers</div>{_probability_bar(b_home, b_draw, b_away)}')
+                cells = ''.join(f'<td>{m * 100:.0f}%<div class="book">{b * 100:.0f}%</div></td>'
+                                for m, b in ((p_home, b_home), (p_draw, b_draw), (p_away, b_away)))
+            else:
+                bar = _probability_bar(p_home, p_draw, p_away)
+                cells = f'<td>{p_home * 100:.0f}%</td><td>{p_draw * 100:.0f}%</td><td>{p_away * 100:.0f}%</td>'
             rows.append(
                 f'<tr><td class="team">{local_time(match["kickoff"])}</td>'
                 f'<td class="team">{club_link(match["home"])} v {club_link(match["away"])}'
                 f'{_moved_note(match["round"], main_round)}'
-                f'{_probability_bar(p_home, p_draw, p_away)}'
+                f'{bar}'
                 f'{_stake_line(match["home"], stakes.get(match["home"]), match["home"], match["away"])}'
                 f'{_stake_line(match["away"], stakes.get(match["away"]), match["home"], match["away"])}</td>'
-                f'<td>{p_home * 100:.0f}%</td><td>{p_draw * 100:.0f}%</td><td>{p_away * 100:.0f}%</td></tr>')
+                f'{cells}</tr>')
         heading = f'Round {main_round}'
         table = (f'<div class="scroll"><table><thead><tr><th class="team">Kick-off ({LOCAL_LABEL})</th><th class="team">Match</th>'
                  f'<th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                 f'{BOOK_LEGEND if any_market else ""}'
                  f'<p class="legend">Bars show home win, draw and away win. The lines under each match show how the '
                  f'result moves the most affected season outcome for each club, measured across every simulation.</p>')
     else:
@@ -171,6 +190,7 @@ reality. Title, top four and relegation chances are the share of simulations in 
 <p>Over held-out seasons the model picks the right result {accuracy} of the time. Bookmakers manage a little more, because
 they also see injuries, line-ups and team news. Three-way football results are hard to predict: published models rarely clear
 the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
+<p>The Matches page also shows the bookmakers\u2019 pre-match average odds, with their margin removed, beside the model. They are shown for comparison only: they are not an input to the model, the season projection or the track record.</p>
 <h2>What it cannot see</h2>
 <ul><li>Injuries, suspensions, transfers and managerial changes, until they show up in results.</li>
 <li>Fixture congestion and cup or European commitments.</li>
@@ -406,7 +426,8 @@ def api_payloads(projection, season, meta):
                        'matches_played': meta.get('played'), 'simulations': meta.get('simulations'), 'teams': teams}
     fixtures_json = {'generated': meta.get('generated'), 'fixtures': [
         {'kickoff_utc': pd.Timestamp(m['kickoff']).strftime('%Y-%m-%dT%H:%MZ'), 'round': m['round'], 'home': m['home'],
-         'away': m['away'], 'home_win': m['p'][2], 'draw': m['p'][1], 'away_win': m['p'][0], 'stakes': m.get('stakes')}
+         'away': m['away'], 'home_win': m['p'][2], 'draw': m['p'][1], 'away_win': m['p'][0], 'stakes': m.get('stakes'),
+         'bookmaker': (dict(zip(['away_win', 'draw', 'home_win'], m['market'])) if m.get('market') else None)}
         for m in (meta.get('upcoming') or [])]}
     metrics = meta.get('metrics') or {}
     accuracy_json = {'generated': meta.get('generated'),
