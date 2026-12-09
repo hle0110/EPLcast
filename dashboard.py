@@ -103,6 +103,7 @@ table.track td.team, table.track th { white-space: normal; min-width: 0; }
 """
 
 LINE_COLOURS = ['#60a5fa', '#f472b6', '#facc15', '#4ade80', '#fb923c', '#a78bfa']
+UEFA_LINKS = [('champions-league', 'Champions League'), ('europa-league', 'Europa League')]
 NAV_ITEMS = [('index.html', 'Table'), ('matches.html', 'Matches'), ('clubs/index.html', 'Clubs'),
              ('accuracy.html', 'Accuracy'), ('methodology.html', 'Method')]
 
@@ -119,7 +120,8 @@ def club_link(team, prefix=''):
 def league_links(league=LEAGUE):
     up = '../' if league['folder'] else ''
     return [(up + (other['folder'] + '/' if other['folder'] else '') + 'index.html', other['name'])
-            for key, other in LEAGUES.items() if key != league['key']]
+            for key, other in LEAGUES.items() if key != league['key']] + [
+        (up + folder + '/index.html', name) for folder, name in UEFA_LINKS]
 
 
 def nav_bar(current, prefix=''):

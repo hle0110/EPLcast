@@ -143,6 +143,26 @@ jobs:
           git checkout -- data/ligue-1 docs/ligue-1 predictions/ligue-1
           git clean -fdq data/ligue-1 docs/ligue-1 predictions/ligue-1
 
+      - name: Update Champions League and Europa League
+        id: uefa
+        continue-on-error: true
+        run: |
+          set +e
+          python uefa_data.py
+          status=$?
+          set -e
+          if [ "$status" -gt 1 ]; then
+            echo "uefa_data.py failed with exit code $status"
+            exit "$status"
+          fi
+          python uefa_main.py
+
+      - name: Discard a failed UEFA build
+        if: steps.uefa.outcome == 'failure'
+        run: |
+          git checkout -- data/uefa docs/champions-league docs/europa-league predictions/champions-league predictions/europa-league
+          git clean -fdq data/uefa docs/champions-league docs/europa-league predictions/champions-league predictions/europa-league
+
       - name: Run tests
         run: |
           pip install pytest==9.1.1
@@ -192,6 +212,12 @@ jobs:
         if: steps.ligue1.outcome == 'failure'
         run: |
           echo "::error::Ligue 1 update failed, its last good build was kept"
+          exit 1
+
+      - name: Report a failed UEFA update
+        if: steps.uefa.outcome == 'failure'
+        run: |
+          echo "::error::Champions League and Europa League update failed, their last good build was kept"
           exit 1
 
   keepalive:

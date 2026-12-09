@@ -1,0 +1,167 @@
+{
+ "generated": "9 Dec 2026, 23:59 UTC",
+ "fixtures": [
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "AZ Alkmaar",
+   "away": "Sturm Graz",
+   "home_win": 0.6674,
+   "draw": 0.1895,
+   "away_win": 0.1431
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Anderlecht",
+   "away": "Hoffenheim",
+   "home_win": 0.4802,
+   "draw": 0.2418,
+   "away_win": 0.278
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Ararat-Armenia",
+   "away": "N.E.C.",
+   "home_win": 0.2948,
+   "draw": 0.2447,
+   "away_win": 0.4605
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Celje",
+   "away": "Olympiacos",
+   "home_win": 0.2766,
+   "draw": 0.2415,
+   "away_win": 0.4818
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "H. Beer-Sheva",
+   "away": "Juventus",
+   "home_win": 0.1003,
+   "draw": 0.1577,
+   "away_win": 0.742
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Jagiellonia",
+   "away": "Crystal Palace",
+   "home_win": 0.2368,
+   "draw": 0.2317,
+   "away_win": 0.5314
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Marseille",
+   "away": "Celta",
+   "home_win": 0.5294,
+   "draw": 0.2322,
+   "away_win": 0.2384
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Omonia",
+   "away": "Celtic",
+   "home_win": 0.3056,
+   "draw": 0.2463,
+   "away_win": 0.4481
+  },
+  {
+   "kickoff_utc": "2026-12-10T17:45Z",
+   "round": 6,
+   "home": "Rennes",
+   "away": "GNK Dinamo",
+   "home_win": 0.5076,
+   "draw": 0.2368,
+   "away_win": 0.2556
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Benfica",
+   "away": "OFI Crete",
+   "home_win": 0.872,
+   "draw": 0.0884,
+   "away_win": 0.0395
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Bournemouth",
+   "away": "Viktoria Plzen",
+   "home_win": 0.7685,
+   "draw": 0.145,
+   "away_win": 0.0865
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Lech Poznan",
+   "away": "Ferencv\u00e1ros",
+   "home_win": 0.4143,
+   "draw": 0.2494,
+   "away_win": 0.3363
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Leverkusen",
+   "away": "Besiktas",
+   "home_win": 0.6407,
+   "draw": 0.1995,
+   "away_win": 0.1599
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Levski Sofia",
+   "away": "Lillestr\u00f8m",
+   "home_win": 0.5657,
+   "draw": 0.2231,
+   "away_win": 0.2112
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Lyon",
+   "away": "Union SG",
+   "home_win": 0.3135,
+   "draw": 0.2473,
+   "away_win": 0.4392
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Milan",
+   "away": "Sunderland",
+   "home_win": 0.5226,
+   "draw": 0.2337,
+   "away_win": 0.2437
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Real Sociedad",
+   "away": "Torreense",
+   "home_win": 0.6435,
+   "draw": 0.1985,
+   "away_win": 0.1581
+  },
+  {
+   "kickoff_utc": "2026-12-10T20:00Z",
+   "round": 6,
+   "home": "Salzburg",
+   "away": "Sparta Praha",
+   "home_win": 0.4544,
+   "draw": 0.2455,
+   "away_win": 0.3
+  }
+ ]
+}
