@@ -1532,7 +1532,8 @@ def test_other_duplicate_fixtures_are_still_rejected(capsys):
 def test_ligue_1_names_reach_one_spelling():
     league = leagues.LEAGUES['ligue-1']
     assert league['names']['Paris SG'] == league['aliases']['Paris Saint-Germain']
-    assert len(set(league['aliases'].values())) == len(league['aliases']) == 17
+    assert len(set(league['aliases'].values())) == 17 and len(league['aliases']) == 18
+    assert league['aliases']['ESTAC Troyes'] == league['aliases']['Estac Troyes'] == 'Troyes'
     assert dashboard.club_slug(league['names']['St Etienne']) == 'saint-etienne'
 
 

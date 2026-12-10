@@ -218,6 +218,7 @@ LEAGUES = {
             'AJ Auxerre': 'Auxerre',
             'AS Monaco': 'Monaco',
             'Angers SCO': 'Angers',
+            'ESTAC Troyes': 'Troyes',
             'Estac Troyes': 'Troyes',
             'FC Lorient': 'Lorient',
             'Havre Athletic Club': 'Le Havre',
