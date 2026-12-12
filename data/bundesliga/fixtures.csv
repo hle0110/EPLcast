@@ -161,141 +161,141 @@ season,round,kickoff_utc,home_team_name,away_team_name
 2026,18,2027-01-24 14:30,Eintracht Frankfurt,Union Berlin
 2026,18,2027-01-24 16:30,Bayer Leverkusen,Elversberg
 2026,18,2027-01-24 18:30,Hoffenheim,Köln
-2026,19,2027-01-29 00:00,Augsburg,Eintracht Frankfurt
-2026,19,2027-01-29 00:00,Bayern Munich,Schalke 04
-2026,19,2027-01-29 00:00,Borussia Dortmund,Hoffenheim
-2026,19,2027-01-29 00:00,Elversberg,Borussia Mönchengladbach
-2026,19,2027-01-29 00:00,Freiburg,Paderborn
-2026,19,2027-01-29 00:00,Köln,Stuttgart
-2026,19,2027-01-29 00:00,Mainz,Hamburg
-2026,19,2027-01-29 00:00,RB Leipzig,Werder Bremen
-2026,19,2027-01-29 00:00,Union Berlin,Bayer Leverkusen
-2026,20,2027-02-05 00:00,Bayer Leverkusen,Augsburg
-2026,20,2027-02-05 00:00,Bayern Munich,Elversberg
-2026,20,2027-02-05 00:00,Borussia Mönchengladbach,Freiburg
-2026,20,2027-02-05 00:00,Eintracht Frankfurt,Mainz
-2026,20,2027-02-05 00:00,Hamburg,RB Leipzig
-2026,20,2027-02-05 00:00,Paderborn,Borussia Dortmund
-2026,20,2027-02-05 00:00,Schalke 04,Union Berlin
-2026,20,2027-02-05 00:00,Stuttgart,Hoffenheim
-2026,20,2027-02-05 00:00,Werder Bremen,Köln
-2026,21,2027-02-12 00:00,Augsburg,Werder Bremen
-2026,21,2027-02-12 00:00,Borussia Dortmund,Stuttgart
-2026,21,2027-02-12 00:00,Elversberg,Schalke 04
-2026,21,2027-02-12 00:00,Freiburg,Eintracht Frankfurt
-2026,21,2027-02-12 00:00,Hoffenheim,Paderborn
-2026,21,2027-02-12 00:00,Köln,Hamburg
-2026,21,2027-02-12 00:00,Mainz,Borussia Mönchengladbach
-2026,21,2027-02-12 00:00,RB Leipzig,Bayer Leverkusen
-2026,21,2027-02-12 00:00,Union Berlin,Bayern Munich
-2026,22,2027-02-19 00:00,Bayer Leverkusen,Mainz
-2026,22,2027-02-19 00:00,Bayern Munich,Augsburg
-2026,22,2027-02-19 00:00,Borussia Mönchengladbach,Köln
-2026,22,2027-02-19 00:00,Eintracht Frankfurt,RB Leipzig
-2026,22,2027-02-19 00:00,Elversberg,Union Berlin
-2026,22,2027-02-19 00:00,Hamburg,Hoffenheim
-2026,22,2027-02-19 00:00,Schalke 04,Freiburg
-2026,22,2027-02-19 00:00,Stuttgart,Paderborn
-2026,22,2027-02-19 00:00,Werder Bremen,Borussia Dortmund
-2026,23,2027-02-26 00:00,Augsburg,Elversberg
-2026,23,2027-02-26 00:00,Borussia Dortmund,Union Berlin
-2026,23,2027-02-26 00:00,Freiburg,Bayer Leverkusen
-2026,23,2027-02-26 00:00,Hoffenheim,Borussia Mönchengladbach
-2026,23,2027-02-26 00:00,Köln,Eintracht Frankfurt
-2026,23,2027-02-26 00:00,Mainz,Schalke 04
-2026,23,2027-02-26 00:00,Paderborn,Werder Bremen
-2026,23,2027-02-26 00:00,RB Leipzig,Bayern Munich
-2026,23,2027-02-26 00:00,Stuttgart,Hamburg
-2026,24,2027-03-02 00:00,Bayer Leverkusen,Hoffenheim
-2026,24,2027-03-02 00:00,Bayern Munich,Freiburg
-2026,24,2027-03-02 00:00,Borussia Mönchengladbach,Stuttgart
-2026,24,2027-03-02 00:00,Eintracht Frankfurt,Borussia Dortmund
-2026,24,2027-03-02 00:00,Elversberg,RB Leipzig
-2026,24,2027-03-02 00:00,Hamburg,Paderborn
-2026,24,2027-03-02 00:00,Schalke 04,Köln
-2026,24,2027-03-02 00:00,Union Berlin,Augsburg
-2026,24,2027-03-02 00:00,Werder Bremen,Mainz
-2026,25,2027-03-05 00:00,Borussia Dortmund,Bayern Munich
-2026,25,2027-03-05 00:00,Freiburg,Augsburg
-2026,25,2027-03-05 00:00,Hamburg,Eintracht Frankfurt
-2026,25,2027-03-05 00:00,Hoffenheim,Werder Bremen
-2026,25,2027-03-05 00:00,Köln,Union Berlin
-2026,25,2027-03-05 00:00,Mainz,Elversberg
-2026,25,2027-03-05 00:00,Paderborn,Borussia Mönchengladbach
-2026,25,2027-03-05 00:00,RB Leipzig,Schalke 04
-2026,25,2027-03-05 00:00,Stuttgart,Bayer Leverkusen
-2026,26,2027-03-12 00:00,Augsburg,RB Leipzig
-2026,26,2027-03-12 00:00,Bayer Leverkusen,Köln
-2026,26,2027-03-12 00:00,Bayern Munich,Mainz
-2026,26,2027-03-12 00:00,Borussia Mönchengladbach,Hamburg
-2026,26,2027-03-12 00:00,Eintracht Frankfurt,Paderborn
-2026,26,2027-03-12 00:00,Elversberg,Borussia Dortmund
-2026,26,2027-03-12 00:00,Schalke 04,Hoffenheim
-2026,26,2027-03-12 00:00,Union Berlin,Freiburg
-2026,26,2027-03-12 00:00,Werder Bremen,Stuttgart
-2026,27,2027-03-19 00:00,Borussia Dortmund,Borussia Mönchengladbach
-2026,27,2027-03-19 00:00,Freiburg,Elversberg
-2026,27,2027-03-19 00:00,Hamburg,Werder Bremen
-2026,27,2027-03-19 00:00,Hoffenheim,Eintracht Frankfurt
-2026,27,2027-03-19 00:00,Köln,Bayern Munich
-2026,27,2027-03-19 00:00,Mainz,Augsburg
-2026,27,2027-03-19 00:00,Paderborn,Bayer Leverkusen
-2026,27,2027-03-19 00:00,RB Leipzig,Union Berlin
-2026,27,2027-03-19 00:00,Stuttgart,Schalke 04
-2026,28,2027-04-02 00:00,Augsburg,Hoffenheim
-2026,28,2027-04-02 00:00,Bayer Leverkusen,Borussia Dortmund
-2026,28,2027-04-02 00:00,Bayern Munich,Hamburg
-2026,28,2027-04-02 00:00,Borussia Mönchengladbach,Werder Bremen
-2026,28,2027-04-02 00:00,Eintracht Frankfurt,Stuttgart
-2026,28,2027-04-02 00:00,Elversberg,Köln
-2026,28,2027-04-02 00:00,RB Leipzig,Freiburg
-2026,28,2027-04-02 00:00,Schalke 04,Paderborn
-2026,28,2027-04-02 00:00,Union Berlin,Mainz
-2026,29,2027-04-09 00:00,Borussia Dortmund,Schalke 04
-2026,29,2027-04-09 00:00,Borussia Mönchengladbach,Bayer Leverkusen
-2026,29,2027-04-09 00:00,Hamburg,Union Berlin
-2026,29,2027-04-09 00:00,Hoffenheim,Freiburg
-2026,29,2027-04-09 00:00,Köln,Augsburg
-2026,29,2027-04-09 00:00,Mainz,RB Leipzig
-2026,29,2027-04-09 00:00,Paderborn,Bayern Munich
-2026,29,2027-04-09 00:00,Stuttgart,Elversberg
-2026,29,2027-04-09 00:00,Werder Bremen,Eintracht Frankfurt
-2026,30,2027-04-16 00:00,Augsburg,Borussia Dortmund
-2026,30,2027-04-16 00:00,Bayer Leverkusen,Werder Bremen
-2026,30,2027-04-16 00:00,Bayern Munich,Hoffenheim
-2026,30,2027-04-16 00:00,Eintracht Frankfurt,Borussia Mönchengladbach
-2026,30,2027-04-16 00:00,Elversberg,Paderborn
-2026,30,2027-04-16 00:00,Freiburg,Mainz
-2026,30,2027-04-16 00:00,RB Leipzig,Köln
-2026,30,2027-04-16 00:00,Schalke 04,Hamburg
-2026,30,2027-04-16 00:00,Union Berlin,Stuttgart
-2026,31,2027-04-23 00:00,Borussia Dortmund,RB Leipzig
-2026,31,2027-04-23 00:00,Borussia Mönchengladbach,Schalke 04
-2026,31,2027-04-23 00:00,Eintracht Frankfurt,Bayer Leverkusen
-2026,31,2027-04-23 00:00,Hamburg,Elversberg
-2026,31,2027-04-23 00:00,Hoffenheim,Union Berlin
-2026,31,2027-04-23 00:00,Köln,Mainz
-2026,31,2027-04-23 00:00,Paderborn,Augsburg
-2026,31,2027-04-23 00:00,Stuttgart,Freiburg
-2026,31,2027-04-23 00:00,Werder Bremen,Bayern Munich
-2026,32,2027-05-07 00:00,Augsburg,Stuttgart
-2026,32,2027-05-07 00:00,Bayer Leverkusen,Hamburg
-2026,32,2027-05-07 00:00,Bayern Munich,Borussia Mönchengladbach
-2026,32,2027-05-07 00:00,Elversberg,Hoffenheim
-2026,32,2027-05-07 00:00,Freiburg,Köln
-2026,32,2027-05-07 00:00,Mainz,Borussia Dortmund
-2026,32,2027-05-07 00:00,RB Leipzig,Paderborn
-2026,32,2027-05-07 00:00,Schalke 04,Eintracht Frankfurt
-2026,32,2027-05-07 00:00,Union Berlin,Werder Bremen
-2026,33,2027-05-14 00:00,Bayer Leverkusen,Bayern Munich
-2026,33,2027-05-14 00:00,Borussia Dortmund,Köln
-2026,33,2027-05-14 00:00,Borussia Mönchengladbach,Augsburg
-2026,33,2027-05-14 00:00,Eintracht Frankfurt,Elversberg
-2026,33,2027-05-14 00:00,Hamburg,Freiburg
-2026,33,2027-05-14 00:00,Hoffenheim,Mainz
-2026,33,2027-05-14 00:00,Paderborn,Union Berlin
-2026,33,2027-05-14 00:00,Stuttgart,RB Leipzig
-2026,33,2027-05-14 00:00,Werder Bremen,Schalke 04
+2026,19,2027-01-30 14:30,Augsburg,Eintracht Frankfurt
+2026,19,2027-01-30 14:30,Bayern Munich,Schalke 04
+2026,19,2027-01-30 14:30,Borussia Dortmund,Hoffenheim
+2026,19,2027-01-30 14:30,Elversberg,Borussia Mönchengladbach
+2026,19,2027-01-30 14:30,Freiburg,Paderborn
+2026,19,2027-01-30 14:30,Köln,Stuttgart
+2026,19,2027-01-30 14:30,Mainz,Hamburg
+2026,19,2027-01-30 14:30,RB Leipzig,Werder Bremen
+2026,19,2027-01-30 14:30,Union Berlin,Bayer Leverkusen
+2026,20,2027-02-06 14:30,Bayer Leverkusen,Augsburg
+2026,20,2027-02-06 14:30,Bayern Munich,Elversberg
+2026,20,2027-02-06 14:30,Borussia Mönchengladbach,Freiburg
+2026,20,2027-02-06 14:30,Eintracht Frankfurt,Mainz
+2026,20,2027-02-06 14:30,Hamburg,RB Leipzig
+2026,20,2027-02-06 14:30,Paderborn,Borussia Dortmund
+2026,20,2027-02-06 14:30,Schalke 04,Union Berlin
+2026,20,2027-02-06 14:30,Stuttgart,Hoffenheim
+2026,20,2027-02-06 14:30,Werder Bremen,Köln
+2026,21,2027-02-13 14:30,Augsburg,Werder Bremen
+2026,21,2027-02-13 14:30,Borussia Dortmund,Stuttgart
+2026,21,2027-02-13 14:30,Elversberg,Schalke 04
+2026,21,2027-02-13 14:30,Freiburg,Eintracht Frankfurt
+2026,21,2027-02-13 14:30,Hoffenheim,Paderborn
+2026,21,2027-02-13 14:30,Köln,Hamburg
+2026,21,2027-02-13 14:30,Mainz,Borussia Mönchengladbach
+2026,21,2027-02-13 14:30,RB Leipzig,Bayer Leverkusen
+2026,21,2027-02-13 14:30,Union Berlin,Bayern Munich
+2026,22,2027-02-20 14:30,Bayer Leverkusen,Mainz
+2026,22,2027-02-20 14:30,Bayern Munich,Augsburg
+2026,22,2027-02-20 14:30,Borussia Mönchengladbach,Köln
+2026,22,2027-02-20 14:30,Eintracht Frankfurt,RB Leipzig
+2026,22,2027-02-20 14:30,Elversberg,Union Berlin
+2026,22,2027-02-20 14:30,Hamburg,Hoffenheim
+2026,22,2027-02-20 14:30,Schalke 04,Freiburg
+2026,22,2027-02-20 14:30,Stuttgart,Paderborn
+2026,22,2027-02-20 14:30,Werder Bremen,Borussia Dortmund
+2026,23,2027-02-27 14:30,Augsburg,Elversberg
+2026,23,2027-02-27 14:30,Borussia Dortmund,Union Berlin
+2026,23,2027-02-27 14:30,Freiburg,Bayer Leverkusen
+2026,23,2027-02-27 14:30,Hoffenheim,Borussia Mönchengladbach
+2026,23,2027-02-27 14:30,Köln,Eintracht Frankfurt
+2026,23,2027-02-27 14:30,Mainz,Schalke 04
+2026,23,2027-02-27 14:30,Paderborn,Werder Bremen
+2026,23,2027-02-27 14:30,RB Leipzig,Bayern Munich
+2026,23,2027-02-27 14:30,Stuttgart,Hamburg
+2026,24,2027-03-02 19:30,Bayer Leverkusen,Hoffenheim
+2026,24,2027-03-02 19:30,Bayern Munich,Freiburg
+2026,24,2027-03-02 19:30,Borussia Mönchengladbach,Stuttgart
+2026,24,2027-03-02 19:30,Eintracht Frankfurt,Borussia Dortmund
+2026,24,2027-03-02 19:30,Elversberg,RB Leipzig
+2026,24,2027-03-02 19:30,Hamburg,Paderborn
+2026,24,2027-03-02 19:30,Schalke 04,Köln
+2026,24,2027-03-02 19:30,Union Berlin,Augsburg
+2026,24,2027-03-02 19:30,Werder Bremen,Mainz
+2026,25,2027-03-06 14:30,Borussia Dortmund,Bayern Munich
+2026,25,2027-03-06 14:30,Freiburg,Augsburg
+2026,25,2027-03-06 14:30,Hamburg,Eintracht Frankfurt
+2026,25,2027-03-06 14:30,Hoffenheim,Werder Bremen
+2026,25,2027-03-06 14:30,Köln,Union Berlin
+2026,25,2027-03-06 14:30,Mainz,Elversberg
+2026,25,2027-03-06 14:30,Paderborn,Borussia Mönchengladbach
+2026,25,2027-03-06 14:30,RB Leipzig,Schalke 04
+2026,25,2027-03-06 14:30,Stuttgart,Bayer Leverkusen
+2026,26,2027-03-12 14:30,Bayern Munich,Mainz
+2026,26,2027-03-13 14:30,Augsburg,RB Leipzig
+2026,26,2027-03-13 14:30,Bayer Leverkusen,Köln
+2026,26,2027-03-13 14:30,Borussia Mönchengladbach,Hamburg
+2026,26,2027-03-13 14:30,Eintracht Frankfurt,Paderborn
+2026,26,2027-03-13 14:30,Elversberg,Borussia Dortmund
+2026,26,2027-03-13 14:30,Schalke 04,Hoffenheim
+2026,26,2027-03-13 14:30,Union Berlin,Freiburg
+2026,26,2027-03-13 14:30,Werder Bremen,Stuttgart
+2026,27,2027-03-20 14:30,Borussia Dortmund,Borussia Mönchengladbach
+2026,27,2027-03-20 14:30,Freiburg,Elversberg
+2026,27,2027-03-20 14:30,Hamburg,Werder Bremen
+2026,27,2027-03-20 14:30,Hoffenheim,Eintracht Frankfurt
+2026,27,2027-03-20 14:30,Köln,Bayern Munich
+2026,27,2027-03-20 14:30,Mainz,Augsburg
+2026,27,2027-03-20 14:30,Paderborn,Bayer Leverkusen
+2026,27,2027-03-20 14:30,RB Leipzig,Union Berlin
+2026,27,2027-03-20 14:30,Stuttgart,Schalke 04
+2026,28,2027-04-03 13:30,Augsburg,Hoffenheim
+2026,28,2027-04-03 13:30,Bayer Leverkusen,Borussia Dortmund
+2026,28,2027-04-03 13:30,Bayern Munich,Hamburg
+2026,28,2027-04-03 13:30,Borussia Mönchengladbach,Werder Bremen
+2026,28,2027-04-03 13:30,Eintracht Frankfurt,Stuttgart
+2026,28,2027-04-03 13:30,Elversberg,Köln
+2026,28,2027-04-03 13:30,RB Leipzig,Freiburg
+2026,28,2027-04-03 13:30,Schalke 04,Paderborn
+2026,28,2027-04-03 13:30,Union Berlin,Mainz
+2026,29,2027-04-10 13:30,Borussia Dortmund,Schalke 04
+2026,29,2027-04-10 13:30,Borussia Mönchengladbach,Bayer Leverkusen
+2026,29,2027-04-10 13:30,Hamburg,Union Berlin
+2026,29,2027-04-10 13:30,Hoffenheim,Freiburg
+2026,29,2027-04-10 13:30,Köln,Augsburg
+2026,29,2027-04-10 13:30,Mainz,RB Leipzig
+2026,29,2027-04-10 13:30,Paderborn,Bayern Munich
+2026,29,2027-04-10 13:30,Stuttgart,Elversberg
+2026,29,2027-04-10 13:30,Werder Bremen,Eintracht Frankfurt
+2026,30,2027-04-17 13:30,Augsburg,Borussia Dortmund
+2026,30,2027-04-17 13:30,Bayer Leverkusen,Werder Bremen
+2026,30,2027-04-17 13:30,Bayern Munich,Hoffenheim
+2026,30,2027-04-17 13:30,Eintracht Frankfurt,Borussia Mönchengladbach
+2026,30,2027-04-17 13:30,Elversberg,Paderborn
+2026,30,2027-04-17 13:30,Freiburg,Mainz
+2026,30,2027-04-17 13:30,RB Leipzig,Köln
+2026,30,2027-04-17 13:30,Schalke 04,Hamburg
+2026,30,2027-04-17 13:30,Union Berlin,Stuttgart
+2026,31,2027-04-24 13:30,Borussia Dortmund,RB Leipzig
+2026,31,2027-04-24 13:30,Borussia Mönchengladbach,Schalke 04
+2026,31,2027-04-24 13:30,Eintracht Frankfurt,Bayer Leverkusen
+2026,31,2027-04-24 13:30,Hamburg,Elversberg
+2026,31,2027-04-24 13:30,Hoffenheim,Union Berlin
+2026,31,2027-04-24 13:30,Köln,Mainz
+2026,31,2027-04-24 13:30,Paderborn,Augsburg
+2026,31,2027-04-24 13:30,Stuttgart,Freiburg
+2026,31,2027-04-24 13:30,Werder Bremen,Bayern Munich
+2026,32,2027-05-08 13:30,Augsburg,Stuttgart
+2026,32,2027-05-08 13:30,Bayer Leverkusen,Hamburg
+2026,32,2027-05-08 13:30,Bayern Munich,Borussia Mönchengladbach
+2026,32,2027-05-08 13:30,Elversberg,Hoffenheim
+2026,32,2027-05-08 13:30,Freiburg,Köln
+2026,32,2027-05-08 13:30,Mainz,Borussia Dortmund
+2026,32,2027-05-08 13:30,RB Leipzig,Paderborn
+2026,32,2027-05-08 13:30,Schalke 04,Eintracht Frankfurt
+2026,32,2027-05-08 13:30,Union Berlin,Werder Bremen
+2026,33,2027-05-15 13:30,Bayer Leverkusen,Bayern Munich
+2026,33,2027-05-15 13:30,Borussia Dortmund,Köln
+2026,33,2027-05-15 13:30,Borussia Mönchengladbach,Augsburg
+2026,33,2027-05-15 13:30,Eintracht Frankfurt,Elversberg
+2026,33,2027-05-15 13:30,Hamburg,Freiburg
+2026,33,2027-05-15 13:30,Hoffenheim,Mainz
+2026,33,2027-05-15 13:30,Paderborn,Union Berlin
+2026,33,2027-05-15 13:30,Stuttgart,RB Leipzig
+2026,33,2027-05-15 13:30,Werder Bremen,Schalke 04
 2026,34,2027-05-22 13:30,Augsburg,Hamburg
 2026,34,2027-05-22 13:30,Bayern Munich,Eintracht Frankfurt
 2026,34,2027-05-22 13:30,Elversberg,Werder Bremen

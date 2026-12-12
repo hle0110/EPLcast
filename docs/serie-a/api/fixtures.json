@@ -1,155 +1,141 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-12",
  "fixtures": [
-  {
-   "kickoff_utc": "2026-12-11T19:45Z",
-   "round": 15,
-   "home": "Udinese",
-   "away": "Frosinone",
-   "home_win": 0.349,
-   "draw": 0.3455,
-   "away_win": 0.3055,
-   "stakes": {
-    "Udinese": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.4504,
-     "home_win": 0.355,
-     "draw": 0.4671,
-     "away_win": 0.5388,
-     "swing": 0.1837
-    },
-    "Frosinone": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0064,
-     "home_win": 0.0023,
-     "draw": 0.0052,
-     "away_win": 0.0123,
-     "swing": 0.01
-    }
-   },
-   "bookmaker": null
-  },
   {
    "kickoff_utc": "2026-12-12T14:00Z",
    "round": 15,
    "home": "Cagliari",
    "away": "Venezia",
-   "home_win": 0.4311,
-   "draw": 0.3529,
-   "away_win": 0.216,
+   "home_win": 0.4306,
+   "draw": 0.3523,
+   "away_win": 0.2171,
    "stakes": {
     "Cagliari": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1348,
-     "home_win": 0.0798,
-     "draw": 0.1587,
-     "away_win": 0.2102,
-     "swing": 0.1304
+     "overall": 0.1306,
+     "home_win": 0.0836,
+     "draw": 0.1514,
+     "away_win": 0.1941,
+     "swing": 0.1105
     },
     "Venezia": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.4356,
-     "home_win": 0.5228,
-     "draw": 0.4087,
-     "away_win": 0.2975,
-     "swing": 0.2253
+     "overall": 0.4248,
+     "home_win": 0.4918,
+     "draw": 0.4116,
+     "away_win": 0.3069,
+     "swing": 0.1849
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.3428,
+    "draw": 0.2945,
+    "home_win": 0.3627
+   }
   },
   {
    "kickoff_utc": "2026-12-12T17:00Z",
    "round": 15,
    "home": "Lecce",
    "away": "Sassuolo",
-   "home_win": 0.5191,
-   "draw": 0.2806,
-   "away_win": 0.2004,
+   "home_win": 0.5193,
+   "draw": 0.28,
+   "away_win": 0.2007,
    "stakes": {
     "Lecce": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0964,
-     "home_win": 0.0511,
-     "draw": 0.1246,
-     "away_win": 0.1805,
-     "swing": 0.1294
+     "overall": 0.1036,
+     "home_win": 0.0661,
+     "draw": 0.13,
+     "away_win": 0.1689,
+     "swing": 0.1027
     },
     "Sassuolo": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.5324,
-     "home_win": 0.6032,
-     "draw": 0.5139,
-     "away_win": 0.3651,
-     "swing": 0.238
+     "overall": 0.5362,
+     "home_win": 0.59,
+     "draw": 0.525,
+     "away_win": 0.4053,
+     "swing": 0.1847
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.3556,
+    "draw": 0.2762,
+    "home_win": 0.3682
+   }
   },
   {
    "kickoff_utc": "2026-12-12T19:45Z",
    "round": 15,
    "home": "Como",
    "away": "Bologna",
-   "home_win": 0.5283,
-   "draw": 0.2812,
-   "away_win": 0.1906,
+   "home_win": 0.5279,
+   "draw": 0.2821,
+   "away_win": 0.1899,
    "stakes": {
     "Como": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.545,
-     "home_win": 0.6079,
-     "draw": 0.5229,
-     "away_win": 0.4008,
-     "swing": 0.2071
+     "overall": 0.5364,
+     "home_win": 0.604,
+     "draw": 0.4974,
+     "away_win": 0.4025,
+     "swing": 0.2015
     },
     "Bologna": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0414,
-     "home_win": 0.0227,
-     "draw": 0.0458,
-     "away_win": 0.0872,
-     "swing": 0.0645
+     "overall": 0.0388,
+     "home_win": 0.0265,
+     "draw": 0.0375,
+     "away_win": 0.0751,
+     "swing": 0.0486
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.1699,
+    "draw": 0.2382,
+    "home_win": 0.5919
+   }
   },
   {
    "kickoff_utc": "2026-12-13T11:30Z",
    "round": 15,
    "home": "Lazio",
    "away": "Roma",
-   "home_win": 0.3898,
-   "draw": 0.2911,
-   "away_win": 0.3191,
+   "home_win": 0.3893,
+   "draw": 0.2922,
+   "away_win": 0.3184,
    "stakes": {
     "Lazio": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.6142,
-     "home_win": 0.7123,
-     "draw": 0.593,
-     "away_win": 0.5125,
-     "swing": 0.1999
+     "overall": 0.6284,
+     "home_win": 0.7263,
+     "draw": 0.6109,
+     "away_win": 0.5237,
+     "swing": 0.2025
     },
     "Roma": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.8178,
-     "home_win": 0.7453,
-     "draw": 0.8211,
-     "away_win": 0.904,
-     "swing": 0.1587
+     "overall": 0.8108,
+     "home_win": 0.7461,
+     "draw": 0.8153,
+     "away_win": 0.8864,
+     "swing": 0.1403
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.4648,
+    "draw": 0.2623,
+    "home_win": 0.2729
+   }
   },
   {
    "kickoff_utc": "2026-12-13T14:00Z",
@@ -157,149 +143,169 @@
    "home": "Inter",
    "away": "Torino",
    "home_win": 0.7797,
-   "draw": 0.161,
-   "away_win": 0.0593,
+   "draw": 0.1609,
+   "away_win": 0.0594,
    "stakes": {
     "Inter": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.6328,
-     "home_win": 0.6632,
-     "draw": 0.5465,
-     "away_win": 0.4757,
-     "swing": 0.1875
+     "overall": 0.6452,
+     "home_win": 0.6722,
+     "draw": 0.5874,
+     "away_win": 0.4563,
+     "swing": 0.2159
     },
     "Torino": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0918,
-     "home_win": 0.0996,
+     "overall": 0.095,
+     "home_win": 0.1045,
      "draw": 0.0719,
-     "away_win": 0.0453,
-     "swing": 0.0543
+     "away_win": 0.0356,
+     "swing": 0.0689
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.0929,
+    "draw": 0.1432,
+    "home_win": 0.7638
+   }
   },
   {
    "kickoff_utc": "2026-12-13T17:00Z",
    "round": 15,
    "home": "Parma",
    "away": "Fiorentina",
-   "home_win": 0.2796,
-   "draw": 0.3257,
-   "away_win": 0.3947,
+   "home_win": 0.2798,
+   "draw": 0.3252,
+   "away_win": 0.3949,
    "stakes": {
     "Parma": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.6312,
-     "home_win": 0.5025,
-     "draw": 0.6483,
-     "away_win": 0.7075,
-     "swing": 0.205
+     "overall": 0.6334,
+     "home_win": 0.5369,
+     "draw": 0.63,
+     "away_win": 0.7038,
+     "swing": 0.1669
     },
     "Fiorentina": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.076,
-     "home_win": 0.1297,
-     "draw": 0.0732,
-     "away_win": 0.0406,
-     "swing": 0.0891
+     "overall": 0.0728,
+     "home_win": 0.1274,
+     "draw": 0.0746,
+     "away_win": 0.0331,
+     "swing": 0.0943
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.6016,
+    "draw": 0.2262,
+    "home_win": 0.1722
+   }
   },
   {
    "kickoff_utc": "2026-12-13T19:45Z",
    "round": 15,
    "home": "Napoli",
    "away": "Milan",
-   "home_win": 0.5193,
+   "home_win": 0.5192,
    "draw": 0.2579,
-   "away_win": 0.2228,
+   "away_win": 0.2229,
    "stakes": {
     "Napoli": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.156,
+     "overall": 0.159,
      "home_win": 0.2122,
-     "draw": 0.1075,
-     "away_win": 0.0814,
-     "swing": 0.1308
+     "draw": 0.1194,
+     "away_win": 0.0813,
+     "swing": 0.1309
     },
     "Milan": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.5608,
-     "home_win": 0.5008,
-     "draw": 0.5683,
-     "away_win": 0.6903,
-     "swing": 0.1895
+     "overall": 0.571,
+     "home_win": 0.5065,
+     "draw": 0.5947,
+     "away_win": 0.6923,
+     "swing": 0.1858
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.3032,
+    "draw": 0.2789,
+    "home_win": 0.4178
+   }
   },
   {
    "kickoff_utc": "2026-12-14T17:30Z",
    "round": 15,
    "home": "Atalanta",
    "away": "Genoa",
-   "home_win": 0.6214,
-   "draw": 0.2433,
-   "away_win": 0.1353,
+   "home_win": 0.6212,
+   "draw": 0.2428,
+   "away_win": 0.136,
    "stakes": {
     "Atalanta": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0322,
-     "home_win": 0.0421,
-     "draw": 0.0214,
-     "away_win": 0.007,
-     "swing": 0.0351
+     "overall": 0.0276,
+     "home_win": 0.0337,
+     "draw": 0.0223,
+     "away_win": 0.0097,
+     "swing": 0.024
     },
     "Genoa": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.033,
-     "home_win": 0.0389,
-     "draw": 0.0299,
-     "away_win": 0.0126,
-     "swing": 0.0263
+     "overall": 0.0282,
+     "home_win": 0.0347,
+     "draw": 0.0223,
+     "away_win": 0.0097,
+     "swing": 0.025
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.2294,
+    "draw": 0.2463,
+    "home_win": 0.5243
+   }
   },
   {
    "kickoff_utc": "2026-12-14T19:45Z",
    "round": 15,
    "home": "Juventus",
    "away": "Monza",
-   "home_win": 0.7467,
-   "draw": 0.1948,
+   "home_win": 0.747,
+   "draw": 0.1945,
    "away_win": 0.0585,
    "stakes": {
     "Juventus": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.2456,
-     "home_win": 0.2689,
-     "draw": 0.1915,
-     "away_win": 0.1316,
-     "swing": 0.1373
+     "overall": 0.2442,
+     "home_win": 0.2725,
+     "draw": 0.1712,
+     "away_win": 0.1283,
+     "swing": 0.1442
     },
     "Monza": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.514,
-     "home_win": 0.5426,
-     "draw": 0.4555,
-     "away_win": 0.3487,
-     "swing": 0.1939
+     "overall": 0.5264,
+     "home_win": 0.5514,
+     "draw": 0.4907,
+     "away_win": 0.3322,
+     "swing": 0.2192
     }
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.1328,
+    "draw": 0.1991,
+    "home_win": 0.668
+   }
   }
  ]
 }

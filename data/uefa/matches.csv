@@ -3018,51 +3018,51 @@ champions-league,2026,6,2026-12-08 20:00,Bayern München,Slavia Praha,3.0,5.0,Fu
 champions-league,2026,6,2026-12-08 20:00,Man Utd,Leipzig,1.0,1.0,Old Trafford,Draw
 champions-league,2026,6,2026-12-08 20:00,Napoli,Club Brugge,2.0,1.0,Stadio Diego Armando Maradona,Napoli
 champions-league,2026,6,2026-12-08 20:00,Roma,Sporting CP,0.0,0.0,Stadio Olimpico,Draw
-champions-league,2026,6,2026-12-09 17:45,Real Betis,Como,,, La Cartuja de Sevilla,
-champions-league,2026,6,2026-12-09 17:45,S. Bratislava,Shakhtar,,,Národný futbalový štadión ,
-champions-league,2026,6,2026-12-09 20:00,Arsenal,Real Madrid,,,Arsenal Stadium,
-champions-league,2026,6,2026-12-09 20:00,B. Dortmund,Inter,,,BVB Stadion Dortmund,
-champions-league,2026,6,2026-12-09 20:00,LASK,Fenerbahçe,,,Oberösterreich Arena,
-champions-league,2026,6,2026-12-09 20:00,Lens,Bodø/Glimt,,,Stade Bollaert-Delelis,
-champions-league,2026,6,2026-12-09 20:00,Liverpool,Porto,,,Anfield,
-champions-league,2026,6,2026-12-09 20:00,PSV,Atleti,,,PSV Stadion,
-champions-league,2026,6,2026-12-09 20:00,Stuttgart,Lille,,,Arena Stuttgart,
-conference-league,2026,5,2026-12-10 15:30,Kairat Almaty,U. Craiova,,,Almaty Ortalyk Stadion,
-conference-league,2026,5,2026-12-10 17:45,Brann,Braga,,,Brann Stadion,
-conference-league,2026,5,2026-12-10 17:45,Copenhagen,Lugano,,,Parken,
-conference-league,2026,5,2026-12-10 17:45,Freiburg,Panathinaikos,,,Stadion am Wolfswinkel,
-conference-league,2026,5,2026-12-10 17:45,Getafe,Inter Escaldes,,,Coliseum,
-conference-league,2026,5,2026-12-10 17:45,Iberia Tbilisi,Crvena Zvezda,,,Mikheil Meskhi I Stadium ,
-conference-league,2026,5,2026-12-10 17:45,KuPS Kuopio,CSKA Sofia,,,Tammelan Stadion,
-conference-league,2026,5,2026-12-10 17:45,L. Red Imps,Midtjylland,,,Europa Point Stadium,
-conference-league,2026,5,2026-12-10 17:45,Riga,Atalanta,,,Skonto Stadions,
-conference-league,2026,5,2026-12-10 17:45,Trabzonspor,Jablonec,,,Senol Günes Spor Kompleksi,
-europa-league,2026,6,2026-12-10 17:45,AZ Alkmaar,Sturm Graz,,,AZ Stadion,
-europa-league,2026,6,2026-12-10 17:45,Anderlecht,Hoffenheim,,,RSC Anderlecht Stadium,
-europa-league,2026,6,2026-12-10 17:45,Ararat-Armenia,N.E.C.,,,Republican Stadium after Vazgen Sargsyan,
-europa-league,2026,6,2026-12-10 17:45,Celje,Olympiacos,,,Stadion Celje,
-europa-league,2026,6,2026-12-10 17:45,H. Beer-Sheva,Juventus,,,Giulesti Stadium,
-europa-league,2026,6,2026-12-10 17:45,Jagiellonia,Crystal Palace,,,Municipal Stadium in Bialystok,
-europa-league,2026,6,2026-12-10 17:45,Marseille,Celta,,,Stade Vélodrome,
-europa-league,2026,6,2026-12-10 17:45,Omonia,Celtic,,,GSP,
-europa-league,2026,6,2026-12-10 17:45,Rennes,GNK Dinamo,,,Roazhon Park,
-conference-league,2026,5,2026-12-10 20:00,Aarhus,Twente,,,Randers Stadion,
-conference-league,2026,5,2026-12-10 20:00,Brighton,Monaco,,,Brighton & Hove Albion Stadium,
-conference-league,2026,5,2026-12-10 20:00,Egnatia,Kauno Žalgiris,,,Arena Kombëtare,
-conference-league,2026,5,2026-12-10 20:00,Hajduk Split,Nordsjælland,,,Stadion Poljud,
-conference-league,2026,5,2026-12-10 20:00,Hearts,Borac,,,Tynecastle Park,
-conference-league,2026,5,2026-12-10 20:00,Mjällby,Pafos,,,Olympia,
-conference-league,2026,5,2026-12-10 20:00,Sint-Truidense,Ajax,,,Stayen,
-conference-league,2026,5,2026-12-10 20:00,Thun,Gent,,,Arena Thun,
-europa-league,2026,6,2026-12-10 20:00,Benfica,OFI Crete,,,Estádio do SL Benfica,
-europa-league,2026,6,2026-12-10 20:00,Bournemouth,Viktoria Plzen,,,Bournemouth Stadium,
-europa-league,2026,6,2026-12-10 20:00,Lech Poznan,Ferencváros,,,Poznan Stadium,
-europa-league,2026,6,2026-12-10 20:00,Leverkusen,Besiktas,,,BayArena,
-europa-league,2026,6,2026-12-10 20:00,Levski Sofia,Lillestrøm,,,Natsionalen Stadion Vasil Levski,
-europa-league,2026,6,2026-12-10 20:00,Lyon,Union SG,,,OL Stadium,
-europa-league,2026,6,2026-12-10 20:00,Milan,Sunderland,,,Stadio San Siro,
-europa-league,2026,6,2026-12-10 20:00,Real Sociedad,Torreense,,,ESTADIO DE ANOETA,
-europa-league,2026,6,2026-12-10 20:00,Salzburg,Sparta Praha,,,Stadion Salzburg,
+champions-league,2026,6,2026-12-09 17:45,Real Betis,Como,0.0,0.0, La Cartuja de Sevilla,Draw
+champions-league,2026,6,2026-12-09 17:45,S. Bratislava,Shakhtar,0.0,3.0,Národný futbalový štadión ,Shakhtar
+champions-league,2026,6,2026-12-09 20:00,Arsenal,Real Madrid,2.0,4.0,Arsenal Stadium,Real Madrid
+champions-league,2026,6,2026-12-09 20:00,B. Dortmund,Inter,2.0,1.0,BVB Stadion Dortmund,B. Dortmund
+champions-league,2026,6,2026-12-09 20:00,LASK,Fenerbahçe,2.0,2.0,Oberösterreich Arena,Draw
+champions-league,2026,6,2026-12-09 20:00,Lens,Bodø/Glimt,4.0,0.0,Stade Bollaert-Delelis,Lens
+champions-league,2026,6,2026-12-09 20:00,Liverpool,Porto,1.0,2.0,Anfield,Porto
+champions-league,2026,6,2026-12-09 20:00,PSV,Atleti,1.0,1.0,PSV Stadion,Draw
+champions-league,2026,6,2026-12-09 20:00,Stuttgart,Lille,0.0,1.0,Arena Stuttgart,Lille
+conference-league,2026,5,2026-12-10 15:30,Kairat Almaty,U. Craiova,0.0,3.0,Almaty Ortalyk Stadion,U. Craiova
+conference-league,2026,5,2026-12-10 17:45,Brann,Braga,1.0,0.0,Brann Stadion,Brann
+conference-league,2026,5,2026-12-10 17:45,Copenhagen,Lugano,1.0,1.0,Parken,Draw
+conference-league,2026,5,2026-12-10 17:45,Freiburg,Panathinaikos,2.0,1.0,Stadion am Wolfswinkel,Freiburg
+conference-league,2026,5,2026-12-10 17:45,Getafe,Inter Escaldes,4.0,1.0,Coliseum,Getafe
+conference-league,2026,5,2026-12-10 17:45,Iberia Tbilisi,Crvena Zvezda,0.0,1.0,Mikheil Meskhi I Stadium ,Crvena Zvezda
+conference-league,2026,5,2026-12-10 17:45,KuPS Kuopio,CSKA Sofia,0.0,1.0,Tammelan Stadion,CSKA Sofia
+conference-league,2026,5,2026-12-10 17:45,L. Red Imps,Midtjylland,0.0,4.0,Europa Point Stadium,Midtjylland
+conference-league,2026,5,2026-12-10 17:45,Riga,Atalanta,1.0,6.0,Skonto Stadions,Atalanta
+conference-league,2026,5,2026-12-10 17:45,Trabzonspor,Jablonec,2.0,0.0,Senol Günes Spor Kompleksi,Trabzonspor
+europa-league,2026,6,2026-12-10 17:45,AZ Alkmaar,Sturm Graz,1.0,0.0,AZ Stadion,AZ Alkmaar
+europa-league,2026,6,2026-12-10 17:45,Anderlecht,Hoffenheim,1.0,4.0,RSC Anderlecht Stadium,Hoffenheim
+europa-league,2026,6,2026-12-10 17:45,Ararat-Armenia,N.E.C.,2.0,3.0,Republican Stadium after Vazgen Sargsyan,N.E.C.
+europa-league,2026,6,2026-12-10 17:45,Celje,Olympiacos,1.0,1.0,Stadion Celje,Draw
+europa-league,2026,6,2026-12-10 17:45,H. Beer-Sheva,Juventus,1.0,5.0,Giulesti Stadium,Juventus
+europa-league,2026,6,2026-12-10 17:45,Jagiellonia,Crystal Palace,2.0,2.0,Municipal Stadium in Bialystok,Draw
+europa-league,2026,6,2026-12-10 17:45,Marseille,Celta,1.0,1.0,Stade Vélodrome,Draw
+europa-league,2026,6,2026-12-10 17:45,Omonia,Celtic,2.0,3.0,GSP,Celtic
+europa-league,2026,6,2026-12-10 17:45,Rennes,GNK Dinamo,2.0,1.0,Roazhon Park,Rennes
+conference-league,2026,5,2026-12-10 20:00,Aarhus,Twente,1.0,0.0,Randers Stadion,Aarhus
+conference-league,2026,5,2026-12-10 20:00,Brighton,Monaco,2.0,2.0,Brighton & Hove Albion Stadium,Draw
+conference-league,2026,5,2026-12-10 20:00,Egnatia,Kauno Žalgiris,3.0,1.0,Arena Kombëtare,Egnatia
+conference-league,2026,5,2026-12-10 20:00,Hajduk Split,Nordsjælland,0.0,4.0,Stadion Poljud,Nordsjælland
+conference-league,2026,5,2026-12-10 20:00,Hearts,Borac,1.0,0.0,Tynecastle Park,Hearts
+conference-league,2026,5,2026-12-10 20:00,Mjällby,Pafos,0.0,1.0,Olympia,Pafos
+conference-league,2026,5,2026-12-10 20:00,Sint-Truidense,Ajax,2.0,0.0,Stayen,Sint-Truidense
+conference-league,2026,5,2026-12-10 20:00,Thun,Gent,2.0,3.0,Arena Thun,Gent
+europa-league,2026,6,2026-12-10 20:00,Benfica,OFI Crete,6.0,1.0,Estádio do SL Benfica,Benfica
+europa-league,2026,6,2026-12-10 20:00,Bournemouth,Viktoria Plzen,2.0,3.0,Bournemouth Stadium,Viktoria Plzen
+europa-league,2026,6,2026-12-10 20:00,Lech Poznan,Ferencváros,2.0,1.0,Poznan Stadium,Lech Poznan
+europa-league,2026,6,2026-12-10 20:00,Leverkusen,Besiktas,4.0,0.0,BayArena,Leverkusen
+europa-league,2026,6,2026-12-10 20:00,Levski Sofia,Lillestrøm,3.0,3.0,Natsionalen Stadion Vasil Levski,Draw
+europa-league,2026,6,2026-12-10 20:00,Lyon,Union SG,2.0,2.0,OL Stadium,Draw
+europa-league,2026,6,2026-12-10 20:00,Milan,Sunderland,3.0,0.0,Stadio San Siro,Milan
+europa-league,2026,6,2026-12-10 20:00,Real Sociedad,Torreense,3.0,2.0,ESTADIO DE ANOETA,Real Sociedad
+europa-league,2026,6,2026-12-10 20:00,Salzburg,Sparta Praha,1.0,0.0,Stadion Salzburg,Salzburg
 conference-league,2026,6,2026-12-17 20:00,Ajax,Getafe,,,Johan Cruijff ArenA,
 conference-league,2026,6,2026-12-17 20:00,Atalanta,Mjällby,,,Stadio di Bergamo,
 conference-league,2026,6,2026-12-17 20:00,Borac,Riga,,,Gradski Stadion Banja Luka,
