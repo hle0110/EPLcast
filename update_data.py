@@ -100,6 +100,8 @@ def fetch_division(div_code, season_year, quiet=False):
         away = source_name(r['AwayTeam'])
         hg, ag = int(r['FTHG']), int(r['FTAG'])
         res = result_of(hg, ag)
+        played_on = r['parsed_date'].date().isoformat() if pd.notna(r['parsed_date']) else ''
+        played_on = LEAGUE.get('date_fixes', {}).get((home, away, played_on), played_on)
         row = {
             'season_id': f'S-{season_year}-{tier}',
             'season': season_year,
@@ -107,7 +109,7 @@ def fetch_division(div_code, season_year, quiet=False):
             'division': division,
             'match_id': f'M-{season_year}-{tier}-{i+1:03d}',
             'match_name': f'{home} vs {away}',
-            'match_date': r['parsed_date'].date().isoformat() if pd.notna(r['parsed_date']) else '',
+            'match_date': played_on,
             'home_team_name': home,
             'away_team_name': away,
             'score': f'{hg}-{ag}',

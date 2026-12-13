@@ -25,7 +25,7 @@ Points already won are banked and every remaining fixture is simulated 5,000 tim
 
 The match model is a logistic regression on Elo ratings, recent form, shots on target and promotion status, with draw probabilities calibrated on earlier seasons. The Premier League has its own model. The other four are trained on all five leagues together and add goal-based attack and defence ratings.
 
-For the Champions League and Europa League, every club in Europe is rated from its domestic results (21 leagues) and European matches, with a level per league learned from European games. The rest of the league phase and the full knockout bracket are simulated 5,000 times. No free source of UEFA odds exists, so there is no bookmaker comparison there.
+For the Champions League and Europa League, every club in Europe is rated from its domestic results (21 leagues) and European matches, with a level per league learned from European games. The rest of the league phase and the full knockout bracket are simulated 5,000 times. No free source of UEFA odds exists, so there is no bookmaker comparison there. Their Matches pages keep a live record of how the saved predictions did.
 
 Football is hard to predict: the model picks the right result a little over half the time, and bookmakers do somewhat better. Current figures are on the Accuracy pages, measured only on matches the model had not seen.
 

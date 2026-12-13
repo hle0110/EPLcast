@@ -1,3 +1,4 @@
+import datetime
 import html
 import os
 import re
@@ -44,6 +45,7 @@ h2 { font-size: 17px; margin: 40px 0 12px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; flex: 1 1 170px; }
 .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+@media (max-width: 760px) { .card { flex-basis: 140px; padding: 10px 12px; } .card .value { font-size: 18px; } }
 table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 th, td { padding: 9px 11px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; white-space: nowrap; }
@@ -76,6 +78,7 @@ td.team a:hover { text-decoration: underline; }
 .nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
 .nav a.on, .nav a:hover { color: var(--text); background: var(--card); }
 .scroll { overflow-x: auto; }
+@media (max-width: 760px) { .sticky table { overflow: visible; } .sticky td.team, .sticky th.team { position: sticky; left: 0; background: var(--card); z-index: 1; white-space: normal; max-width: 130px; } }
 .heat td { padding: 6px 4px; font-size: 11px; text-align: center; min-width: 26px; }
 .heat th { padding: 6px 4px; text-align: center; }
 .heat td.team { text-align: left; font-size: 13px; padding-left: 11px; }
@@ -86,6 +89,18 @@ td.team a:hover { text-decoration: underline; }
 .book { color: var(--muted); font-size: 12px; }
 .muted { color: var(--muted); }
 .stake { font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) {
+.fixtures thead { display: none; }
+.fixtures table, .fixtures tbody { display: block; }
+.fixtures tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); padding: 6px 0; }
+.fixtures td { border: 0; text-align: center; }
+.fixtures td.team { grid-column: 1 / -1; text-align: left; white-space: normal; padding-top: 2px; padding-bottom: 2px; }
+.fixtures td:nth-child(n+3)::before { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.fixtures td:nth-child(3)::before { content: "Home"; }
+.fixtures td:nth-child(4)::before { content: "Draw"; }
+.fixtures td:nth-child(5)::before { content: "Away"; }
+.fixtures .prob3 { min-width: 0; }
+}
 .posbar { display: flex; align-items: flex-end; gap: 3px; height: 120px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 0; }
 .posbar div { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; min-height: 1px; }
 .posbar div.mid { background: #60a5fa; }
@@ -452,7 +467,7 @@ def _main_table(projection, headline_season, standings, form):
         cells.append('</tr>')
         rows.append(''.join(cells))
 
-    return f'<div class="scroll"><table><thead>{"".join(header)}</thead><tbody>{"".join(rows)}</tbody></table></div>'
+    return f'<div class="scroll sticky"><table><thead>{"".join(header)}</thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
 def _future_block(projection, headline_season):
@@ -545,6 +560,8 @@ def build_page(projection, headline_season, meta):
     history = meta.get('history')
 
     played_card = f"{meta['played']} / {meta['total']}" if meta['played'] else "not started"
+    updated_card = (f'<div class="card"><div class="label">Page updated</div><div class="value">{_format_date(datetime.date.fromisoformat(meta["generated"]))}</div></div>'
+                    if meta.get('generated') else '')
     table_html = _main_table(projection, headline_season, standings, form)
     charts = ''.join([
         race_chart(history, headline_season),
@@ -576,7 +593,8 @@ def build_page(projection, headline_season, meta):
   <div class="card"><div class="label">Matches played</div><div class="value">{played_card}</div></div>
   <div class="card"><div class="label">Simulations</div><div class="value">{meta['simulations']:,}</div></div>
   <div class="card"><div class="label">Model accuracy</div><div class="value">{meta['accuracy']}</div></div>
-  <div class="card"><div class="label">Data through</div><div class="value">{_format_date(meta['last_match_date'])}</div></div>
+  <div class="card"><div class="label">Latest result</div><div class="value">{_format_date(meta['last_match_date'])}</div></div>
+  {updated_card}
 </div>
 
 <p class="legend"><strong>How to read this.</strong> Points already won are real. Every percentage is the share of

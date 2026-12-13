@@ -18,6 +18,7 @@ FEED_URL = "https://fixturedownload.com/feed/json/{competition}-{season}"
 COMPETITIONS = {'champions-league': 2017, 'europa-league': 2019, 'conference-league': 2024}
 DOMESTIC_COLUMNS = ['date', 'league', 'home', 'away', 'hg', 'ag']
 MATCH_COLUMNS = ['competition', 'season', 'round', 'kickoff_utc', 'home', 'away', 'hg', 'ag', 'location', 'winner']
+DATE_FIXES = {('SP1', 'Vallecano', 'Ath Bilbao', '2026-10-10'): '2026-12-09'}
 ATTEMPTS = 3
 RETRY_SECONDS = 10
 
@@ -72,6 +73,7 @@ def _domestic_rows(frame, league):
                         'home': frame['HomeTeam'].astype(str).str.strip(), 'away': frame['AwayTeam'].astype(str).str.strip(),
                         'hg': frame['FTHG'].astype(int), 'ag': frame['FTAG'].astype(int)})
     out = out.dropna(subset=['date'])
+    out['date'] = [DATE_FIXES.get((league, h, a, d), d) for d, h, a in zip(out['date'], out['home'], out['away'])]
     return out[out['date'] >= f"{FIRST_SEASON}-07-01"]
 
 

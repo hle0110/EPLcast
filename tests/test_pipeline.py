@@ -13,6 +13,7 @@ import dashboard
 import features
 import insights
 import leagues
+import uefa_data
 import main
 import models
 import pipeline_checks
@@ -1652,3 +1653,11 @@ def test_matches_page_labels_both_sources():
     both = site_builder.build_matches_page({'upcoming': [dict(base, market=(0.25, 0.25, 0.5))]})
     assert 'Bookmakers' in both and 'margin removed' in both
     assert 'Bookmakers' not in site_builder.build_matches_page({'upcoming': [dict(base, market=None)]})
+
+
+def test_known_wrong_source_date_is_corrected_only_for_that_match():
+    fixes = leagues.LEAGUES['laliga']['date_fixes']
+    assert fixes == {('Rayo Vallecano', 'Athletic Club', '2026-10-10'): '2026-12-09'}
+    rows = uefa_data.parse_main(b'Div,Date,HomeTeam,AwayTeam,FTHG,FTAG\nSP1,10/10/2026,Vallecano,Ath Bilbao,0,5\n'
+                                b'SP1,10/10/2026,Getafe,Sevilla,1,0\n', 'SP1')
+    assert rows['date'].tolist() == ['2026-12-09', '2026-10-10']

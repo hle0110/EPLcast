@@ -101,6 +101,7 @@ LEAGUES = {
         'pooled': True,
         'direct_relegation': 3,
         'playoff': False,
+        'date_fixes': {('Rayo Vallecano', 'Athletic Club', '2026-10-10'): '2026-12-09'},
         'names': {
             'Alaves': 'Alavés',
             'Alcorcon': 'Alcorcón',

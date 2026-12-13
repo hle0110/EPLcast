@@ -147,3 +147,14 @@ def test_feed_parsing_keeps_winner():
            b'"HomeTeamScore": 1, "AwayTeamScore": 1, "Winner": "Paris", "Location": "X"}]')
     frame = uefa_data.parse_feed(raw, 'champions-league', 2025)
     assert frame.loc[0, 'winner'] == 'Paris' and frame.loc[0, 'kickoff_utc'] == '2026-05-30 16:00'
+
+
+def test_live_record_scores_only_played_logged_matches():
+    frame = pd.DataFrame([_match('A', 'B', 2, 0, rnd=1), _match('C', 'D', np.nan, np.nan, rnd=1)])
+    log = pd.DataFrame([{'season': 2026, 'round': 1, 'home_team_name': h, 'away_team_name': a,
+                         'p_home': 0.6, 'p_draw': 0.2, 'p_away': 0.2} for h, a in (('A', 'B'), ('C', 'D'))])
+    live = uefa_main.live_record(log, frame, 2026)
+    assert live['matches'] == 1 and live['accuracy'] == 1.0
+    assert live['log_loss'] == pytest.approx(-np.log(0.6))
+    assert 'Sample too small' in uefa_main.live_section(live)
+    assert uefa_main.live_record(log, frame, 2025) is None

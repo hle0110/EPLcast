@@ -56,10 +56,14 @@ def _stake_line(team, stake, home, away):
             f'if they {", ".join(parts)}</div>')
 
 
+def _long_date(value):
+    return pd.Timestamp(value).strftime('%-d %B %Y')
+
+
 def _live_summary(live):
     if not live:
         return '<p class="muted">Live tracking has started. Scores appear here once the first predicted matches are played.</p>'
-    text = (f'<p>Since {html.escape(live["first"])}, {live["matches"]} matches were predicted before kick-off. '
+    text = (f'<p>Since {_long_date(live["first"])}, {live["matches"]} matches were predicted before kick-off. '
             f'Model: {live["accuracy"] * 100:.1f}% correct, log loss {live["log_loss"]:.3f}.')
     if live.get('book_accuracy') is not None:
         text += f' Bookmakers on the same matches: {live["book_accuracy"] * 100:.1f}%, log loss {live["book_log_loss"]:.3f}.'
@@ -101,7 +105,7 @@ def build_matches_page(meta):
                 f'{_stake_line(match["away"], stakes.get(match["away"]), match["home"], match["away"])}</td>'
                 f'{cells}</tr>')
         heading = f'Round {main_round}'
-        table = (f'<div class="scroll"><table><thead><tr><th class="team">Kick-off ({LOCAL_LABEL})</th><th class="team">Match</th>'
+        table = (f'<div class="scroll fixtures"><table><thead><tr><th class="team">Kick-off ({LOCAL_LABEL})</th><th class="team">Match</th>'
                  f'<th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                  f'{BOOK_LEGEND if any_market else ""}'
                  f'<p class="legend">Bars show home win, draw and away win. The lines under each match show how the '

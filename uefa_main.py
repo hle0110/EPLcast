@@ -14,6 +14,7 @@ from leagues import LEAGUES
 
 N_SIMULATIONS = 5000
 LOG_HORIZON_DAYS = 8
+SMALL_SAMPLE = 100
 STALE_DAYS = 3
 MAX_STALE = 2
 HELD_OUT_FROM = 2022
@@ -123,6 +124,32 @@ def held_out_scores(history):
     return pd.concat(rows, ignore_index=True)
 
 
+def live_record(log, frame, season):
+    results = {(int(r.round), r.home, r.away): (r.hg, r.ag) for r in frame.dropna(subset=['hg', 'ag']).itertuples()}
+    hits, losses = [], []
+    for row in log[log['season'] == season].itertuples():
+        score = results.get((int(row.round), row.home_team_name, row.away_team_name))
+        if score is None:
+            continue
+        probs = np.array([row.p_away, row.p_draw, row.p_home], dtype=float)
+        probs = probs / probs.sum()
+        outcome = 2 if score[0] > score[1] else 1 if score[0] == score[1] else 0
+        hits.append(probs.argmax() == outcome)
+        losses.append(-np.log(max(probs[outcome], 1e-12)))
+    if not hits:
+        return None
+    return {'matches': len(hits), 'accuracy': float(np.mean(hits)), 'log_loss': float(np.mean(losses))}
+
+
+def live_section(live):
+    if live is None:
+        return '<h2>Live record</h2><p class="muted">No saved prediction has a result yet.</p>'
+    warning = ' Sample too small for a firm conclusion.' if live['matches'] < SMALL_SAMPLE else ''
+    noun = 'match' if live['matches'] == 1 else 'matches'
+    return (f'<h2>Live record</h2><p>{live["matches"]} {noun} predicted before kick-off and since played: the right result '
+            f'{live["accuracy"] * 100:.1f}% of the time, log loss {live["log_loss"]:.3f}.{warning}</p>')
+
+
 def upcoming(frame, now, horizon_days=LOG_HORIZON_DAYS):
     future = frame[frame['hg'].isna()].copy()
     future['kick'] = pd.to_datetime(future['kickoff_utc'], utc=True)
@@ -200,7 +227,7 @@ def table_page(key, season, frame, table, projection, generated):
     body = (f'<h1>{name} {season_label(season)}</h1><p class="sub">{status} Updated {generated}.</p>'
             f'<div class="cards"><div class="card"><div class="label">Favourite</div><div class="value">{html.escape(favourite.team)}</div>'
             f'<div class="muted">{_pct(favourite.winner)} to win</div></div></div>'
-            f'<div class="scroll"><table><thead><tr><th></th><th class="team">Club</th><th>P</th><th>Pts</th><th>GD</th>'
+            f'<div class="scroll sticky"><table><thead><tr><th></th><th class="team">Club</th><th>P</th><th>Pts</th><th>GD</th>'
             f'<th class="group">Exp. pts</th><th>Range</th><th class="group">Top 8</th><th>9-24</th><th>Out</th>'
             f'<th class="group">Last 16</th><th>QF</th><th>SF</th><th>Final</th><th>Win</th></tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>'
@@ -212,7 +239,7 @@ def table_page(key, season, frame, table, projection, generated):
     return page_shell(key, f'EPLcast - {name} projections', description, body, 'index.html')
 
 
-def matches_page(key, season, games):
+def matches_page(key, season, games, live):
     name = COMPETITIONS[key]['name']
     if len(games):
         rows = []
@@ -222,13 +249,14 @@ def matches_page(key, season, games):
             rows.append(f'<tr><td class="team">{kickoff_text(g.kickoff_utc)}</td><td class="team">{html.escape(g.home)} v '
                         f'{html.escape(g.away)}<div class="stake">{label}</div>{probability_bar(g.p_home, g.p_draw, g.p_away)}</td>'
                         f'<td>{g.p_home * 100:.0f}%</td><td>{g.p_draw * 100:.0f}%</td><td>{g.p_away * 100:.0f}%</td></tr>')
-        table = (f'<div class="scroll"><table><thead><tr><th class="team">Kick-off ({TIME_LABEL})</th><th class="team">Match</th>'
+        table = (f'<div class="scroll fixtures"><table><thead><tr><th class="team">Kick-off ({TIME_LABEL})</th><th class="team">Match</th>'
                  f'<th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
                  f'<p class="legend">Bars show home win, draw and away win after 90 minutes. No free source of bookmaker odds '
                  f'covers UEFA matches, so these are the model’s figures only.</p>')
     else:
         table = '<p class="muted">No upcoming fixtures are published yet.</p>'
     body = (f'<h1>Next matches</h1><p class="sub">{name} {season_label(season)}: match probabilities from the model.</p>{table}'
+            f'{live_section(live)}'
             f'<p class="legend">Every prediction is saved before kick-off in '
             f'<a href="https://github.com/hle0110/EPLcast/blob/main/predictions/{key}/match_predictions.csv">match_predictions.csv</a>.</p>')
     return page_shell(key, f'EPLcast - {name} match predictions', f'{name} match predictions for the next matchday.', body, 'matches.html')
@@ -298,7 +326,6 @@ def build(key, domestic, matches, ratings, history, params, scores, now, generat
         games = games.assign(p_away=probs[:, 0], p_draw=probs[:, 1], p_home=probs[:, 2])
     folder = os.path.join('docs', COMPETITIONS[key]['folder'])
     write(os.path.join(folder, 'index.html'), table_page(key, season, frame, table, projection, generated))
-    write(os.path.join(folder, 'matches.html'), matches_page(key, season, games))
     write(os.path.join(folder, 'methodology.html'), method_page(key, scores, params))
     teams_json = []
     for r in table.merge(projection, on='team').itertuples():
@@ -315,7 +342,9 @@ def build(key, domestic, matches, ratings, history, params, scores, now, generat
     rows = [{'predicted_on': today, 'season': season, 'round': int(g.round), 'kickoff_utc': g.kickoff_utc,
              'home_team_name': g.home, 'away_team_name': g.away, 'p_home': round(float(g.p_home), 4),
              'p_draw': round(float(g.p_draw), 4), 'p_away': round(float(g.p_away), 4)} for g in games.itertuples()]
-    update_log(rows, os.path.join('predictions', key, 'match_predictions.csv'), today)
+    log = update_log(rows, os.path.join('predictions', key, 'match_predictions.csv'), today)
+    live = live_record(log, frame, season)
+    write(os.path.join(folder, 'matches.html'), matches_page(key, season, games, live))
     projection.drop(columns='position_probabilities').to_csv(os.path.join('predictions', key, 'projection.csv'), index=False)
     print(f"{COMPETITIONS[key]['name']} {season_label(season)}: {int(league['hg'].notna().sum())} league phase matches played, "
           f"{len(rows)} predictions logged, favourite {projection.sort_values('winner').iloc[-1]['team']}")
