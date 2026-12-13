@@ -1,5 +1,5 @@
 {
- "generated": "12 Dec 2026, 06:28 UTC",
+ "generated": "13 Dec 2026, 21:20 UTC",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-21T17:45Z",
@@ -98,7 +98,7 @@
    "away": "Sunderland",
    "home_win": 0.4056,
    "draw": 0.2497,
-   "away_win": 0.3447
+   "away_win": 0.3446
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",
@@ -123,9 +123,9 @@
    "round": 7,
    "home": "H. Beer-Sheva",
    "away": "Celta",
-   "home_win": 0.2236,
+   "home_win": 0.2234,
    "draw": 0.2273,
-   "away_win": 0.5491
+   "away_win": 0.5493
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",

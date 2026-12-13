@@ -1,5 +1,5 @@
 {
- "generated": "12 Dec 2026, 06:28 UTC",
+ "generated": "13 Dec 2026, 21:20 UTC",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-19T17:45Z",
@@ -69,7 +69,7 @@
    "round": 7,
    "home": "Real Madrid",
    "away": "LASK",
-   "home_win": 0.9308,
+   "home_win": 0.9307,
    "draw": 0.051,
    "away_win": 0.0182
   },
@@ -141,9 +141,9 @@
    "round": 7,
    "home": "Real Betis",
    "away": "Arsenal",
-   "home_win": 0.2454,
+   "home_win": 0.2456,
    "draw": 0.234,
-   "away_win": 0.5206
+   "away_win": 0.5204
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",

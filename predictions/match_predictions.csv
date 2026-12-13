@@ -104,3 +104,8 @@ predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_aw
 2026-12-12,2026,2026-12-19 15:00,Leeds United,Fulham,0.4953,0.2653,0.2395,,,
 2026-12-12,2026,2026-12-19 15:00,Manchester City,Hull City,0.8251,0.1245,0.0504,,,
 2026-12-12,2026,2026-12-19 17:30,Liverpool,Tottenham Hotspur,0.5348,0.2586,0.2066,,,
+2026-12-13,2026,2026-12-20 14:00,Brighton & Hove Albion,Ipswich Town,0.7602,0.1619,0.0779,,,
+2026-12-13,2026,2026-12-20 14:00,Nottingham Forest,Everton,0.4285,0.2818,0.2897,,,
+2026-12-13,2026,2026-12-20 14:00,Sunderland,Crystal Palace,0.4997,0.2503,0.2501,,,
+2026-12-13,2026,2026-12-20 16:30,Arsenal,Manchester United,0.6452,0.2234,0.1314,,,
+2026-12-13,2026,2026-12-21 20:00,Chelsea,Aston Villa,0.4111,0.2889,0.3,,,
