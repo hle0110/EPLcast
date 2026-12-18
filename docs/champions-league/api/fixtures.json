@@ -1,22 +1,22 @@
 {
- "generated": "16 Dec 2026, 06:25 UTC",
+ "generated": "18 Dec 2026, 18:01 UTC",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-19T17:45Z",
    "round": 7,
    "home": "Bod\u00f8/Glimt",
    "away": "Atleti",
-   "home_win": 0.317,
-   "draw": 0.2475,
-   "away_win": 0.4356
+   "home_win": 0.2999,
+   "draw": 0.2454,
+   "away_win": 0.4547
   },
   {
    "kickoff_utc": "2027-01-19T17:45Z",
    "round": 7,
    "home": "Galatasaray",
    "away": "Feyenoord",
-   "home_win": 0.7625,
-   "draw": 0.1479,
+   "home_win": 0.7626,
+   "draw": 0.1478,
    "away_win": 0.0896
   },
   {
@@ -24,144 +24,144 @@
    "round": 7,
    "home": "AEK Athens",
    "away": "Roma",
-   "home_win": 0.266,
-   "draw": 0.2391,
-   "away_win": 0.4949
+   "home_win": 0.2689,
+   "draw": 0.2398,
+   "away_win": 0.4913
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Aston Villa",
    "away": "B. Dortmund",
-   "home_win": 0.4335,
-   "draw": 0.2477,
-   "away_win": 0.3188
+   "home_win": 0.4271,
+   "draw": 0.2483,
+   "away_win": 0.3246
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Inter",
    "away": "Liverpool",
-   "home_win": 0.5021,
-   "draw": 0.2377,
-   "away_win": 0.2601
+   "home_win": 0.5068,
+   "draw": 0.2369,
+   "away_win": 0.2563
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Lille",
    "away": "S. Bratislava",
-   "home_win": 0.8463,
-   "draw": 0.1035,
-   "away_win": 0.0502
+   "home_win": 0.8491,
+   "draw": 0.1019,
+   "away_win": 0.049
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Porto",
    "away": "Slavia Praha",
-   "home_win": 0.7724,
-   "draw": 0.143,
-   "away_win": 0.0846
+   "home_win": 0.778,
+   "draw": 0.1402,
+   "away_win": 0.0818
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Real Madrid",
    "away": "LASK",
-   "home_win": 0.9295,
-   "draw": 0.0518,
-   "away_win": 0.0186
+   "home_win": 0.9353,
+   "draw": 0.048,
+   "away_win": 0.0167
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
    "round": 7,
    "home": "Stuttgart",
    "away": "Club Brugge",
-   "home_win": 0.3074,
-   "draw": 0.2463,
-   "away_win": 0.4463
+   "home_win": 0.3135,
+   "draw": 0.2471,
+   "away_win": 0.4394
   },
   {
    "kickoff_utc": "2027-01-20T17:45Z",
    "round": 7,
    "home": "Fenerbah\u00e7e",
    "away": "Villarreal",
-   "home_win": 0.4924,
-   "draw": 0.2395,
-   "away_win": 0.268
+   "home_win": 0.4703,
+   "draw": 0.2432,
+   "away_win": 0.2865
   },
   {
    "kickoff_utc": "2027-01-20T17:45Z",
    "round": 7,
    "home": "Sabah",
    "away": "Napoli",
-   "home_win": 0.1741,
-   "draw": 0.2068,
-   "away_win": 0.6192
+   "home_win": 0.1715,
+   "draw": 0.2055,
+   "away_win": 0.623
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Como",
    "away": "Paris",
-   "home_win": 0.1996,
-   "draw": 0.2184,
-   "away_win": 0.582
+   "home_win": 0.1984,
+   "draw": 0.2179,
+   "away_win": 0.5836
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Leipzig",
    "away": "Shakhtar",
-   "home_win": 0.6049,
-   "draw": 0.2114,
-   "away_win": 0.1837
+   "home_win": 0.6094,
+   "draw": 0.21,
+   "away_win": 0.1806
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Lens",
    "away": "Man City",
-   "home_win": 0.2489,
-   "draw": 0.2349,
-   "away_win": 0.5162
+   "home_win": 0.2516,
+   "draw": 0.2357,
+   "away_win": 0.5127
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Man Utd",
    "away": "Bayern M\u00fcnchen",
-   "home_win": 0.2283,
-   "draw": 0.2289,
-   "away_win": 0.5429
+   "home_win": 0.2225,
+   "draw": 0.227,
+   "away_win": 0.5506
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Real Betis",
    "away": "Arsenal",
-   "home_win": 0.239,
-   "draw": 0.2322,
-   "away_win": 0.5288
+   "home_win": 0.2497,
+   "draw": 0.2352,
+   "away_win": 0.5152
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Sporting CP",
    "away": "Barcelona",
-   "home_win": 0.2364,
-   "draw": 0.2314,
-   "away_win": 0.5322
+   "home_win": 0.23,
+   "draw": 0.2295,
+   "away_win": 0.5405
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",
    "round": 7,
    "home": "Viking",
    "away": "PSV",
-   "home_win": 0.3534,
-   "draw": 0.2501,
-   "away_win": 0.3965
+   "home_win": 0.3549,
+   "draw": 0.2502,
+   "away_win": 0.3948
   }
  ]
 }

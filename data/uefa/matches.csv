@@ -3063,24 +3063,24 @@ europa-league,2026,6,2026-12-10 20:00,Lyon,Union SG,2.0,2.0,OL Stadium,Draw
 europa-league,2026,6,2026-12-10 20:00,Milan,Sunderland,3.0,0.0,Stadio San Siro,Milan
 europa-league,2026,6,2026-12-10 20:00,Real Sociedad,Torreense,3.0,2.0,ESTADIO DE ANOETA,Real Sociedad
 europa-league,2026,6,2026-12-10 20:00,Salzburg,Sparta Praha,1.0,0.0,Stadion Salzburg,Salzburg
-conference-league,2026,6,2026-12-17 20:00,Ajax,Getafe,,,Johan Cruijff ArenA,
-conference-league,2026,6,2026-12-17 20:00,Atalanta,Mjällby,,,Stadio di Bergamo,
-conference-league,2026,6,2026-12-17 20:00,Borac,Riga,,,Gradski Stadion Banja Luka,
-conference-league,2026,6,2026-12-17 20:00,Braga,Egnatia,,,Estádio Municipal de Braga,
-conference-league,2026,6,2026-12-17 20:00,CSKA Sofia,Thun,,,Bulgarska Armiya,
-conference-league,2026,6,2026-12-17 20:00,Crvena Zvezda,Trabzonspor,,,Stadion Rajko Mitic,
-conference-league,2026,6,2026-12-17 20:00,Gent,Brann,,,KAA Gent Arena,
-conference-league,2026,6,2026-12-17 20:00,Inter Escaldes,Aarhus,,,Estadi FAF,
-conference-league,2026,6,2026-12-17 20:00,Jablonec,Iberia Tbilisi,,,Stadion Strelnice,
-conference-league,2026,6,2026-12-17 20:00,Kauno Žalgiris,Freiburg,,,Dariaus ir Gireno Stadionas,
-conference-league,2026,6,2026-12-17 20:00,Lugano,Sint-Truidense,,,Lugano Arena,
-conference-league,2026,6,2026-12-17 20:00,Midtjylland,Hajduk Split,,,Arena Herning,
-conference-league,2026,6,2026-12-17 20:00,Monaco,L. Red Imps,,,Stade Louis II,
-conference-league,2026,6,2026-12-17 20:00,Nordsjælland,KuPS Kuopio,,,Right to Dream Park,
-conference-league,2026,6,2026-12-17 20:00,Pafos,Hearts,,,Limassol Stadium,
-conference-league,2026,6,2026-12-17 20:00,Panathinaikos,Brighton,,,"Olympic Athletic Center of Athens ""Spyros Louis""",
-conference-league,2026,6,2026-12-17 20:00,Twente,Kairat Almaty,,,FC Twente Stadion,
-conference-league,2026,6,2026-12-17 20:00,U. Craiova,Copenhagen,,,Ion Oblemenco Stadium,
+conference-league,2026,6,2026-12-17 20:00,Ajax,Getafe,1.0,2.0,Johan Cruijff ArenA,Getafe
+conference-league,2026,6,2026-12-17 20:00,Atalanta,Mjällby,4.0,0.0,Stadio di Bergamo,Atalanta
+conference-league,2026,6,2026-12-17 20:00,Borac,Riga,0.0,6.0,Gradski Stadion Banja Luka,Riga
+conference-league,2026,6,2026-12-17 20:00,Braga,Egnatia,4.0,2.0,Estádio Municipal de Braga,Braga
+conference-league,2026,6,2026-12-17 20:00,CSKA Sofia,Thun,4.0,1.0,Bulgarska Armiya,CSKA Sofia
+conference-league,2026,6,2026-12-17 20:00,Crvena Zvezda,Trabzonspor,2.0,1.0,Stadion Rajko Mitic,Crvena Zvezda
+conference-league,2026,6,2026-12-17 20:00,Gent,Brann,2.0,0.0,KAA Gent Arena,Gent
+conference-league,2026,6,2026-12-17 20:00,Inter Escaldes,Aarhus,0.0,0.0,Estadi FAF,Draw
+conference-league,2026,6,2026-12-17 20:00,Jablonec,Iberia Tbilisi,1.0,0.0,Stadion Strelnice,Jablonec
+conference-league,2026,6,2026-12-17 20:00,Kauno Žalgiris,Freiburg,0.0,3.0,Dariaus ir Gireno Stadionas,Freiburg
+conference-league,2026,6,2026-12-17 20:00,Lugano,Sint-Truidense,2.0,0.0,Lugano Arena,Lugano
+conference-league,2026,6,2026-12-17 20:00,Midtjylland,Hajduk Split,0.0,0.0,Arena Herning,Draw
+conference-league,2026,6,2026-12-17 20:00,Monaco,L. Red Imps,6.0,0.0,Stade Louis II,Monaco
+conference-league,2026,6,2026-12-17 20:00,Nordsjælland,KuPS Kuopio,5.0,1.0,Right to Dream Park,Nordsjælland
+conference-league,2026,6,2026-12-17 20:00,Pafos,Hearts,0.0,2.0,Limassol Stadium,Hearts
+conference-league,2026,6,2026-12-17 20:00,Panathinaikos,Brighton,1.0,1.0,"Olympic Athletic Center of Athens ""Spyros Louis""",Draw
+conference-league,2026,6,2026-12-17 20:00,Twente,Kairat Almaty,1.0,0.0,FC Twente Stadion,Twente
+conference-league,2026,6,2026-12-17 20:00,U. Craiova,Copenhagen,0.0,3.0,Ion Oblemenco Stadium,Copenhagen
 champions-league,2026,7,2027-01-19 17:45,Bodø/Glimt,Atleti,,,Aspmyra,
 champions-league,2026,7,2027-01-19 17:45,Galatasaray,Feyenoord,,,Ali Sami Yen Spor Kompleksi,
 champions-league,2026,7,2027-01-19 20:00,AEK Athens,Roma,,,AEK Arena,
