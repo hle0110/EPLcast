@@ -1,345 +1,305 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-22",
  "fixtures": [
   {
-   "kickoff_utc": "2026-12-19T12:30Z",
-   "round": 16,
-   "home": "Brentford",
-   "away": "Newcastle United",
-   "home_win": 0.5071,
-   "draw": 0.2522,
-   "away_win": 0.2407,
+   "kickoff_utc": "2026-12-26T12:30Z",
+   "round": 17,
+   "home": "Aston Villa",
+   "away": "Leeds United",
+   "home_win": 0.4608,
+   "draw": 0.283,
+   "away_win": 0.2562,
    "stakes": {
-    "Brentford": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.3346,
-     "home_win": 0.4095,
-     "draw": 0.2866,
-     "away_win": 0.2263,
-     "swing": 0.1832
-    },
-    "Newcastle United": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0216,
-     "home_win": 0.013,
-     "draw": 0.0223,
-     "away_win": 0.0391,
-     "swing": 0.0261
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.2651,
-    "draw": 0.251,
-    "home_win": 0.4839
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-19T15:00Z",
-   "round": 16,
-   "home": "Bournemouth",
-   "away": "Coventry City",
-   "home_win": 0.6939,
-   "draw": 0.2177,
-   "away_win": 0.0884,
-   "stakes": {
-    "Bournemouth": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.1956,
-     "home_win": 0.2249,
-     "draw": 0.149,
-     "away_win": 0.0743,
-     "swing": 0.1505
-    },
-    "Coventry City": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.7308,
-     "home_win": 0.7589,
-     "draw": 0.6953,
-     "away_win": 0.5923,
-     "swing": 0.1666
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.1285,
-    "draw": 0.1888,
-    "home_win": 0.6827
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-19T15:00Z",
-   "round": 16,
-   "home": "Leeds United",
-   "away": "Fulham",
-   "home_win": 0.4881,
-   "draw": 0.2669,
-   "away_win": 0.245,
-   "stakes": {
-    "Leeds United": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.1524,
-     "home_win": 0.1942,
-     "draw": 0.141,
-     "away_win": 0.0772,
-     "swing": 0.1169
-    },
-    "Fulham": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.1168,
-     "home_win": 0.145,
-     "draw": 0.1157,
-     "away_win": 0.0586,
-     "swing": 0.0865
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.2147,
-    "draw": 0.2627,
-    "home_win": 0.5225
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-19T15:00Z",
-   "round": 16,
-   "home": "Manchester City",
-   "away": "Hull City",
-   "home_win": 0.8244,
-   "draw": 0.126,
-   "away_win": 0.0496,
-   "stakes": {
-    "Manchester City": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.7692,
-     "home_win": 0.7879,
-     "draw": 0.6981,
-     "away_win": 0.6345,
-     "swing": 0.1535
-    },
-    "Hull City": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.1048,
-     "home_win": 0.1108,
-     "draw": 0.0833,
-     "away_win": 0.0588,
-     "swing": 0.0519
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.0983,
-    "draw": 0.145,
-    "home_win": 0.7567
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-19T17:30Z",
-   "round": 16,
-   "home": "Liverpool",
-   "away": "Tottenham Hotspur",
-   "home_win": 0.55,
-   "draw": 0.2509,
-   "away_win": 0.1992,
-   "stakes": {
-    "Liverpool": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.549,
-     "home_win": 0.6223,
-     "draw": 0.4809,
-     "away_win": 0.4277,
-     "swing": 0.1946
-    },
-    "Tottenham Hotspur": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.0276,
-     "home_win": 0.0165,
-     "draw": 0.0382,
-     "away_win": 0.0455,
-     "swing": 0.029
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.241,
-    "draw": 0.248,
-    "home_win": 0.5109
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "round": 16,
-   "home": "Brighton & Hove Albion",
-   "away": "Ipswich Town",
-   "home_win": 0.758,
-   "draw": 0.1678,
-   "away_win": 0.0741,
-   "stakes": {
-    "Brighton & Hove Albion": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.5758,
-     "home_win": 0.6107,
-     "draw": 0.4911,
-     "away_win": 0.422,
-     "swing": 0.1887
-    },
-    "Ipswich Town": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.9256,
-     "home_win": 0.9418,
-     "draw": 0.8932,
-     "away_win": 0.8389,
-     "swing": 0.103
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.1077,
-    "draw": 0.1698,
-    "home_win": 0.7225
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "round": 16,
-   "home": "Nottingham Forest",
-   "away": "Everton",
-   "home_win": 0.4543,
-   "draw": 0.2791,
-   "away_win": 0.2665,
-   "stakes": {
-    "Nottingham Forest": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.038,
-     "home_win": 0.0213,
-     "draw": 0.0329,
-     "away_win": 0.0709,
-     "swing": 0.0496
-    },
-    "Everton": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.0208,
-     "home_win": 0.0271,
-     "draw": 0.0243,
-     "away_win": 0.0066,
-     "swing": 0.0205
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.2757,
-    "draw": 0.2849,
-    "home_win": 0.4394
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "round": 16,
-   "home": "Sunderland",
-   "away": "Crystal Palace",
-   "home_win": 0.4858,
-   "draw": 0.2595,
-   "away_win": 0.2547,
-   "stakes": {
-    "Sunderland": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.2068,
-     "home_win": 0.1264,
-     "draw": 0.2117,
-     "away_win": 0.3532,
-     "swing": 0.2268
-    },
-    "Crystal Palace": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.6544,
-     "home_win": 0.7427,
-     "draw": 0.6594,
-     "away_win": 0.4833,
-     "swing": 0.2593
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.3041,
-    "draw": 0.2856,
-    "home_win": 0.4103
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-20T16:30Z",
-   "round": 16,
-   "home": "Arsenal",
-   "away": "Manchester United",
-   "home_win": 0.6689,
-   "draw": 0.2104,
-   "away_win": 0.1207,
-   "stakes": {
-    "Arsenal": {
-     "metric": "TitleProb",
-     "label": "win the title",
-     "overall": 0.8254,
-     "home_win": 0.8545,
-     "draw": 0.7748,
-     "away_win": 0.7536,
-     "swing": 0.1009
-    },
-    "Manchester United": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.1828,
-     "home_win": 0.2051,
-     "draw": 0.1627,
-     "away_win": 0.0966,
-     "swing": 0.1085
-    }
-   },
-   "bookmaker": {
-    "away_win": 0.1323,
-    "draw": 0.1777,
-    "home_win": 0.6899
-   }
-  },
-  {
-   "kickoff_utc": "2026-12-21T20:00Z",
-   "round": 16,
-   "home": "Chelsea",
-   "away": "Aston Villa",
-   "home_win": 0.3954,
-   "draw": 0.2831,
-   "away_win": 0.3215,
-   "stakes": {
-    "Chelsea": {
-     "metric": "Top4Prob",
-     "label": "finish top four",
-     "overall": 0.2412,
-     "home_win": 0.3224,
-     "draw": 0.2238,
-     "away_win": 0.1569,
-     "swing": 0.1654
-    },
     "Aston Villa": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.122,
-     "home_win": 0.0786,
-     "draw": 0.1063,
-     "away_win": 0.1893,
-     "swing": 0.1107
+     "overall": 0.1464,
+     "home_win": 0.1944,
+     "draw": 0.1279,
+     "away_win": 0.0816,
+     "swing": 0.1128
+    },
+    "Leeds United": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.2618,
+     "home_win": 0.2023,
+     "draw": 0.2336,
+     "away_win": 0.4003,
+     "swing": 0.198
     }
    },
-   "bookmaker": {
-    "away_win": 0.2758,
-    "draw": 0.2481,
-    "home_win": 0.4761
-   }
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T15:00Z",
+   "round": 17,
+   "home": "Everton",
+   "away": "Sunderland",
+   "home_win": 0.4894,
+   "draw": 0.2742,
+   "away_win": 0.2364,
+   "stakes": {
+    "Everton": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.0292,
+     "home_win": 0.014,
+     "draw": 0.0352,
+     "away_win": 0.0554,
+     "swing": 0.0414
+    },
+    "Sunderland": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.205,
+     "home_win": 0.2672,
+     "draw": 0.1718,
+     "away_win": 0.1081,
+     "swing": 0.1591
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T15:00Z",
+   "round": 17,
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
+   "home_win": 0.2902,
+   "draw": 0.2839,
+   "away_win": 0.4259,
+   "stakes": {
+    "Fulham": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.1776,
+     "home_win": 0.0967,
+     "draw": 0.1729,
+     "away_win": 0.2374,
+     "swing": 0.1407
+    },
+    "Brighton & Hove Albion": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.6146,
+     "home_win": 0.4944,
+     "draw": 0.6135,
+     "away_win": 0.6991,
+     "swing": 0.2047
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T15:00Z",
+   "round": 17,
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "home_win": 0.1966,
+   "draw": 0.2271,
+   "away_win": 0.5763,
+   "stakes": {
+    "Ipswich Town": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.9456,
+     "home_win": 0.8974,
+     "draw": 0.9375,
+     "away_win": 0.966,
+     "swing": 0.0686
+    },
+    "Brentford": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.162,
+     "home_win": 0.0885,
+     "draw": 0.1182,
+     "away_win": 0.2062,
+     "swing": 0.1177
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T15:00Z",
+   "round": 17,
+   "home": "Tottenham Hotspur",
+   "away": "Bournemouth",
+   "home_win": 0.344,
+   "draw": 0.2894,
+   "away_win": 0.3666,
+   "stakes": {
+    "Tottenham Hotspur": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.0164,
+     "home_win": 0.0294,
+     "draw": 0.0146,
+     "away_win": 0.0055,
+     "swing": 0.024
+    },
+    "Bournemouth": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.1772,
+     "home_win": 0.1212,
+     "draw": 0.1609,
+     "away_win": 0.2429,
+     "swing": 0.1217
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T17:30Z",
+   "round": 17,
+   "home": "Hull City",
+   "away": "Liverpool",
+   "home_win": 0.1554,
+   "draw": 0.2231,
+   "away_win": 0.6215,
+   "stakes": {
+    "Hull City": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.0852,
+     "home_win": 0.0312,
+     "draw": 0.0708,
+     "away_win": 0.1035,
+     "swing": 0.0723
+    },
+    "Liverpool": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.6266,
+     "home_win": 0.4993,
+     "draw": 0.5683,
+     "away_win": 0.6791,
+     "swing": 0.1797
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-26T20:00Z",
+   "round": 17,
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "home_win": 0.2357,
+   "draw": 0.2955,
+   "away_win": 0.4687,
+   "stakes": {
+    "Newcastle United": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.055,
+     "home_win": 0.1022,
+     "draw": 0.0431,
+     "away_win": 0.0394,
+     "swing": 0.0628
+    },
+    "Manchester City": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.7708,
+     "home_win": 0.6494,
+     "draw": 0.75,
+     "away_win": 0.8433,
+     "swing": 0.1939
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-27T14:00Z",
+   "round": 17,
+   "home": "Coventry City",
+   "away": "Chelsea",
+   "home_win": 0.1808,
+   "draw": 0.2582,
+   "away_win": 0.561,
+   "stakes": {
+    "Coventry City": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.6718,
+     "home_win": 0.5208,
+     "draw": 0.636,
+     "away_win": 0.7364,
+     "swing": 0.2157
+    },
+    "Chelsea": {
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.1574,
+     "home_win": 0.0853,
+     "draw": 0.1234,
+     "away_win": 0.1961,
+     "swing": 0.1109
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-27T16:30Z",
+   "round": 17,
+   "home": "Manchester United",
+   "away": "Nottingham Forest",
+   "home_win": 0.3935,
+   "draw": 0.3051,
+   "away_win": 0.3014,
+   "stakes": {
+    "Manchester United": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.1822,
+     "home_win": 0.121,
+     "draw": 0.1846,
+     "away_win": 0.2587,
+     "swing": 0.1377
+    },
+    "Nottingham Forest": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.0128,
+     "home_win": 0.0208,
+     "draw": 0.012,
+     "away_win": 0.0033,
+     "swing": 0.0176
+    }
+   },
+   "bookmaker": null
+  },
+  {
+   "kickoff_utc": "2026-12-27T19:00Z",
+   "round": 17,
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "home_win": 0.1084,
+   "draw": 0.2461,
+   "away_win": 0.6455,
+   "stakes": {
+    "Crystal Palace": {
+     "metric": "RelegationProb",
+     "label": "be relegated",
+     "overall": 0.6798,
+     "home_win": 0.5009,
+     "draw": 0.6537,
+     "away_win": 0.7199,
+     "swing": 0.2189
+    },
+    "Arsenal": {
+     "metric": "TitleProb",
+     "label": "win the title",
+     "overall": 0.8676,
+     "home_win": 0.7735,
+     "draw": 0.8561,
+     "away_win": 0.8878,
+     "swing": 0.1143
+    }
+   },
+   "bookmaker": null
   }
  ]
 }
