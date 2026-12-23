@@ -127,3 +127,5 @@ predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_aw
 2026-12-22,2026,2026-12-30 19:30,Fulham,Arsenal,0.1829,0.2732,0.5439,,,
 2026-12-22,2026,2026-12-30 19:30,Manchester United,Sunderland,0.5054,0.2773,0.2173,,,
 2026-12-22,2026,2026-12-30 19:30,Newcastle United,Nottingham Forest,0.4376,0.2888,0.2736,,,
+2026-12-23,2026,2026-12-30 20:15,Aston Villa,Liverpool,0.4172,0.2829,0.2999,,,
+2026-12-23,2026,2026-12-30 20:15,Ipswich Town,Chelsea,0.1516,0.2231,0.6252,,,
