@@ -182,6 +182,7 @@ def page_shell(title, description, body, current, prefix=''):
 <div class="footer">
 Built by <a href="https://github.com/hle0110/EPLcast">EPLcast</a>. Match data from football-data.co.uk, fixture dates from fixturedownload.com.
 Data as JSON: <a href="{prefix}api/projection.json">projection</a>, <a href="{prefix}api/fixtures.json">fixtures</a>, <a href="{prefix}api/accuracy.json">accuracy</a>.
+<a href="{BASE_URL}status.html">Update status</a>.
 Predictions are statistical estimates, not betting advice.
 </div>
 </div>
@@ -573,7 +574,7 @@ def build_page(projection, headline_season, meta):
                    'Probability of finishing in the play-off place, recorded after each update.', 0.05) if LEAGUE['playoff'] else '',
     ])
     heatmap_html = position_heatmap(meta.get('positions'), projection, headline_season)
-    future_html = _future_block(projection, headline_season)
+    future_html = '' if meta.get('complete') else _future_block(projection, headline_season)
     note = ('Ordered by the live table. Proj is the projected final points total and Finish the projected '
             'position, with the arrow showing the expected move from where each club sits now. '
             'Select a club for its own page.') if standings is not None else (
@@ -586,7 +587,7 @@ def build_page(projection, headline_season, meta):
     description = (f"{label} {LEAGUE['name']} projection: {leader['Team']} {leader['TitleProb'] * 100:.0f}% to win the title. "
                    f"Every remaining fixture simulated {meta['simulations']:,} times.")
 
-    body = f"""<h1>{LEAGUE['heading_prefix']}{label} projected table</h1>
+    body = f"""<h1>{LEAGUE['heading_prefix']}{label} {"final" if meta.get("complete") else "projected"} table</h1>
 <p class="sub">{html.escape(meta['status_line'])}</p>
 
 <div class="cards">

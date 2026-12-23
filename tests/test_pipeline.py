@@ -1005,6 +1005,7 @@ def _remaining_fixture_rows(page):
 
 
 @pytest.mark.parametrize('site', [('docs',), ('docs', 'serie-a'), ('docs', 'laliga'), ('docs', 'bundesliga'), ('docs', 'ligue-1')])
+@pytest.mark.saved_data
 def test_generated_club_pages_have_scenarios_and_fixture_probabilities(site):
     import glob
     import re
@@ -1102,6 +1103,7 @@ def test_fixtures_to_log_skips_played_and_started_matches():
     assert insights.fixtures_to_log(None, played, now) == []
 
 
+@pytest.mark.saved_data
 def test_twice_weekly_late_runs_log_every_fixture_in_the_saved_list():
     fixtures = pd.read_csv(os.path.join(ROOT, 'data', 'fixtures.csv'))
     fixtures = fixtures[fixtures['season'] == fixtures['season'].max()].copy()
@@ -1264,6 +1266,7 @@ def test_head_to_head_simulation_records_every_meeting(engineered):
 
 
 @pytest.mark.parametrize('folder, top', [('serie-a', 'Serie A'), ('laliga', 'La Liga'), ('bundesliga', 'Bundesliga'), ('ligue-1', 'Ligue 1')])
+@pytest.mark.saved_data
 def test_saved_league_fixture_list_is_complete_and_matches_the_results(folder, top):
     base = os.path.join(ROOT, 'data', folder)
     if not os.path.exists(os.path.join(base, 'fixtures.csv')):
@@ -1533,7 +1536,7 @@ def test_other_duplicate_fixtures_are_still_rejected(capsys):
 def test_ligue_1_names_reach_one_spelling():
     league = leagues.LEAGUES['ligue-1']
     assert league['names']['Paris SG'] == league['aliases']['Paris Saint-Germain']
-    assert len(set(league['aliases'].values())) == 17 and len(league['aliases']) == 18
+    assert len(set(league['aliases'].values())) == 17 and len(league['aliases']) == 19
     assert league['aliases']['ESTAC Troyes'] == league['aliases']['Estac Troyes'] == 'Troyes'
     assert dashboard.club_slug(league['names']['St Etienne']) == 'saint-etienne'
 

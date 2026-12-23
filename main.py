@@ -10,8 +10,9 @@ from models import ScaledLogisticModel, DrawCalibratedModel, adjust_draws, fit_d
 from simulate import (run_simulations, summarize_simulations, predict_fixtures, finishing_positions,
                       table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS,
                       LADDERS)
-from schedule import load_schedule, SCHEDULE_PATH
+from schedule import load_schedule, announced_clubs, SCHEDULE_PATH
 from market import fetch_market
+from update_data import current_season_year
 from insights import (position_probabilities, points_ranges, upcoming_fixtures, fixtures_to_log, remaining_for_team, match_stakes,
                       update_prediction_log, score_prediction_log, score_probabilities, bookmaker_probabilities,
                       calibration_bins, elo_history, recent_results, outcome_codes, live_match_records,
@@ -289,23 +290,30 @@ def main():
     base_model = ScaledLogisticModel(C=MODEL_C)
     base_model.fit(train[FEATURE_COLUMNS], train['result'])
     current_season = int(top_flight['season'].max())
+    announced = announced_clubs(df, current_season_year()) if current_season_year() > current_season else None
+    if announced:
+        current_season = current_season_year()
     final_model = DrawCalibratedModel(base_model, draw_factor_before(held_out, current_season))
     print(f"Draw calibration factor {final_model.draw_factor:.2f}, fitted on held-out seasons before {current_season}")
 
     season_label = f"{current_season}-{str(current_season + 1)[-2:]}"
     current_teams, season_matches, teams_known = resolve_current_teams(df, top_flight, current_season)
+    announced = announced_clubs(df, current_season)
+    if announced and (not teams_known or not len(season_matches)):
+        current_teams, teams_known = announced, True
     played = len(season_matches)
     total_fixtures = TEAMS_PER_SEASON * (TEAMS_PER_SEASON - 1)
-    project_current = teams_known and played < total_fixtures
+    project_current = teams_known
+    complete = teams_known and played >= total_fixtures
     schedule = load_schedule(current_season, current_teams) if project_current else None
 
-    if project_current:
+    if complete:
+        print(f"\n{season_label} is complete, showing the final table until the next fixture list is published")
+    elif project_current:
         print(f"\n{season_label} is in progress: {played} of {total_fixtures} matches played")
         print(f"Simulating the remaining {total_fixtures - played} fixtures {N_SIMULATIONS:,} times, "
               f"then {N_FUTURE_SEASONS} further seasons")
         print("  using the published fixture order" if schedule is not None else "  fixture list unavailable, using a random fixture order")
-    elif teams_known:
-        print(f"\n{season_label} is complete, simulating {N_FUTURE_SEASONS} future seasons {N_SIMULATIONS:,} times")
     else:
         print(f"\n{season_label} has only just started, projecting full seasons with last season's clubs")
 
@@ -336,6 +344,11 @@ def main():
     prediction_log = None
     if project_current:
         status_line = f"{played} of {total_fixtures} matches played. Remaining fixtures simulated {N_SIMULATIONS:,} times."
+        if complete:
+            status_line = (f"Season complete. This is the final table. Projections for {current_season + 1}-{str(current_season + 2)[-2:]} "
+                           f"start when its fixture list is published.")
+        elif not played:
+            status_line = f"The season has not started. Every fixture simulated {N_SIMULATIONS:,} times."
         standings = actual_table(season_matches, current_teams)
         form = recent_form(season_matches, df, current_teams)
         history_rows = record_history(projection, headline_season, played)
@@ -360,11 +373,6 @@ def main():
                     for (kickoff, home, away, _), p in zip(to_log, log_probabilities)]
         logged = len(log_rows)
         prediction_log = update_prediction_log(log_rows, datetime.date.today().isoformat(), PREDICTION_LOG_PATH)
-    elif teams_known:
-        status_line = f"Season complete. Following seasons simulated {N_SIMULATIONS:,} times."
-        standings = None
-        form = None
-        history_rows = None
     else:
         status_line = (f"{season_label} has only just begun and its line-up is not confirmed in the data yet, "
                        f"so this shows the season after.")
@@ -397,6 +405,7 @@ def main():
         'live_cumulative': cumulative_track_record(live_records),
         'live_gap': log_loss_gap(live_records),
         'generated': datetime.date.today().isoformat(),
+        'complete': complete,
     }
     write_site(projection, headline_season, meta, DOCS_DIR)
 

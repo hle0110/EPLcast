@@ -11,6 +11,7 @@ import uefa_model as um
 from uefa_data import DOMESTIC_PATH, MATCHES_PATH, current_season
 from dashboard import STYLES, FAVICON, BASE_URL, SITE_NAME, _pct
 from leagues import LEAGUES
+from club_names import match_names
 
 N_SIMULATIONS = 5000
 LOG_HORIZON_DAYS = 8
@@ -18,6 +19,7 @@ SMALL_SAMPLE = 100
 STALE_DAYS = 3
 MAX_STALE = 2
 HELD_OUT_FROM = 2022
+SAFE_SPELLING_SCORE = 0.95
 TIME_ZONE = 'Europe/Paris'
 TIME_LABEL = 'Central European time'
 COMPETITIONS = {
@@ -84,6 +86,7 @@ def page_shell(key, title, description, body, current):
 <div class="footer">
 Built by <a href="https://github.com/hle0110/EPLcast">EPLcast</a>. Domestic results from football-data.co.uk, UEFA fixtures and results from fixturedownload.com.
 Data as JSON: <a href="api/projection.json">projection</a>, <a href="api/fixtures.json">fixtures</a>.
+<a href="{BASE_URL}status.html">Update status</a>.
 Predictions are statistical estimates, not betting advice.
 </div>
 </div>
@@ -350,11 +353,23 @@ def build(key, domestic, matches, ratings, history, params, scores, now, generat
           f"{len(rows)} predictions logged, favourite {projection.sort_values('winner').iloc[-1]['team']}")
 
 
+def learn_spellings(domestic, matches, season):
+    clubs = set(domestic['home']) | set(domestic['away'])
+    recent = matches[matches['season'] >= season - 1]
+    names = {n for n in set(recent['home']) | set(recent['away']) if n not in um.UEFA_NAMES and n not in clubs}
+    used = {um.rating_name(n) for n in set(recent['home']) | set(recent['away'])}
+    matched = match_names(names, clubs - used, min_score=SAFE_SPELLING_SCORE)
+    for name, club in sorted(matched.items()):
+        print(f"  UEFA name {name} read as {club}")
+    um.UEFA_NAMES.update(matched)
+
+
 def main():
     now = pd.Timestamp.now(tz='UTC')
     generated = now.strftime('%-d %b %Y, %H:%M UTC')
     domestic = pd.read_csv(DOMESTIC_PATH)
     matches = pd.read_csv(MATCHES_PATH, keep_default_na=False, na_values=[''])
+    learn_spellings(domestic, matches, current_season())
     ratings, history = um.compute_ratings(domestic, matches)
     params = um.fit_goal_model(history)
     scores = held_out_scores(history)

@@ -14,10 +14,30 @@ FULL_SEASON = TEAMS_PER_SEASON * (TEAMS_PER_SEASON - 1)
 MAX_RESULT_AGE_DAYS = 9
 SOURCE_LAG_DAYS = 2
 MIN_UNREPORTED_FIXTURES = 3
+STATUS_OK = 0
+STATUS_BLOCKED = 1
+STATUS_DEGRADED = 3
 
 
 def season_label(season):
     return f"{season}-{str(season + 1)[-2:]}"
+
+
+def result_count_problems(matches, season):
+    top = matches[(matches['division'] == TOP_DIVISION) & (matches['season'] == season)]
+    played = set(top['home_team_name']) | set(top['away_team_name'])
+    problems = []
+    if len(played) > TEAMS_PER_SEASON:
+        problems.append(f"{len(played)} clubs have {season_label(season)} results instead of at most {TEAMS_PER_SEASON}")
+    if len(top) > FULL_SEASON:
+        problems.append(f"{len(top)} {season_label(season)} results instead of at most {FULL_SEASON}")
+    return problems
+
+
+def awaiting_season(fixtures, matches, season):
+    started = ((matches['division'] == TOP_DIVISION) & (matches['season'] == season)).any()
+    listed = fixtures is not None and (fixtures['season'] == season).any()
+    return not started and not listed
 
 
 def fixture_list_problems(fixtures, matches, season):
@@ -29,10 +49,7 @@ def fixture_list_problems(fixtures, matches, season):
     problems = [f"{season_label(season)} fixture list: {problem}" for problem in schedule_problems(current)]
     top = matches[(matches['division'] == TOP_DIVISION) & (matches['season'] == season)]
     played = set(top['home_team_name']) | set(top['away_team_name'])
-    if len(played) > TEAMS_PER_SEASON:
-        problems.append(f"{len(played)} clubs have {season_label(season)} results instead of at most {TEAMS_PER_SEASON}")
-    if len(top) > FULL_SEASON:
-        problems.append(f"{len(top)} {season_label(season)} results instead of at most {FULL_SEASON}")
+    problems += result_count_problems(matches, season)
     listed = set(current['home_team_name']) | set(current['away_team_name'])
     unknown = sorted(played - listed)
     if unknown:
@@ -73,27 +90,38 @@ def stale_results_problem(matches, fixtures, now):
             f"but {len(due)} fixtures kicked off after it; the results source looks stale")
 
 
-def run_checks(data_path=DATA_PATH, schedule_path=SCHEDULE_PATH, now=None):
+def check_files(data_path=DATA_PATH, schedule_path=SCHEDULE_PATH, now=None):
     now = now or pd.Timestamp.now(tz='UTC').tz_localize(None)
     season = current_season_year(now.date())
     matches = pd.read_csv(data_path, low_memory=False)
     fixtures = pd.read_csv(schedule_path) if os.path.exists(schedule_path) else None
-    problems = fixture_list_problems(fixtures, matches, season)
+    blocking = result_count_problems(matches, season)
     stale = stale_results_problem(matches, fixtures, now)
     if stale:
-        problems.append(stale)
-    return problems
+        blocking.append(stale)
+    if awaiting_season(fixtures, matches, season):
+        print(f"{season_label(season)} has not started and its fixture list is not published yet")
+        return blocking, []
+    return blocking, [p for p in fixture_list_problems(fixtures, matches, season) if p not in blocking]
+
+
+def run_checks(data_path=DATA_PATH, schedule_path=SCHEDULE_PATH, now=None):
+    blocking, degraded = check_files(data_path, schedule_path, now)
+    return degraded + blocking
 
 
 def main():
-    problems = run_checks()
-    for problem in problems:
+    blocking, degraded = check_files()
+    for problem in blocking + degraded:
         print(f"::error::{problem}")
-    if problems:
-        print(f"Data health check failed with {len(problems)} problem(s)")
-        return 1
-    print("Data health check passed: fixture list complete, results up to date")
-    return 0
+    if blocking:
+        print(f"Data health check failed with {len(blocking) + len(degraded)} problem(s)")
+        return STATUS_BLOCKED
+    if degraded:
+        print("The fixture list cannot be used, so the season is simulated in a random order and no matches are predicted")
+        return STATUS_DEGRADED
+    print("Data health check passed")
+    return STATUS_OK
 
 
 if __name__ == "__main__":

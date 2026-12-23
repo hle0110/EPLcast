@@ -8,14 +8,19 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: weekly-update
   cancel-in-progress: false
 
+env:
+  PROBLEM_REPORT: /tmp/eplcast-problems.md
+
 jobs:
   update:
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -27,146 +32,13 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt pytest==9.1.1
 
-      - name: Fetch latest results
-        run: |
-          set +e
-          python update_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "update_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          if [ "$status" -eq 0 ]; then
-            echo "New matches were added"
-          else
-            echo "No new matches since the last run"
-          fi
+      - name: Test the code
+        run: python -m pytest tests -q -m "not saved_data"
 
-      - name: Check data health
-        run: python pipeline_checks.py
-
-      - name: Retrain and rebuild projections
-        run: python main.py
-
-      - name: Update Serie A
-        id: serie_a
-        continue-on-error: true
-        env:
-          EPLCAST_LEAGUE: serie-a
-        run: |
-          set +e
-          python update_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "update_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          python pipeline_checks.py
-          python main.py
-
-      - name: Discard a failed Serie A build
-        if: steps.serie_a.outcome == 'failure'
-        run: |
-          git checkout -- data/serie-a docs/serie-a predictions/serie-a
-          git clean -fdq data/serie-a docs/serie-a predictions/serie-a
-
-      - name: Update La Liga
-        id: laliga
-        continue-on-error: true
-        env:
-          EPLCAST_LEAGUE: laliga
-        run: |
-          set +e
-          python update_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "update_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          python pipeline_checks.py
-          python main.py
-
-      - name: Discard a failed La Liga build
-        if: steps.laliga.outcome == 'failure'
-        run: |
-          git checkout -- data/laliga docs/laliga predictions/laliga
-          git clean -fdq data/laliga docs/laliga predictions/laliga
-
-      - name: Update Bundesliga
-        id: bundesliga
-        continue-on-error: true
-        env:
-          EPLCAST_LEAGUE: bundesliga
-        run: |
-          set +e
-          python update_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "update_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          python pipeline_checks.py
-          python main.py
-
-      - name: Discard a failed Bundesliga build
-        if: steps.bundesliga.outcome == 'failure'
-        run: |
-          git checkout -- data/bundesliga docs/bundesliga predictions/bundesliga
-          git clean -fdq data/bundesliga docs/bundesliga predictions/bundesliga
-
-      - name: Update Ligue 1
-        id: ligue1
-        continue-on-error: true
-        env:
-          EPLCAST_LEAGUE: ligue-1
-        run: |
-          set +e
-          python update_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "update_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          python pipeline_checks.py
-          python main.py
-
-      - name: Discard a failed Ligue 1 build
-        if: steps.ligue1.outcome == 'failure'
-        run: |
-          git checkout -- data/ligue-1 docs/ligue-1 predictions/ligue-1
-          git clean -fdq data/ligue-1 docs/ligue-1 predictions/ligue-1
-
-      - name: Update Champions League and Europa League
-        id: uefa
-        continue-on-error: true
-        run: |
-          set +e
-          python uefa_data.py
-          status=$?
-          set -e
-          if [ "$status" -gt 1 ]; then
-            echo "uefa_data.py failed with exit code $status"
-            exit "$status"
-          fi
-          python uefa_main.py
-
-      - name: Discard a failed UEFA build
-        if: steps.uefa.outcome == 'failure'
-        run: |
-          git checkout -- data/uefa docs/champions-league docs/europa-league predictions/champions-league predictions/europa-league
-          git clean -fdq data/uefa docs/champions-league docs/europa-league predictions/champions-league predictions/europa-league
-
-      - name: Run tests
-        run: |
-          pip install pytest==9.1.1
-          python -m pytest tests -q
+      - name: Update every competition
+        run: python update_all.py
 
       - name: Commit refreshed files
         run: |
@@ -190,35 +62,41 @@ jobs:
           echo "Could not push after 3 attempts"
           exit 1
 
-      - name: Report a failed Serie A update
-        if: steps.serie_a.outcome == 'failure'
-        run: |
-          echo "::error::Serie A update failed, its last good build was kept"
-          exit 1
+      - name: Check the saved data and pages
+        id: saved
+        continue-on-error: true
+        run: python -m pytest tests -q -m saved_data
 
-      - name: Report a failed La Liga update
-        if: steps.laliga.outcome == 'failure'
+      - name: Report problems
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Data update needs attention
+          SAVED: ${{ steps.saved.outcome }}
+          JOB: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          echo "::error::La Liga update failed, its last good build was kept"
-          exit 1
-
-      - name: Report a failed Bundesliga update
-        if: steps.bundesliga.outcome == 'failure'
-        run: |
-          echo "::error::Bundesliga update failed, its last good build was kept"
-          exit 1
-
-      - name: Report a failed Ligue 1 update
-        if: steps.ligue1.outcome == 'failure'
-        run: |
-          echo "::error::Ligue 1 update failed, its last good build was kept"
-          exit 1
-
-      - name: Report a failed UEFA update
-        if: steps.uefa.outcome == 'failure'
-        run: |
-          echo "::error::Champions League and Europa League update failed, their last good build was kept"
-          exit 1
+          touch "$PROBLEM_REPORT"
+          if [ "$SAVED" = "failure" ]; then
+            echo "- The checks on saved data and pages failed; the update was still published." >> "$PROBLEM_REPORT"
+          fi
+          if [ "$JOB" != "success" ]; then
+            echo "- The run stopped before it finished, so nothing was published." >> "$PROBLEM_REPORT"
+          fi
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author "app/github-actions" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty") || true
+          if [ -s "$PROBLEM_REPORT" ]; then
+            cat "$PROBLEM_REPORT"
+            printf '\nRun: %s\n\nThis issue closes itself after the next run without problems.\n' "$RUN_URL" >> "$PROBLEM_REPORT"
+            if [ -n "$open" ]; then
+              gh issue edit "$open" --repo "$GITHUB_REPOSITORY" --body-file "$PROBLEM_REPORT" || true
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$PROBLEM_REPORT" || true
+            fi
+            exit 1
+          fi
+          if [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Fixed by run $RUN_URL" || true
+          fi
 
   keepalive:
     if: github.event_name == 'schedule'

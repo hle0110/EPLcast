@@ -40,13 +40,13 @@ python -m pytest tests -q
 
 This runs the Premier League. For another, set `EPLCAST_LEAGUE` to `serie-a`, `laliga`, `bundesliga` or `ligue-1`. For the UEFA competitions run `python uefa_data.py` then `python uefa_main.py`. Pages are written to `docs/`, predictions to `predictions/`, and every match prediction is saved before kick-off. League settings are in `leagues.py`; model comparisons are in `experiments/`.
 
-A GitHub Actions workflow runs the same steps every Tuesday and Friday, often starting hours late. If a league other than the Premier League fails, it keeps its last good build and the run is marked failed.
+A GitHub Actions workflow runs `python update_all.py`, which updates every competition, each Tuesday and Friday, often starting hours late. If one fails, it keeps its last good build, the others still update, and an issue is opened that closes itself once the problem is gone. The [status page](https://hle0110.github.io/EPLcast/status.html) shows when each competition last updated. New seasons start by themselves. [MAINTAINING.md](MAINTAINING.md) covers what could still need a person.
 
 ## Limitations
 
 - Injuries, transfers, line-ups, fixture congestion and points deductions are not modelled.
 - Tie-break steps based on discipline or a neutral play-off are replaced by lots. Relegation play-off results are not predicted.
-- Season rollover is manual: new clubs may need a name mapping in `leagues.py`.
+- Everything depends on two free data sources. If one closes or changes format, the affected pages stop updating.
 
 ## Sources and licence
 

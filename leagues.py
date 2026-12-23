@@ -47,6 +47,7 @@ LEAGUES = {
         'feed': 'serie-a',
         'teams': 20,
         'aliases': {
+            'Chievoverona': 'Chievo',
             'Internazionale': 'Inter',
         },
         'timezone': 'Europe/Rome',
@@ -223,6 +224,7 @@ LEAGUES = {
             'Estac Troyes': 'Troyes',
             'FC Lorient': 'Lorient',
             'Havre Athletic Club': 'Le Havre',
+            'LOSC': 'Lille',
             'LOSC Lille': 'Lille',
             'Le Mans FC': 'Le Mans',
             'OGC Nice': 'Nice',

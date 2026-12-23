@@ -7,9 +7,11 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from team_name_map import canonical_name
+from club_names import match_names
 from leagues import LEAGUE, league_path
 
 SCHEDULE_PATH = league_path("data", LEAGUE, "fixtures.csv")
+RESULTS_PATH = league_path("data", LEAGUE, "matches.csv")
 SCHEDULE_URL = "https://fixturedownload.com/feed/json/" + LEAGUE['feed'] + "-{season}"
 FETCH_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 10
@@ -35,6 +37,27 @@ def parse_schedule(entries, season):
         })
     frame = pd.DataFrame(rows, columns=SCHEDULE_COLUMNS)
     return frame.sort_values(['kickoff_utc', 'home_team_name'], kind='mergesort').reset_index(drop=True)
+
+
+def eligible_clubs(matches, season):
+    previous = matches[(matches['season'] == season - 1) & (matches['tier'] <= 2)]
+    current = matches[matches['season'] == season]
+    below = current[current['tier'] > 1]
+    top = current[current['tier'] == 1]
+    clubs = set(previous['home_team_name']) | set(previous['away_team_name'])
+    clubs -= set(below['home_team_name']) | set(below['away_team_name'])
+    return clubs | set(top['home_team_name']) | set(top['away_team_name'])
+
+
+def match_new_spellings(frame, season, path=RESULTS_PATH):
+    if not os.path.exists(path):
+        return frame
+    clubs = eligible_clubs(pd.read_csv(path, usecols=['season', 'tier', 'home_team_name', 'away_team_name']), season)
+    listed = set(frame['home_team_name']) | set(frame['away_team_name'])
+    matched = match_names(listed - clubs, clubs - listed)
+    for name, club in sorted(matched.items()):
+        print(f"  fixture feed name {name} read as {club}")
+    return frame.replace({'home_team_name': matched, 'away_team_name': matched}) if matched else frame
 
 
 def schedule_problems(frame, size=TEAMS_PER_SEASON):
@@ -87,7 +110,7 @@ def update_schedule(season, path=SCHEDULE_PATH):
     if fresh is None:
         print("::warning::fixture list download failed, using the last saved copy")
         return False
-    fresh = repair_reversed_legs(fresh)
+    fresh = repair_reversed_legs(match_new_spellings(fresh, season))
     problems = schedule_problems(fresh)
     if problems:
         print(f"::warning::fixture list rejected ({', '.join(problems)}), using the last saved copy")
@@ -113,3 +136,14 @@ def load_schedule(season, teams, path=SCHEDULE_PATH):
         return None
     frame['kickoff_utc'] = pd.to_datetime(frame['kickoff_utc'], utc=True)
     return frame
+
+
+def announced_clubs(matches, season, path=SCHEDULE_PATH):
+    if not os.path.exists(path):
+        return None
+    frame = pd.read_csv(path)
+    frame = frame[frame['season'] == season]
+    if len(frame) == 0 or schedule_problems(frame):
+        return None
+    clubs = set(frame['home_team_name']) | set(frame['away_team_name'])
+    return sorted(clubs) if clubs <= eligible_clubs(matches, season) else None

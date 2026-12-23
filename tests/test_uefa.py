@@ -114,6 +114,7 @@ def test_prediction_log_keeps_date_when_unchanged(tmp_path):
     assert log['predicted_on'].tolist() == ['2026-12-08'] and len(log) == 1
 
 
+@pytest.mark.saved_data
 def test_name_map_targets_exist_in_domestic_data():
     domestic = pd.read_csv(os.path.join(ROOT, uefa_data.DOMESTIC_PATH))
     clubs = set(domestic['home']) | set(domestic['away'])
@@ -123,6 +124,7 @@ def test_name_map_targets_exist_in_domestic_data():
     assert missing == []
 
 
+@pytest.mark.saved_data
 def test_generated_uefa_pages():
     for folder in ('champions-league', 'europa-league'):
         page = open(os.path.join(ROOT, 'docs', folder, 'index.html')).read()
