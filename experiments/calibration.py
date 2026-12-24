@@ -10,10 +10,10 @@ from features import load_data, engineer_features, FEATURE_COLUMNS, TOP_DIVISION
 from models import ScaledLogisticModel
 from simulate import OUTCOME_ORDER
 from insights import calibration_bins, outcome_codes
-from main import MODEL_C, FIRST_TRAINING_SEASON, training_rows, rolling_origin_folds
+from main import MODEL_C, FIRST_HELD_OUT_SEASON, training_rows, rolling_origin_folds
 
 DATA_PATH = os.path.join(ROOT, 'data', 'matches.csv')
-FIRST_FIT_SEASON = FIRST_TRAINING_SEASON + 1
+FIRST_FIT_SEASON = FIRST_HELD_OUT_SEASON
 GRID = np.round(np.arange(0.70, 1.3001, 0.01), 2)
 DRAW_BINS = (0.0, 0.2, 0.25, 0.3, 1.0)
 MAX_SEASON_WORSENING = 0.005

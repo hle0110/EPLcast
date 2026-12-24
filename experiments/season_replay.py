@@ -7,10 +7,10 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from features import load_data, engineer_features, compute_elo, FEATURE_COLUMNS, TOP_DIVISION
-from models import ScaledLogisticModel, DrawCalibratedModel
+from features import load_data, engineer_features, compute_elo, TOP_DIVISION
+from models import DrawCalibratedModel
 from simulate import run_simulations, table_from_results, finishing_positions, TABLE_KEYS
-from main import MODEL_C, DATA_PATH as LEAGUE_DATA, training_before, held_out_probabilities, draw_factor_before
+from main import fit_match_model, DATA_PATH as LEAGUE_DATA, training_before, held_out_probabilities, draw_factor_before
 
 DATA_PATH = os.path.join(ROOT, LEAGUE_DATA)
 SEASONS = [2023, 2024, 2025]
@@ -33,9 +33,7 @@ def replay_points(df, calibrated=False):
     for season in SEASONS:
         season_matches = top[top['season'] == season].sort_values('match_date', kind='mergesort')
         teams = sorted(set(season_matches['home_team_name']) | set(season_matches['away_team_name']))
-        model = ScaledLogisticModel(C=MODEL_C)
-        train = training_before(df, season_matches['match_date'].min())
-        model.fit(train[FEATURE_COLUMNS], train['result'])
+        model = fit_match_model(training_before(df, season_matches['match_date'].min()))
         if calibrated:
             model = DrawCalibratedModel(model, draw_factor_before(held_out, season))
         final_positions, final_points = actual_positions(season_matches, teams)

@@ -318,7 +318,7 @@ def test_evaluation_folds_do_not_overlap(engineered):
         assert seen.isdisjoint(test_index)
         seen.update(test_index)
         assert (top.loc[test_index, 'match_date'] >= cutoff).all()
-        assert top.loc[test_index, 'season'].min() >= main.FIRST_TRAINING_SEASON + main.MIN_TRAINING_SEASONS
+        assert top.loc[test_index, 'season'].min() >= main.FIRST_HELD_OUT_SEASON + 1
 
 
 def test_sampled_scorelines_respect_the_drawn_outcome():
@@ -1655,7 +1655,11 @@ def test_matches_page_labels_both_sources():
             'p': (0.2, 0.3, 0.5), 'stakes': {}}
     both = site_builder.build_matches_page({'upcoming': [dict(base, market=(0.25, 0.25, 0.5))]})
     assert 'Bookmakers' in both and 'margin removed' in both
-    assert 'Bookmakers' not in site_builder.build_matches_page({'upcoming': [dict(base, market=None)]})
+    without = site_builder.build_matches_page({'upcoming': [dict(base, market=None)]})
+    assert 'margin removed' not in without and 'odds are added here once' in without
+    assert 'Expected goals 1.6' not in without
+    with_goals = site_builder.build_matches_page({'upcoming': [dict(base, market=None, goals=(1.62, 1.08))]})
+    assert 'Expected goals 1.6 \u2013 1.1. Likeliest score 1\u20131' in with_goals
 
 
 def test_known_wrong_source_date_is_corrected_only_for_that_match():
@@ -1664,3 +1668,42 @@ def test_known_wrong_source_date_is_corrected_only_for_that_match():
     rows = uefa_data.parse_main(b'Div,Date,HomeTeam,AwayTeam,FTHG,FTAG\nSP1,10/10/2026,Vallecano,Ath Bilbao,0,5\n'
                                 b'SP1,10/10/2026,Getafe,Sevilla,1,0\n', 'SP1')
     assert rows['date'].tolist() == ['2026-12-09', '2026-10-10']
+
+
+def _toy_matches(count=600, seed=3):
+    rng = np.random.default_rng(seed)
+    x = rng.normal(size=(count, 3))
+    home = rng.poisson(np.exp(0.3 + 0.3 * x[:, 0]))
+    away = rng.poisson(np.exp(0.1 - 0.3 * x[:, 0]))
+    results = np.where(home > away, 'home team win', np.where(home < away, 'away team win', 'draw'))
+    return pd.DataFrame(x, columns=['a', 'b', 'c']), pd.Series(results), home, away
+
+
+def test_blended_model_gives_valid_probabilities_in_class_order():
+    x, results, home, away = _toy_matches()
+    model = models.BlendedMatchModel(C=0.8).fit(x, results, home, away)
+    p = model.predict_proba(x)
+    assert list(model.classes_) == ['away team win', 'draw', 'home team win']
+    assert np.allclose(p.sum(axis=1), 1.0) and (p > 0).all()
+    strong, weak = p[x['a'].values > 1].mean(axis=0), p[x['a'].values < -1].mean(axis=0)
+    assert strong[2] > weak[2] and strong[0] < weak[0]
+
+
+def test_blended_model_needs_all_three_results():
+    x, results, home, away = _toy_matches()
+    keep = (results != 'draw').values
+    with pytest.raises(ValueError):
+        models.BlendedMatchModel().fit(x[keep], results[keep], home[keep], away[keep])
+
+
+def test_goal_outcomes_match_a_direct_sum():
+    home_rate, away_rate = 1.6, 1.1
+    joint = np.outer(models.goal_chances(np.array([home_rate]))[0], models.goal_chances(np.array([away_rate]))[0])
+    expected = np.array([np.triu(joint, 1).sum(), np.trace(joint), np.tril(joint, -1).sum()])
+    assert np.allclose(models.goal_outcomes(np.array([home_rate]), np.array([away_rate]))[0], expected / expected.sum())
+
+
+def test_likely_score_is_the_most_probable_score():
+    home, away, chance = models.likely_score(2.4, 0.6)
+    assert (home, away) == (2, 0)
+    assert chance == pytest.approx(np.exp(-2.4) * 2.4 ** 2 / 2 * np.exp(-0.6), rel=1e-9)

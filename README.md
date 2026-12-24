@@ -15,7 +15,7 @@ Match predictions and season projections for five football leagues, the Champion
 ## What you get
 
 - **Table:** projected finish, title, top four and relegation chances, and a live record against bookmakers.
-- **Matches:** probabilities for the next round, shown beside the bookmakers' pre-match odds, and what each result would mean.
+- **Matches:** probabilities for the next round, shown beside the bookmakers' pre-match odds, with expected goals, the likeliest score and what each result would mean.
 - **Clubs:** finishing position chances, what each club needs, results and remaining fixtures.
 - **JSON:** `api/projection.json`, `api/fixtures.json` and `api/accuracy.json` under each league.
 
@@ -23,7 +23,7 @@ Match predictions and season projections for five football leagues, the Champion
 
 Points already won are banked and every remaining fixture is simulated 5,000 times. Each league applies its own tie-break rules. In the Bundesliga and Ligue 1, direct relegation and the play-off place are shown separately.
 
-The match model is a logistic regression on Elo ratings, recent form, shots on target and promotion status, with draw probabilities calibrated on earlier seasons. The Premier League has its own model. The other four are trained on all five leagues together and add goal-based attack and defence ratings.
+The match model averages three models (logistic regression, ordered regression and a goals model) that use Elo ratings, recent form, shots on target and promotion status, with draw probabilities calibrated on earlier seasons. The Premier League has its own model. The other four are trained on all five leagues together and add goal-based attack and defence ratings.
 
 For the Champions League and Europa League, every club in Europe is rated from its domestic results (21 leagues) and European matches, with a level per league learned from European games. The rest of the league phase and the full knockout bracket are simulated 5,000 times. No free source of UEFA odds exists, so there is no bookmaker comparison there. Their Matches pages keep a live record of how the saved predictions did.
 

@@ -144,7 +144,8 @@ def update(rebuild=False, today=None):
             raise RuntimeError(f"domestic source returned fewer matches than on file for {', '.join(shrunk)}")
         domestic = pd.concat([old_domestic[~old_domestic['season_key'].isin(current)], domestic], ignore_index=True)
     domestic = domestic.drop(columns='season_key').drop_duplicates().sort_values(['date', 'league', 'home'], kind='mergesort')
-    feeds = pd.concat([pd.DataFrame(columns=MATCH_COLUMNS)] + uefa_frames(seasons), ignore_index=True)
+    frames = [frame for frame in uefa_frames(seasons) if len(frame)]
+    feeds = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=MATCH_COLUMNS)
     if season not in set(feeds['season']):
         print(f"No UEFA fixture list for {season} yet, keeping the matches on file")
     matches = merge(MATCHES_PATH, feeds, ['competition', 'season'], MATCH_COLUMNS)

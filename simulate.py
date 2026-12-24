@@ -485,9 +485,7 @@ def run_simulations(model, history, current_season, current_teams, elo_ratings,
     return {'tables': tables, 'fixtures': fixtures, 'outcomes': outcomes, 'teams': teams}
 
 
-def predict_fixtures(model, history, elo_ratings, current_season, teams, fixtures):
-    if not fixtures:
-        return np.zeros((0, 3))
+def upcoming_features(history, elo_ratings, current_season, teams, fixtures):
     teams = list(teams)
     index = {team: i for i, team in enumerate(teams)}
     state = init_state(history, elo_ratings, teams, 1)
@@ -495,7 +493,19 @@ def predict_fixtures(model, history, elo_ratings, current_season, teams, fixture
     prev_tier = np.array([previous_tiers.get(team, 1.0) for team in teams])
     home = np.array([index[h] for h, _ in fixtures])
     away = np.array([index[a] for _, a in fixtures])
-    frame = fixture_features(state, np.zeros(len(fixtures), dtype=int), home, away, prev_tier)
+    return fixture_features(state, np.zeros(len(fixtures), dtype=int), home, away, prev_tier)
+
+
+def predict_goals(model, history, elo_ratings, current_season, teams, fixtures):
+    if not fixtures:
+        return np.zeros((0, 2))
+    return model.expected_goals(upcoming_features(history, elo_ratings, current_season, teams, fixtures))
+
+
+def predict_fixtures(model, history, elo_ratings, current_season, teams, fixtures):
+    if not fixtures:
+        return np.zeros((0, 3))
+    frame = upcoming_features(history, elo_ratings, current_season, teams, fixtures)
     classes = list(model.classes_)
     return model.predict_proba(frame)[:, [classes.index(o) for o in OUTCOME_ORDER]]
 

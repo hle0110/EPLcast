@@ -6,8 +6,8 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from features import load_data, engineer_features, FEATURE_COLUMNS, TOP_DIVISION
-from models import ScaledLogisticModel, DrawCalibratedModel, adjust_draws, fit_draw_factor
-from simulate import (run_simulations, summarize_simulations, predict_fixtures, finishing_positions,
+from models import BlendedMatchModel, DrawCalibratedModel, adjust_draws, fit_draw_factor
+from simulate import (run_simulations, summarize_simulations, predict_fixtures, predict_goals, finishing_positions,
                       table_from_results, head_to_head_from_results, OUTCOME_ORDER, TABLE_KEYS,
                       LADDERS)
 from schedule import load_schedule, announced_clubs, SCHEDULE_PATH
@@ -30,13 +30,16 @@ N_FUTURE_SEASONS = 1
 N_SIMULATIONS = 5000
 MODEL_C = 0.8
 TEAMS_PER_SEASON = LEAGUE['teams']
-FIRST_TRAINING_SEASON = 2021
-MIN_TRAINING_SEASONS = 2
+FIRST_TRAINING_SEASON = 2018
+FIRST_HELD_OUT_SEASON = 2022
 SIMULATION_ELO_SIGMA = 0.0
 DRAW_INDEX = OUTCOME_ORDER.index('draw')
 
 def training_rows(df):
     return df[df['season'] >= FIRST_TRAINING_SEASON]
+
+def fit_match_model(train):
+    return BlendedMatchModel(C=MODEL_C).fit(train[FEATURE_COLUMNS], train['result'], train['home_team_score'], train['away_team_score'])
 
 OTHER_LEAGUE_CACHE = {}
 
@@ -57,9 +60,8 @@ def training_before(df, cutoff, league=LEAGUE):
     return training_rows(pool[pool['match_date'] < cutoff])
 
 def rolling_origin_folds(top_flight):
-    seasons = sorted(s for s in top_flight['season'].unique() if s >= FIRST_TRAINING_SEASON)
     folds = []
-    for season in seasons[MIN_TRAINING_SEASONS:]:
+    for season in sorted(s for s in top_flight['season'].unique() if s > FIRST_HELD_OUT_SEASON):
         season_matches = top_flight[top_flight['season'] == season]
         if len(season_matches) < 20:
             continue
@@ -69,14 +71,13 @@ def rolling_origin_folds(top_flight):
 def season_probabilities(df, top_flight, season):
     test = top_flight[top_flight['season'] == season]
     train = training_before(df, test['match_date'].min())
-    model = ScaledLogisticModel(C=MODEL_C)
-    model.fit(train[FEATURE_COLUMNS], train['result'])
+    model = fit_match_model(train)
     classes = list(model.classes_)
     return model.predict_proba(test[FEATURE_COLUMNS])[:, [classes.index(o) for o in OUTCOME_ORDER]], test
 
 
 def held_out_probabilities(df, top_flight):
-    seasons = sorted(s for s in top_flight['season'].unique() if s > FIRST_TRAINING_SEASON)
+    seasons = sorted(s for s in top_flight['season'].unique() if s >= FIRST_HELD_OUT_SEASON)
     return {int(s): season_probabilities(df, top_flight, s) for s in seasons}
 
 
@@ -287,8 +288,7 @@ def main():
     print(f"Training final model on {len(train):,} matches{' from all five leagues' if LEAGUE['pooled'] else ''} "
           f"from {FIRST_TRAINING_SEASON}-{str(FIRST_TRAINING_SEASON + 1)[-2:]} onward, "
           f"earlier seasons only warm up the ratings")
-    base_model = ScaledLogisticModel(C=MODEL_C)
-    base_model.fit(train[FEATURE_COLUMNS], train['result'])
+    base_model = fit_match_model(train)
     current_season = int(top_flight['season'].max())
     announced = announced_clubs(df, current_season_year()) if current_season_year() > current_season else None
     if announced:
@@ -356,11 +356,12 @@ def main():
         upcoming = upcoming_fixtures(schedule, season_matches, now)
         pairs = [(home, away) for _, home, away, _ in upcoming]
         probabilities = predict_fixtures(final_model, df, elo_ratings, current_season, current_teams, pairs)
+        goals = predict_goals(final_model, df, elo_ratings, current_season, current_teams, pairs)
         stakes = match_stakes(results, current_season, pairs)
         market = fetch_market()
         upcoming = [{'kickoff': kickoff, 'home': home, 'away': away, 'round': rnd, 'p': p, 'stakes': stake,
-                     'market': market.get((home, away))}
-                    for (kickoff, home, away, rnd), p, stake in zip(upcoming, probabilities, stakes)]
+                     'market': market.get((home, away)), 'goals': (float(goal[0]), float(goal[1]))}
+                    for (kickoff, home, away, rnd), p, stake, goal in zip(upcoming, probabilities, stakes, goals)]
         to_log = fixtures_to_log(schedule, season_matches, now)
         log_probabilities = predict_fixtures(final_model, df, elo_ratings, current_season, current_teams,
                                              [(home, away) for _, home, away, _ in to_log])

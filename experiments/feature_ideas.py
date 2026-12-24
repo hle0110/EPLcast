@@ -11,10 +11,10 @@ from models import ScaledLogisticModel, adjust_draws, fit_draw_factor
 from simulate import OUTCOME_ORDER
 from insights import outcome_codes
 from leagues import LEAGUES, league_path
-from main import MODEL_C, FIRST_TRAINING_SEASON, training_rows
+from main import MODEL_C, FIRST_HELD_OUT_SEASON, training_rows
 
 EVAL_SEASONS = [2023, 2024, 2025, 2026]
-FIRST_HELD_OUT = FIRST_TRAINING_SEASON + 1
+FIRST_HELD_OUT = FIRST_HELD_OUT_SEASON
 DRAW_INDEX = OUTCOME_ORDER.index('draw')
 BASE = [c for c in FEATURE_COLUMNS if c not in STRENGTH_COLUMNS] + STRENGTH_COLUMNS
 LEAGUE_WINDOW = 300

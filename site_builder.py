@@ -8,6 +8,7 @@ import pandas as pd
 from dashboard import (build_page, page_shell, club_link, club_slug, _pct, _season_label, _format_date,
                        _form_cell, track_record_section, LINE_COLOURS, SITE_URL)
 from insights import PREDICTION_LOG_PATH
+from models import likely_score
 from leagues import LEAGUE
 
 try:
@@ -32,6 +33,8 @@ def local_time(timestamp):
     return stamp.strftime('%a %-d %b, %H:%M')
 
 
+NO_BOOK_LEGEND = ('<p class="legend">Bookmakers\u2019 odds are added here once football-data.co.uk publishes them, '
+                  'usually a few days before kick-off.</p>')
 BOOK_LEGEND = ('<p class="legend">Each percentage is our model\u2019s; the smaller grey figure under it is the bookmakers\u2019 '
                'pre-match average with their margin removed, from football-data.co.uk. Our model is independent of the odds, '
                'and the season projection uses the model only.</p>')
@@ -74,6 +77,14 @@ def _moved_note(match_round, main_round):
     return '' if match_round == main_round else f'<div class="stake">Rearranged from round {match_round}</div>'
 
 
+def _goals_line(goals):
+    if not goals:
+        return ''
+    home, away, chance = likely_score(*goals)
+    return (f'<div class="stake">Expected goals {goals[0]:.1f} \u2013 {goals[1]:.1f}. Likeliest score {home}\u2013{away} '
+            f'({chance * 100:.0f}%)</div>')
+
+
 def build_matches_page(meta):
     upcoming = meta.get('upcoming') or []
     if upcoming:
@@ -101,13 +112,17 @@ def build_matches_page(meta):
                 f'<td class="team">{club_link(match["home"])} v {club_link(match["away"])}'
                 f'{_moved_note(match["round"], main_round)}'
                 f'{bar}'
+                f'{_goals_line(match.get("goals"))}'
                 f'{_stake_line(match["home"], stakes.get(match["home"]), match["home"], match["away"])}'
                 f'{_stake_line(match["away"], stakes.get(match["away"]), match["home"], match["away"])}</td>'
                 f'{cells}</tr>')
         heading = f'Round {main_round}'
         table = (f'<div class="scroll fixtures"><table><thead><tr><th class="team">Kick-off ({LOCAL_LABEL})</th><th class="team">Match</th>'
                  f'<th>Home</th><th>Draw</th><th>Away</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
-                 f'{BOOK_LEGEND if any_market else ""}'
+                 f'{BOOK_LEGEND if any_market else NO_BOOK_LEGEND}'
+                 f'<p class="legend">Expected goals and the likeliest score come from the goals part of the model. Even the '
+                 f'likeliest score is usually wrong: it comes up about one time in eight. It can be a draw when one side is the '
+                 f'favourite, because a win is spread over many different scores.</p>'
                  f'<p class="legend">Bars show home win, draw and away win. The lines under each match show how the '
                  f'result moves the most affected season outcome for each club, measured across every simulation.</p>')
     else:
@@ -182,9 +197,11 @@ def build_methodology_page(meta):
 <p>Results, shots on target and closing odds for the {LEAGUE['data_note'][0]} come from football-data.co.uk, and fixture
 dates from fixturedownload.com. {LEAGUE['data_note'][1]}</p>
 <h2>The match model</h2>
-<p>A multinomial logistic regression gives the probability of a home win, draw and away win from {"seventeen" if LEAGUE['pooled'] else "fifteen"} inputs: the gap in
+<p>Three models are averaged to give the probability of a home win, draw and away win: a logistic regression on the three
+results, an ordered regression that treats a draw as the middle result, and a goals model that predicts each side\u2019s goals. All
+three use the same {"seventeen" if LEAGUE['pooled'] else "fifteen"} inputs: the gap in
 Elo rating,{pooled_inputs} each club's average points, goals and shots on target over its last nine matches, the division each club played
-in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']}{pooled_note} The draw probability is then scaled by a factor fitted only on
+in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']}{pooled_note} The averaged draw probability is then scaled by a factor fitted only on
 earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order {meta['simulations']:,} times. Each
@@ -431,6 +448,7 @@ def api_payloads(projection, season, meta):
     fixtures_json = {'generated': meta.get('generated'), 'fixtures': [
         {'kickoff_utc': pd.Timestamp(m['kickoff']).strftime('%Y-%m-%dT%H:%MZ'), 'round': m['round'], 'home': m['home'],
          'away': m['away'], 'home_win': m['p'][2], 'draw': m['p'][1], 'away_win': m['p'][0], 'stakes': m.get('stakes'),
+         'expected_goals': (dict(zip(['home', 'away'], m['goals'])) if m.get('goals') else None),
          'bookmaker': (dict(zip(['away_win', 'draw', 'home_win'], m['market'])) if m.get('market') else None)}
         for m in (meta.get('upcoming') or [])]}
     metrics = meta.get('metrics') or {}

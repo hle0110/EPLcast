@@ -30,8 +30,8 @@ LEAGUES = {
         'names': {},
         'title_prefix': 'EPLcast',
         'heading_prefix': '',
-        'data_note': ('top four English divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
-                      'the model learns from 2021-22 onward.'),
+        'data_note': ('top four English divisions', 'The 2017-18 season only warms up the ratings; '
+                      'the model learns from 2018-19 onward.'),
         'promoted_note': ' Promoted clubs had been overrated\nby about 0.16 points a game before that last input was added.',
         'ties_note': 'Ties go to goal difference.',
         'rules_note': '',
@@ -59,8 +59,8 @@ LEAGUES = {
         'names': {},
         'title_prefix': 'EPLcast Serie A',
         'heading_prefix': 'Serie A ',
-        'data_note': ('top two Italian divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
-                      'the model learns from 2021-22 onward.'),
+        'data_note': ('top two Italian divisions', 'The 2017-18 season only warms up the ratings; '
+                      'the model learns from 2018-19 onward.'),
         'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Italy.',
         'ties_note': 'Ties are broken by head-to-head record first, with a play-off for the title or for 17th place.',
         'rules_note': ('Clubs level on points are separated by head-to-head points, head-to-head goal difference, goal '
@@ -135,8 +135,8 @@ LEAGUES = {
         'head_to_head': 'spain',
         'title_prefix': 'EPLcast La Liga',
         'heading_prefix': 'La Liga ',
-        'data_note': ('top two Spanish divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
-                      'the model learns from 2021-22 onward.'),
+        'data_note': ('top two Spanish divisions', 'The 2017-18 season only warms up the ratings; '
+                      'the model learns from 2018-19 onward.'),
         'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Spain.',
         'ties_note': 'Ties are broken by the meetings between the level clubs first.',
         'rules_note': ('Two clubs level on points are separated by goal difference in their meetings, then overall goal '
@@ -197,8 +197,8 @@ LEAGUES = {
         'head_to_head': 'germany',
         'title_prefix': 'EPLcast Bundesliga',
         'heading_prefix': 'Bundesliga ',
-        'data_note': ('top two German divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
-                      'the model learns from 2021-22 onward.'),
+        'data_note': ('top two German divisions', 'The 2017-18 season only warms up the ratings; '
+                      'the model learns from 2018-19 onward.'),
         'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for Germany.',
         'ties_note': 'Ties are broken by goal difference, then goals scored, then the meetings between the level clubs.',
         'rules_note': ('Clubs level on points are separated by goal difference, goals scored, the aggregate score of their '
@@ -257,8 +257,8 @@ LEAGUES = {
         'head_to_head': 'france',
         'title_prefix': 'EPLcast Ligue 1',
         'heading_prefix': 'Ligue 1 ',
-        'data_note': ('top two French divisions', 'Seasons from 2017-18 to 2020-21 only warm up the ratings; '
-                      'the model learns from 2021-22 onward.'),
+        'data_note': ('top two French divisions', 'The 2017-18 season only warms up the ratings; '
+                      'the model learns from 2018-19 onward.'),
         'promoted_note': ' The rating settings were tuned on English football\nand have not been tuned separately for France.',
         'ties_note': 'Ties are broken by goal difference, then the meetings between the level clubs.',
         'rules_note': ('Clubs level on points are separated by goal difference, then points and goal difference in their '
