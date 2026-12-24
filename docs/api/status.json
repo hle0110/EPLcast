@@ -1,52 +1,52 @@
 {
- "checked": "2026-12-23T02:28Z",
+ "checked": "2026-12-24T06:16Z",
  "competitions": [
   {
    "key": "premier-league",
    "name": "Premier League",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   },
   {
    "key": "serie-a",
    "name": "Serie A",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   },
   {
    "key": "laliga",
    "name": "La Liga",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   },
   {
    "key": "bundesliga",
    "name": "Bundesliga",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   },
   {
    "key": "ligue-1",
    "name": "Ligue 1",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   },
   {
    "key": "uefa",
    "name": "Champions League and Europa League",
    "state": "ok",
-   "last_updated": "2026-12-23",
-   "last_checked": "2026-12-23",
+   "last_updated": "2026-12-24",
+   "last_checked": "2026-12-24",
    "reasons": []
   }
  ]

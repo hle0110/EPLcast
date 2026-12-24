@@ -229,46 +229,46 @@ season,round,kickoff_utc,home_team_name,away_team_name
 2026,23,2027-01-31 14:00,Tottenham Hotspur,Sunderland
 2026,23,2027-01-31 16:30,Manchester City,Arsenal
 2026,23,2027-02-01 20:00,Brentford,Manchester United
-2026,24,2027-02-06 15:00,Arsenal,Liverpool
+2026,24,2027-02-05 20:00,Leeds United,Bournemouth
+2026,24,2027-02-06 12:30,Ipswich Town,Tottenham Hotspur
 2026,24,2027-02-06 15:00,Brighton & Hove Albion,Hull City
 2026,24,2027-02-06 15:00,Crystal Palace,Coventry City
-2026,24,2027-02-06 15:00,Everton,Newcastle United
-2026,24,2027-02-06 15:00,Fulham,Manchester City
-2026,24,2027-02-06 15:00,Ipswich Town,Tottenham Hotspur
-2026,24,2027-02-06 15:00,Leeds United,Bournemouth
-2026,24,2027-02-06 15:00,Manchester United,Chelsea
 2026,24,2027-02-06 15:00,Nottingham Forest,Brentford
 2026,24,2027-02-06 15:00,Sunderland,Aston Villa
-2026,25,2027-02-10 20:00,Aston Villa,Bournemouth
-2026,25,2027-02-10 20:00,Coventry City,Liverpool
-2026,25,2027-02-10 20:00,Crystal Palace,Brentford
-2026,25,2027-02-10 20:00,Everton,Leeds United
-2026,25,2027-02-10 20:00,Fulham,Nottingham Forest
-2026,25,2027-02-10 20:00,Hull City,Sunderland
-2026,25,2027-02-10 20:00,Ipswich Town,Arsenal
-2026,25,2027-02-10 20:00,Manchester United,Brighton & Hove Albion
-2026,25,2027-02-10 20:00,Newcastle United,Chelsea
-2026,25,2027-02-10 20:00,Tottenham Hotspur,Manchester City
-2026,26,2027-02-20 15:00,Arsenal,Fulham
+2026,24,2027-02-06 17:30,Manchester United,Chelsea
+2026,24,2027-02-07 14:00,Everton,Newcastle United
+2026,24,2027-02-07 14:00,Fulham,Manchester City
+2026,24,2027-02-07 16:30,Arsenal,Liverpool
+2026,25,2027-02-09 19:30,Aston Villa,Bournemouth
+2026,25,2027-02-09 19:30,Crystal Palace,Brentford
+2026,25,2027-02-09 19:30,Hull City,Sunderland
+2026,25,2027-02-09 20:15,Manchester United,Brighton & Hove Albion
+2026,25,2027-02-10 19:30,Coventry City,Liverpool
+2026,25,2027-02-10 19:30,Everton,Leeds United
+2026,25,2027-02-10 19:30,Fulham,Nottingham Forest
+2026,25,2027-02-10 19:30,Newcastle United,Chelsea
+2026,25,2027-02-10 20:15,Tottenham Hotspur,Manchester City
+2026,25,2027-02-11 20:00,Ipswich Town,Arsenal
+2026,26,2027-02-20 12:30,Arsenal,Fulham
 2026,26,2027-02-20 15:00,Bournemouth,Crystal Palace
 2026,26,2027-02-20 15:00,Brentford,Coventry City
-2026,26,2027-02-20 15:00,Brighton & Hove Albion,Tottenham Hotspur
 2026,26,2027-02-20 15:00,Chelsea,Ipswich Town
 2026,26,2027-02-20 15:00,Leeds United,Aston Villa
-2026,26,2027-02-20 15:00,Liverpool,Hull City
-2026,26,2027-02-20 15:00,Manchester City,Newcastle United
-2026,26,2027-02-20 15:00,Nottingham Forest,Manchester United
 2026,26,2027-02-20 15:00,Sunderland,Everton
-2026,27,2027-02-27 15:00,Aston Villa,Chelsea
+2026,26,2027-02-20 17:30,Manchester City,Newcastle United
+2026,26,2027-02-21 14:00,Liverpool,Hull City
+2026,26,2027-02-21 16:30,Nottingham Forest,Manchester United
+2026,26,2027-02-22 20:00,Brighton & Hove Albion,Tottenham Hotspur
+2026,27,2027-02-26 20:00,Fulham,Leeds United
+2026,27,2027-02-27 12:30,Hull City,Manchester City
 2026,27,2027-02-27 15:00,Coventry City,Bournemouth
 2026,27,2027-02-27 15:00,Crystal Palace,Sunderland
 2026,27,2027-02-27 15:00,Everton,Nottingham Forest
-2026,27,2027-02-27 15:00,Fulham,Leeds United
-2026,27,2027-02-27 15:00,Hull City,Manchester City
 2026,27,2027-02-27 15:00,Ipswich Town,Brighton & Hove Albion
-2026,27,2027-02-27 15:00,Manchester United,Arsenal
 2026,27,2027-02-27 15:00,Newcastle United,Brentford
-2026,27,2027-02-27 15:00,Tottenham Hotspur,Liverpool
+2026,27,2027-02-27 17:30,Tottenham Hotspur,Liverpool
+2026,27,2027-02-28 14:00,Aston Villa,Chelsea
+2026,27,2027-02-28 16:30,Manchester United,Arsenal
 2026,28,2027-03-03 20:00,Arsenal,Crystal Palace
 2026,28,2027-03-03 20:00,Bournemouth,Tottenham Hotspur
 2026,28,2027-03-03 20:00,Brentford,Ipswich Town

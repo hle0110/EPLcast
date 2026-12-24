@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "held_out": {
   "matches": 1300,
-  "accuracy": 0.5238,
-  "log_loss": 0.9861,
+  "accuracy": 0.5285,
+  "log_loss": 0.9823,
   "baseline": 0.4315,
   "book_accuracy": 0.5408,
   "book_log_loss": 0.9685
@@ -13,73 +13,73 @@
    "season": "2023-24",
    "matches": 380,
    "baseline": 0.4605,
-   "accuracy": 0.6026,
-   "log_loss": 0.9255,
+   "accuracy": 0.6,
+   "log_loss": 0.9233,
    "book_accuracy": 0.6,
    "book_log_loss": 0.9007,
-   "draw_factor": 1.01
+   "draw_factor": 0.97
   },
   {
    "season": "2024-25",
    "matches": 380,
    "baseline": 0.4079,
-   "accuracy": 0.5316,
-   "log_loss": 0.9634,
+   "accuracy": 0.5395,
+   "log_loss": 0.9609,
    "book_accuracy": 0.5553,
    "book_log_loss": 0.9667,
-   "draw_factor": 0.99
+   "draw_factor": 0.97
   },
   {
    "season": "2025-26",
    "matches": 380,
    "baseline": 0.4263,
-   "accuracy": 0.4763,
-   "log_loss": 1.0434,
+   "accuracy": 0.4816,
+   "log_loss": 1.0377,
    "book_accuracy": 0.4947,
    "book_log_loss": 1.0118,
-   "draw_factor": 1.05
+   "draw_factor": 1.02
   },
   {
    "season": "2026-27",
    "matches": 160,
    "baseline": 0.4313,
-   "accuracy": 0.4313,
-   "log_loss": 1.0479,
+   "accuracy": 0.4437,
+   "log_loss": 1.0417,
    "book_accuracy": 0.475,
    "book_log_loss": 1.0306,
-   "draw_factor": 1.1
+   "draw_factor": 1.06
   }
  ],
  "calibration": [
   {
    "range": "0-20%",
-   "predicted": 0.1457,
-   "observed": 0.1537,
-   "count": 807
+   "predicted": 0.146,
+   "observed": 0.1421,
+   "count": 711
   },
   {
    "range": "20-35%",
-   "predicted": 0.2599,
-   "observed": 0.2703,
-   "count": 1713
+   "predicted": 0.2582,
+   "observed": 0.2681,
+   "count": 1794
   },
   {
    "range": "35-50%",
-   "predicted": 0.4246,
-   "observed": 0.4161,
-   "count": 644
+   "predicted": 0.4217,
+   "observed": 0.4155,
+   "count": 686
   },
   {
    "range": "50-65%",
-   "predicted": 0.5707,
-   "observed": 0.5433,
-   "count": 462
+   "predicted": 0.569,
+   "observed": 0.5505,
+   "count": 465
   },
   {
    "range": "65-100%",
-   "predicted": 0.73,
-   "observed": 0.708,
-   "count": 274
+   "predicted": 0.7341,
+   "observed": 0.7254,
+   "count": 244
   }
  ],
  "live": {
