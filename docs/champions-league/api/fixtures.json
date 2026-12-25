@@ -1,5 +1,5 @@
 {
- "generated": "24 Dec 2026, 06:18 UTC",
+ "generated": "25 Dec 2026, 19:16 UTC",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-19T17:45Z",
@@ -24,9 +24,9 @@
    "round": 7,
    "home": "AEK Athens",
    "away": "Roma",
-   "home_win": 0.2782,
-   "draw": 0.2417,
-   "away_win": 0.4801
+   "home_win": 0.2808,
+   "draw": 0.2422,
+   "away_win": 0.477
   },
   {
    "kickoff_utc": "2027-01-19T20:00Z",
@@ -150,9 +150,9 @@
    "round": 7,
    "home": "Sporting CP",
    "away": "Barcelona",
-   "home_win": 0.2288,
-   "draw": 0.2291,
-   "away_win": 0.5421
+   "home_win": 0.2296,
+   "draw": 0.2293,
+   "away_win": 0.541
   },
   {
    "kickoff_utc": "2027-01-20T20:00Z",

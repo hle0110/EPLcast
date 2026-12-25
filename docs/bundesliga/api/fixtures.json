@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24",
+ "generated": "2026-12-25",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-08T19:30Z",
@@ -13,24 +13,24 @@
     "Borussia Dortmund": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.8302,
-     "home_win": 0.865,
-     "draw": 0.8189,
-     "away_win": 0.6815,
-     "swing": 0.1835
+     "overall": 0.8382,
+     "home_win": 0.8703,
+     "draw": 0.8125,
+     "away_win": 0.7259,
+     "swing": 0.1443
     },
     "Mainz": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.0296,
-     "home_win": 0.0355,
-     "draw": 0.0193,
-     "away_win": 0.0178,
-     "swing": 0.0177
+     "overall": 0.0308,
+     "home_win": 0.0383,
+     "draw": 0.0184,
+     "away_win": 0.0148,
+     "swing": 0.0235
     }
    },
    "expected_goals": {
-    "home": 2.2793,
+    "home": 2.2794,
     "away": 1.0313
    },
    "bookmaker": null
@@ -47,20 +47,20 @@
     "Eintracht Frankfurt": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0414,
-     "home_win": 0.0486,
-     "draw": 0.0253,
-     "away_win": 0.0244,
-     "swing": 0.0242
+     "overall": 0.0426,
+     "home_win": 0.0529,
+     "draw": 0.0242,
+     "away_win": 0.0094,
+     "swing": 0.0435
     },
     "Schalke 04": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.5978,
-     "home_win": 0.6325,
-     "draw": 0.5778,
-     "away_win": 0.4079,
-     "swing": 0.2247
+     "overall": 0.6008,
+     "home_win": 0.6369,
+     "draw": 0.5525,
+     "away_win": 0.4549,
+     "swing": 0.182
     }
    },
    "expected_goals": {
@@ -81,24 +81,24 @@
     "Hoffenheim": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0554,
-     "home_win": 0.0764,
-     "draw": 0.0374,
-     "away_win": 0.0217,
-     "swing": 0.0547
+     "overall": 0.0546,
+     "home_win": 0.0712,
+     "draw": 0.0366,
+     "away_win": 0.032,
+     "swing": 0.0392
     },
     "Elversberg": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.0178,
-     "home_win": 0.0256,
-     "draw": 0.0092,
-     "away_win": 0.0075,
-     "swing": 0.018
+     "overall": 0.0216,
+     "home_win": 0.0285,
+     "draw": 0.0175,
+     "away_win": 0.0085,
+     "swing": 0.02
     }
    },
    "expected_goals": {
-    "home": 2.1311,
+    "home": 2.1312,
     "away": 1.2946
    },
    "bookmaker": null
@@ -109,30 +109,30 @@
    "home": "K\u00f6ln",
    "away": "Freiburg",
    "home_win": 0.3033,
-   "draw": 0.285,
+   "draw": 0.2851,
    "away_win": 0.4117,
    "stakes": {
     "K\u00f6ln": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.0244,
-     "home_win": 0.0112,
-     "draw": 0.0268,
-     "away_win": 0.0325,
-     "swing": 0.0213
+     "overall": 0.025,
+     "home_win": 0.0073,
+     "draw": 0.0254,
+     "away_win": 0.0379,
+     "swing": 0.0307
     },
     "Freiburg": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.5286,
-     "home_win": 0.4181,
-     "draw": 0.5058,
-     "away_win": 0.6274,
-     "swing": 0.2093
+     "overall": 0.5324,
+     "home_win": 0.4227,
+     "draw": 0.5079,
+     "away_win": 0.6318,
+     "swing": 0.2091
     }
    },
    "expected_goals": {
-    "home": 1.3392,
+    "home": 1.3391,
     "away": 1.6097
    },
    "bookmaker": null
@@ -149,24 +149,24 @@
     "Paderborn": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.1552,
-     "home_win": 0.081,
-     "draw": 0.1281,
-     "away_win": 0.1871,
-     "swing": 0.1061
+     "overall": 0.1536,
+     "home_win": 0.0741,
+     "draw": 0.1228,
+     "away_win": 0.1884,
+     "swing": 0.1143
     },
     "RB Leipzig": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.5284,
-     "home_win": 0.4002,
-     "draw": 0.4742,
+     "overall": 0.5198,
+     "home_win": 0.3991,
+     "draw": 0.4368,
      "away_win": 0.5862,
-     "swing": 0.186
+     "swing": 0.1871
     }
    },
    "expected_goals": {
-    "home": 1.2934,
+    "home": 1.2933,
     "away": 2.5164
    },
    "bookmaker": null
@@ -183,20 +183,20 @@
     "Stuttgart": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0152,
-     "home_win": 0.0233,
-     "draw": 0.0095,
-     "away_win": 0.0091,
-     "swing": 0.0141
+     "overall": 0.0164,
+     "home_win": 0.0266,
+     "draw": 0.0125,
+     "away_win": 0.0059,
+     "swing": 0.0207
     },
     "Augsburg": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0446,
-     "home_win": 0.029,
-     "draw": 0.0396,
-     "away_win": 0.0705,
-     "swing": 0.0415
+     "overall": 0.0428,
+     "home_win": 0.0181,
+     "draw": 0.0404,
+     "away_win": 0.0789,
+     "swing": 0.0609
     }
    },
    "expected_goals": {
@@ -217,20 +217,20 @@
     "Borussia M\u00f6nchengladbach": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.5204,
-     "home_win": 0.3201,
-     "draw": 0.4993,
-     "away_win": 0.542,
-     "swing": 0.2219
+     "overall": 0.5168,
+     "home_win": 0.289,
+     "draw": 0.4476,
+     "away_win": 0.5494,
+     "swing": 0.2604
     },
     "Bayern Munich": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.6084,
-     "home_win": 0.4589,
-     "draw": 0.5108,
-     "away_win": 0.639,
-     "swing": 0.1801
+     "overall": 0.6076,
+     "home_win": 0.4306,
+     "draw": 0.5782,
+     "away_win": 0.6286,
+     "swing": 0.198
     }
    },
    "expected_goals": {
@@ -251,20 +251,20 @@
     "Werder Bremen": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0174,
-     "home_win": 0.0239,
-     "draw": 0.0115,
-     "away_win": 0.0035,
-     "swing": 0.0204
+     "overall": 0.0164,
+     "home_win": 0.0249,
+     "draw": 0.0066,
+     "away_win": 0.0012,
+     "swing": 0.0237
     },
     "Union Berlin": {
      "metric": "RelegationProb",
      "label": "be relegated directly",
-     "overall": 0.6792,
-     "home_win": 0.7247,
-     "draw": 0.6661,
-     "away_win": 0.5421,
-     "swing": 0.1826
+     "overall": 0.6818,
+     "home_win": 0.7277,
+     "draw": 0.6678,
+     "away_win": 0.5444,
+     "swing": 0.1833
     }
    },
    "expected_goals": {
@@ -285,20 +285,20 @@
     "Hamburg": {
      "metric": "PlayoffProb",
      "label": "finish in the relegation play-off place",
-     "overall": 0.0424,
-     "home_win": 0.0182,
-     "draw": 0.0413,
-     "away_win": 0.0503,
-     "swing": 0.0321
+     "overall": 0.0418,
+     "home_win": 0.0193,
+     "draw": 0.0348,
+     "away_win": 0.0517,
+     "swing": 0.0324
     },
     "Bayer Leverkusen": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.2408,
-     "home_win": 0.143,
-     "draw": 0.1838,
-     "away_win": 0.2951,
-     "swing": 0.1521
+     "overall": 0.2438,
+     "home_win": 0.1623,
+     "draw": 0.1935,
+     "away_win": 0.2902,
+     "swing": 0.1279
     }
    },
    "expected_goals": {

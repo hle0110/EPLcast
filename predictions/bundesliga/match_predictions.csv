@@ -29,7 +29,7 @@ predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_aw
 2026-12-24,2026,2027-01-08 19:30,Borussia Dortmund,Mainz,0.635,0.2233,0.1417,,,
 2026-12-24,2026,2027-01-09 14:30,Eintracht Frankfurt,Schalke 04,0.6842,0.2032,0.1127,,,
 2026-12-24,2026,2027-01-09 14:30,Hoffenheim,Elversberg,0.5385,0.2545,0.207,,,
-2026-12-24,2026,2027-01-09 14:30,Köln,Freiburg,0.3033,0.285,0.4117,,,
+2026-12-25,2026,2027-01-09 14:30,Köln,Freiburg,0.3033,0.2851,0.4117,,,
 2026-12-24,2026,2027-01-09 14:30,Paderborn,RB Leipzig,0.1746,0.2253,0.6001,,,
 2026-12-24,2026,2027-01-09 14:30,Stuttgart,Augsburg,0.4228,0.2757,0.3014,,,
 2026-12-24,2026,2027-01-09 17:30,Borussia Mönchengladbach,Bayern Munich,0.0737,0.1433,0.783,,,
