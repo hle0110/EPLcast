@@ -2,13 +2,14 @@ import numpy as np
 import pandas as pd
 from features import (BASE_ELO, ELO_K, HOME_ADVANTAGE, ELO_MARGIN_MULTIPLIER, FORM_WINDOW,
                       FEATURE_COLUMNS, TIER_ADJUSTMENT, TOP_DIVISION, STRENGTH_RATE, team_prev_tier_map, promoted_to_top,
-                      goal_strengths, expected_goals, strength_errors)
+                      goal_strengths, expected_goals, strength_errors, performance)
 from leagues import LEAGUE
 
 LEAGUE_AVG_GOALS = 1.35
 LEAGUE_AVG_SOT = 4.5
 LONG_WINDOW = 10
 SCORELINE_TRIES = 12
+SIMULATED_XG = {'on_target': 0.171, 'goal': 0.201, 'home': 0.092, 'base': 0.324}
 FORM_KEYS = ['points', 'gf', 'ga', 'sot_for', 'sot_against']
 FORM_DEFAULTS = {'points': 1.35, 'gf': LEAGUE_AVG_GOALS, 'ga': LEAGUE_AVG_GOALS,
                  'sot_for': LEAGUE_AVG_SOT, 'sot_against': LEAGUE_AVG_SOT}
@@ -288,7 +289,12 @@ def sample_scorelines(rng, outcome, lam_home, lam_away, tries=SCORELINE_TRIES):
     return home_goals, away_goals
 
 
-def _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot):
+def simulated_xg(goals, on_target, at_home):
+    return (SIMULATED_XG['on_target'] * on_target + SIMULATED_XG['goal'] * goals + SIMULATED_XG['home'] * at_home
+            + SIMULATED_XG['base'])
+
+
+def _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot, home_xg, away_xg):
     rh = state['elo'][sims, home]
     ra = state['elo'][sims, away]
     expected = 1.0 / (1.0 + 10.0 ** (-((rh + HOME_ADVANTAGE) - ra) / 400.0))
@@ -298,7 +304,7 @@ def _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot):
     state['elo'][sims, away] = ra - delta
     expected_home, expected_away = expected_goals(state['goal_attack'][sims, home], state['goal_defence'][sims, home],
                                                   state['goal_attack'][sims, away], state['goal_defence'][sims, away])
-    error_home, error_away = strength_errors(hg, ag, expected_home, expected_away)
+    error_home, error_away = strength_errors(performance(hg, home_xg), performance(ag, away_xg), expected_home, expected_away)
     state['goal_attack'][sims, home] += STRENGTH_RATE * error_home
     state['goal_defence'][sims, away] -= STRENGTH_RATE * error_home
     state['goal_attack'][sims, away] += STRENGTH_RATE * error_away
@@ -367,7 +373,8 @@ def play_rounds(model, home_slots, away_slots, state, prev_tier, table, rng, fix
         away_sot = np.maximum(ag, rng.poisson(sot_away))
 
         home_points, away_points = _record(table, sims, home, away, hg, ag)
-        _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot)
+        _update_ratings(state, sims, home, away, hg, ag, home_sot, away_sot,
+                        simulated_xg(hg, home_sot, 1.0), simulated_xg(ag, away_sot, 0.0))
         _push_form(state, sims, home, {'points': home_points.astype(float), 'gf': hg.astype(float), 'ga': ag.astype(float),
                                        'sot_for': home_sot.astype(float), 'sot_against': away_sot.astype(float)})
         _push_form(state, sims, away, {'points': away_points.astype(float), 'gf': ag.astype(float), 'ga': hg.astype(float),

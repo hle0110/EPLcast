@@ -187,22 +187,23 @@ def build_methodology_page(meta):
     metrics = meta.get('metrics') or {}
     accuracy = _percent(metrics.get('accuracy'))
     rules = f' {LEAGUE["rules_note"]}' if LEAGUE['rules_note'] else ''
-    pooled_inputs = (' the goals each side would be expected to score from running attack and defence ratings (two inputs),'
-                     if LEAGUE['pooled'] else '')
     pooled_note = (' This league\u2019s model is trained on matches from all five leagues the site covers, which tested better '
                    'than training on this league alone.' if LEAGUE['pooled'] else '')
     body = f"""<h1>How it works</h1>
 <div class="prose">
 <h2>Data</h2>
 <p>Results, shots on target and closing odds for the {LEAGUE['data_note'][0]} come from football-data.co.uk, and fixture
-dates from fixturedownload.com. {LEAGUE['data_note'][1]}</p>
+dates from fixturedownload.com. Expected goals come from football-data.co.uk from 2026-27, and from the
+<a href="https://github.com/ddzyx/xgmind-football-xg-dataset">XG Mind dataset</a> (CC BY 4.0) for 2023 to 2026. {LEAGUE['data_note'][1]}</p>
 <h2>The match model</h2>
 <p>Three models are averaged to give the probability of a home win, draw and away win: a logistic regression on the three
 results, an ordered regression that treats a draw as the middle result, and a goals model that predicts each side\u2019s goals. All
-three use the same {"seventeen" if LEAGUE['pooled'] else "fifteen"} inputs: the gap in
-Elo rating,{pooled_inputs} each club's average points, goals and shots on target over its last nine matches, the division each club played
+three use the same seventeen inputs: the gap in
+Elo rating, the goals each side would be expected to score from running attack and defence ratings (two inputs), each club's average points, goals and shots on target over its last nine matches, the division each club played
 in last season, and whether a club is in its first {LEAGUE['name']} season after promotion.{LEAGUE['promoted_note']}{pooled_note} The averaged draw probability is then scaled by a factor fitted only on
 earlier seasons, and the three probabilities are rebalanced to add up to 100%.</p>
+<p>The attack and defence ratings follow the quality of chances, not only the score: after each match they move by a mix of 70%
+expected goals and 30% goals. Where no expected goals figure exists (before 2023 and in lower divisions) it is estimated from shots and corners.</p>
 <h2>The season simulation</h2>
 <p>Points already won are banked. Every remaining fixture is played in its published order {meta['simulations']:,} times. Each
 simulated result updates the ratings and form that the following matches use, so a bad run carries forward as it does in
@@ -216,7 +217,7 @@ the mid 50s. See <a href="accuracy.html">Accuracy</a> for every number.</p>
 <ul><li>Injuries, suspensions, transfers and managerial changes, until they show up in results.</li>
 <li>Fixture congestion and cup or European commitments.</li>
 <li>Points deductions, until they appear in the official results.</li>
-<li>Expected goals, which the data only includes from 2026-27; it will be added once there is enough history to test it.</li></ul>
+</ul>
 <h2>Updates</h2>
 <p>The site rebuilds itself every Tuesday and Friday. Code and data are open at
 <a href="https://github.com/hle0110/EPLcast">github.com/hle0110/EPLcast</a>.</p>

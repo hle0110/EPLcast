@@ -16,6 +16,7 @@ EPLcast is built to run without anyone looking after it. This page says what it 
 | Problem | What to do |
 |---|---|
 | The issue names a club missing from the fixture list | Add the spelling to `aliases` for that league in `leagues.py` |
+| Expected goals stop appearing in the results source | Nothing breaks: ratings switch to an estimate from shots, and the update log shows a warning |
 | football-data.co.uk or fixturedownload.com closes or changes format | Change the download code in `update_data.py`, `schedule.py` or `uefa_data.py` |
 | GitHub retires the `ubuntu-24.04` runner, Python 3.11 or an action version | Update `.github/workflows/weekly-update.yml` and, for Python, the versions in `requirements.txt`, then run the tests |
 | A league changes its size, relegation places or tie-break rules | Edit that league in `leagues.py`; tie-breaks are in `simulate.py` |

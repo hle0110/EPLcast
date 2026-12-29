@@ -1551,13 +1551,50 @@ def test_a_local_midnight_placeholder_is_not_shown_as_a_time(monkeypatch):
 
 def test_premier_league_keeps_its_own_model():
     assert leagues.LEAGUE['pooled'] is False
-    assert not set(features.STRENGTH_COLUMNS) & set(features.FEATURE_COLUMNS)
+    assert features.FEATURE_COLUMNS[-2:] == features.STRENGTH_COLUMNS
     assert [key for key, league in leagues.LEAGUES.items() if league['pooled']] == ['serie-a', 'laliga', 'bundesliga', 'ligue-1']
 
 
 def _strength_rows(goals):
-    return pd.DataFrame([{'home_team_name': h, 'away_team_name': a, 'home_team_score': hg, 'away_team_score': ag}
-                         for h, a, hg, ag in goals])
+    return pd.DataFrame([{'home_team_name': h, 'away_team_name': a, 'home_team_score': hg, 'away_team_score': ag, 'home_xg': hg, 'away_xg': ag,
+                          'home_shots': 9, 'away_shots': 9, 'home_shots_on_target': 4, 'away_shots_on_target': 4,
+                          'home_corners': 5, 'away_corners': 5} for h, a, hg, ag in goals])
+
+
+def test_xg_is_used_then_shots_then_goals():
+    rows = _strength_rows([('A', 'B', 3, 0)] * 3)
+    rows['home_xg'] = [1.4, np.nan, np.nan]
+    rows.loc[2, ['home_shots', 'away_shots', 'home_shots_on_target', 'away_shots_on_target']] = 0
+    weights = features.SHOT_XG
+    from_shots = weights['on_target'] * 4 + weights['off_target'] * 5 + weights['corner'] * 5 + weights['home'] + weights['base']
+    assert features.chance_quality(rows, 'home').tolist() == pytest.approx([1.4, from_shots, 3.0])
+    assert features.performance(3.0, 1.4) == pytest.approx(features.XG_SHARE * 1.4 + (1 - features.XG_SHARE) * 3.0)
+
+
+def test_xg_history_fills_gaps_without_replacing_recorded_values(tmp_path):
+    path = tmp_path / 'xg.csv'
+    pd.DataFrame([{'season': 2024, 'home_team_name': 'A', 'away_team_name': 'B', 'home_xg': 1.1, 'away_xg': 0.4}]).to_csv(path, index=False)
+    rows = pd.DataFrame({'season': [2024, 2024, 2024, 2025], 'tier': [1, 1, 2, 1], 'home_team_name': ['A', 'A', 'A', 'A'],
+                         'away_team_name': ['B', 'B', 'B', 'B'], 'home_xg': [np.nan, 2.0, np.nan, np.nan], 'away_xg': [np.nan, 0.9, np.nan, np.nan]})
+    filled = features.add_xg_history(rows, path)
+    assert filled['home_xg'].fillna(-1).tolist() == [1.1, 2.0, -1, -1]
+    assert rows['home_xg'].isna().sum() == 3
+
+
+def test_xg_history_matches_the_results_on_file():
+    history = pd.read_csv(features.XG_HISTORY_PATH)
+    assert not history.duplicated(features.XG_KEY).any()
+    assert history[['home_xg', 'away_xg']].notna().all().all() and history[['home_xg', 'away_xg']].max().max() < 9
+    top = [pd.read_csv(os.path.join(ROOT, leagues.league_path('data', league, 'matches.csv')), low_memory=False) for league in leagues.LEAGUES.values()]
+    top = pd.concat([frame[frame['tier'] == 1] for frame in top])
+    assert len(history.merge(top[features.XG_KEY], on=features.XG_KEY)) == len(history)
+
+
+def test_missing_xg_is_reported():
+    rows = pd.DataFrame({'division': pipeline_checks.TOP_DIVISION, 'season': 2026, 'match_date': '2026-12-20', 'home_xg': [1.0] * 12 + [np.nan] * 8})
+    assert '8 of the last 20' in pipeline_checks.missing_xg_warning(rows, 2026)
+    assert pipeline_checks.missing_xg_warning(rows.assign(home_xg=1.0), 2026) is None
+    assert pipeline_checks.missing_xg_warning(rows, 2027) is None
 
 
 def test_goal_strengths_only_use_earlier_matches():
@@ -1579,9 +1616,10 @@ def test_simulator_updates_goal_strengths_like_training(engineered):
     _, ratings = features.compute_elo(history)
     state = simulate.init_state(history, ratings, teams, 1)
     hg, ag = np.array([3]), np.array([1])
-    simulate._update_ratings(state, np.array([0]), np.array([0]), np.array([1]), hg, ag, np.array([6]), np.array([3]))
-    extra = pd.DataFrame([{'home_team_name': 'Arsenal', 'away_team_name': 'Chelsea', 'home_team_score': 3, 'away_team_score': 1}])
-    columns = ['home_team_name', 'away_team_name', 'home_team_score', 'away_team_score']
+    simulate._update_ratings(state, np.array([0]), np.array([0]), np.array([1]), hg, ag, np.array([6]), np.array([3]),
+                             np.array([2.2]), np.array([0.7]))
+    extra = _strength_rows([('Arsenal', 'Chelsea', 3, 1)]).assign(home_xg=2.2, away_xg=0.7)
+    columns = list(extra.columns)
     ordered = history.sort_values(['match_date', 'tier', 'match_id'], kind='mergesort')
     _, attack, defence = features.goal_strengths(pd.concat([ordered[columns], extra], ignore_index=True))
     assert state['goal_attack'][0].tolist() == pytest.approx([attack['Arsenal'], attack['Chelsea']])

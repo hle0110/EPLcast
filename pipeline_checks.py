@@ -14,6 +14,8 @@ FULL_SEASON = TEAMS_PER_SEASON * (TEAMS_PER_SEASON - 1)
 MAX_RESULT_AGE_DAYS = 9
 SOURCE_LAG_DAYS = 2
 MIN_UNREPORTED_FIXTURES = 3
+XG_WINDOW = 20
+MAX_MISSING_XG = 5
 STATUS_OK = 0
 STATUS_BLOCKED = 1
 STATUS_DEGRADED = 3
@@ -90,11 +92,24 @@ def stale_results_problem(matches, fixtures, now):
             f"but {len(due)} fixtures kicked off after it; the results source looks stale")
 
 
+def missing_xg_warning(matches, season):
+    recent = matches[(matches['division'] == TOP_DIVISION) & (matches['season'] == season)]
+    recent = recent.sort_values('match_date', kind='mergesort').tail(XG_WINDOW)
+    missing = int(recent['home_xg'].isna().sum()) if 'home_xg' in recent else len(recent)
+    if missing <= MAX_MISSING_XG:
+        return None
+    return (f"{missing} of the last {len(recent)} {TOP_DIVISION} results have no expected goals; "
+            f"ratings use an estimate from shots for them")
+
+
 def check_files(data_path=DATA_PATH, schedule_path=SCHEDULE_PATH, now=None):
     now = now or pd.Timestamp.now(tz='UTC').tz_localize(None)
     season = current_season_year(now.date())
     matches = pd.read_csv(data_path, low_memory=False)
     fixtures = pd.read_csv(schedule_path) if os.path.exists(schedule_path) else None
+    warning = missing_xg_warning(matches, season)
+    if warning:
+        print(f"::warning::{warning}")
     blocking = result_count_problems(matches, season)
     stale = stale_results_problem(matches, fixtures, now)
     if stale:
