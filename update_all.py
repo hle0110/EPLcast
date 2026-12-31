@@ -11,6 +11,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leagues import LEAGUES, LEAGUE_VARIABLE
 from dashboard import BASE_URL, page_shell
+from live_page import write_live_page
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STEP_TIMEOUT_SECONDS = 900
@@ -190,6 +191,7 @@ def main():
     write_text(status_path, json.dumps({'checked': now.strftime('%Y-%m-%dT%H:%MZ'), 'competitions': entries}, indent=1) + '\n')
     write_text(os.path.join(ROOT, STATUS_PAGE), status_page(entries, {r['key']: r['pages'] for r in results},
                                                             now.strftime('%-d %B %Y, %H:%M UTC')))
+    write_live_page(os.path.join(ROOT, 'docs'))
     report = problem_report(entries)
     if report and os.environ.get('PROBLEM_REPORT'):
         write_text(os.environ['PROBLEM_REPORT'], report + '\n')

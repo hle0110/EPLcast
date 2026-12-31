@@ -19,6 +19,7 @@ from insights import (position_probabilities, points_ranges, upcoming_fixtures, 
                       cumulative_track_record, simulated_fixture_probabilities, club_scenarios, log_loss_gap,
                       PREDICTION_LOG_PATH)
 from site_builder import write_site
+from live_page import HORIZON_DAYS, live_match, write_live_data
 from leagues import LEAGUE, LEAGUES, league_path
 
 DATA_PATH = league_path("data", LEAGUE, "matches.csv")
@@ -373,6 +374,14 @@ def main():
                                 [round(v, 4) for v in market.get((home, away), (np.nan,) * 3)]))}
                     for (kickoff, home, away, _), p in zip(to_log, log_probabilities)]
         logged = len(log_rows)
+        soon = fixtures_to_log(schedule, season_matches, now, HORIZON_DAYS)
+        soon_pairs = [(home, away) for _, home, away, _ in soon]
+        soon_probabilities = predict_fixtures(final_model, df, elo_ratings, current_season, current_teams, soon_pairs)
+        soon_goals = predict_goals(final_model, df, elo_ratings, current_season, current_teams, soon_pairs)
+        write_live_data(os.path.join(DOCS_DIR, 'api', 'live.json'),
+                        [live_match(kickoff, home, away, p, goal)
+                         for (kickoff, home, away, _), p, goal in zip(soon, soon_probabilities, soon_goals)],
+                        now, datetime.date.today().isoformat())
         prediction_log = update_prediction_log(log_rows, datetime.date.today().isoformat(), PREDICTION_LOG_PATH)
     else:
         status_line = (f"{season_label} has only just begun and its line-up is not confirmed in the data yet, "

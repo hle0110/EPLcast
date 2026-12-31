@@ -16,6 +16,7 @@ Match predictions and season projections for five football leagues, the Champion
 
 - **Table:** projected finish, title, top four and relegation chances, and a live record against bookmakers.
 - **Matches:** probabilities for the next round, shown beside the bookmakers' pre-match odds, with expected goals, the likeliest score and what each result would mean.
+- **[Live](https://hle0110.github.io/EPLcast/live.html):** scores, live predictions and live odds for all seven competitions while matches are on.
 - **Clubs:** finishing position chances, what each club needs, results and remaining fixtures.
 - **JSON:** `api/projection.json`, `api/fixtures.json` and `api/accuracy.json` under each league.
 

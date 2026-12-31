@@ -10,6 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import dashboard
+import live_page
 import features
 import insights
 import leagues
@@ -506,6 +507,7 @@ def test_site_writes_every_page_and_valid_json(projection, tmp_path):
             'last_match_date': pd.Timestamp('2026-09-20'), 'standings': None, 'form': None, 'history': None,
             'positions': None, 'upcoming': [], 'clubs': {}, 'metrics': None, 'live_score': None, 'generated': '2026-10-01'}
     site_builder.write_site(projection, season, meta, str(tmp_path))
+    live_page.write_live_page(str(tmp_path))
     for page in ['index.html', 'matches.html', 'accuracy.html', 'methodology.html', 'clubs/index.html']:
         text = (tmp_path / page).read_text()
         assert text.rstrip().endswith('</html>')
@@ -518,7 +520,7 @@ def test_site_writes_every_page_and_valid_json(projection, tmp_path):
     import xml.dom.minidom
     sitemap = xml.dom.minidom.parse(str(tmp_path / 'sitemap.xml'))
     locations = [node.firstChild.data for node in sitemap.getElementsByTagName('loc')]
-    assert len(locations) == len(teams) + 5
+    assert len(locations) == len(teams) + 6
     for location in locations:
         relative = location[len(dashboard.SITE_URL):] or 'index.html'
         assert (tmp_path / relative).exists()
@@ -527,7 +529,7 @@ def test_site_writes_every_page_and_valid_json(projection, tmp_path):
     import xml.dom.minidom
     sitemap = xml.dom.minidom.parse(str(tmp_path / 'sitemap.xml'))
     locations = [node.firstChild.data for node in sitemap.getElementsByTagName('loc')]
-    assert len(locations) == 4 + 1 + len(teams)
+    assert len(locations) == 5 + 1 + len(teams)
     assert all(loc.startswith(dashboard.SITE_URL) for loc in locations)
 
 

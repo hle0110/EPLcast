@@ -20,6 +20,8 @@ EPLcast is built to run without anyone looking after it. This page says what it 
 | football-data.co.uk or fixturedownload.com closes or changes format | Change the download code in `update_data.py`, `schedule.py` or `uefa_data.py` |
 | GitHub retires the `ubuntu-24.04` runner, Python 3.11 or an action version | Update `.github/workflows/weekly-update.yml` and, for Python, the versions in `requirements.txt`, then run the tests |
 | A league changes its size, relegation places or tie-break rules | Edit that league in `leagues.py`; tie-breaks are in `simulate.py` |
+| The Live page says live data is unavailable for days | ESPN's unofficial scoreboard changed or closed: update the address or the reading code in `live.js`. The rest of the site does not use it |
+| A match never shows a score on the Live page | ESPN spells a club differently: add the spelling to `ALIASES` in `live_page.py` |
 | UEFA changes the competition format | Edit `uefa_model.py` |
 | The schedule is disabled after a long quiet period | Actions, Data update, Enable workflow |
 

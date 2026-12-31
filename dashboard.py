@@ -118,6 +118,7 @@ table.track td.team, table.track th { white-space: normal; min-width: 0; }
 """
 
 LINE_COLOURS = ['#60a5fa', '#f472b6', '#facc15', '#4ade80', '#fb923c', '#a78bfa']
+LIVE_PAGE = 'live.html'
 UEFA_LINKS = [('champions-league', 'Champions League'), ('europa-league', 'Europa League')]
 NAV_ITEMS = [('index.html', 'Table'), ('matches.html', 'Matches'), ('clubs/index.html', 'Clubs'),
              ('accuracy.html', 'Accuracy'), ('methodology.html', 'Method')]
@@ -144,6 +145,9 @@ def nav_bar(current, prefix=''):
     for path, label in NAV_ITEMS:
         css = ' class="on"' if path == current else ''
         links.append(f'<a{css} href="{prefix}{path}">{label}</a>')
+    up = '../' if LEAGUE['folder'] else ''
+    css = ' class="on"' if current == LIVE_PAGE else ''
+    links.insert(2, f'<a{css} href="{prefix}{up}{LIVE_PAGE}">Live</a>')
     links.extend(f'<a href="{prefix}{path}">{label}</a>' for path, label in league_links())
     return f'<nav class="nav">{"".join(links)}</nav>'
 

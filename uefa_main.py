@@ -12,6 +12,7 @@ from uefa_data import DOMESTIC_PATH, MATCHES_PATH, current_season
 from dashboard import STYLES, FAVICON, BASE_URL, SITE_NAME, _pct
 from leagues import LEAGUES
 from club_names import match_names
+from live_page import HORIZON_DAYS, live_match, write_live_data
 
 N_SIMULATIONS = 5000
 LOG_HORIZON_DAYS = 8
@@ -45,6 +46,7 @@ def kickoff_text(value):
 
 def nav_bar(key, current):
     links = [f'<a{ON if path == current else ""} href="{path}">{label}</a>' for path, label in NAV_ITEMS]
+    links.insert(2, '<a href="../live.html">Live</a>')
     for other in LEAGUES.values():
         links.append(f'<a href="../{other["folder"] + "/" if other["folder"] else ""}index.html">{other["name"]}</a>')
     for other_key, other in COMPETITIONS.items():
@@ -303,6 +305,16 @@ def write(path, text):
         handle.write(text)
 
 
+def with_predictions(games, rates, params):
+    if not len(games):
+        return games
+    diff = [rates.strength[h] - rates.strength[a] for h, a in zip(games['home'], games['away'])]
+    neutral = [um.STAGES.get(int(r)) == 'final' for r in games['round']]
+    probs = um.outcome_probabilities(params, diff, neutral)
+    home_rate, away_rate = um.goal_rates(params, diff, neutral)
+    return games.assign(p_away=probs[:, 0], p_draw=probs[:, 1], p_home=probs[:, 2], home_rate=home_rate, away_rate=away_rate)
+
+
 def build(key, domestic, matches, ratings, history, params, scores, now, generated):
     season, frame = choose_season(matches, key, now.tz_localize(None))
     if season is None:
@@ -320,14 +332,13 @@ def build(key, domestic, matches, ratings, history, params, scores, now, generat
         table = pd.concat([table, pd.DataFrame([{'team': t, 'played': 0, 'points': 0, 'goal_diff': 0, 'goals_for': 0}
                                                 for t in teams if t not in set(table['team'])])], ignore_index=True)
     projection = um.simulate_competition(frame, ratings, params, N_SIMULATIONS)
-    games = upcoming(frame, now)
-    if len(games):
-        rates = um.Rates(ratings, params, teams)
-        diff = [rates.strength[h] - rates.strength[a] for h, a in zip(games['home'], games['away'])]
-        neutral = [um.STAGES.get(int(r)) == 'final' for r in games['round']]
-        probs = um.outcome_probabilities(params, diff, neutral)
-        games = games.assign(p_away=probs[:, 0], p_draw=probs[:, 1], p_home=probs[:, 2])
+    rates = um.Rates(ratings, params, teams)
+    games = with_predictions(upcoming(frame, now), rates, params)
     folder = os.path.join('docs', COMPETITIONS[key]['folder'])
+    soon = with_predictions(upcoming(frame, now, HORIZON_DAYS), rates, params)
+    write_live_data(os.path.join(folder, 'api', 'live.json'),
+                    [live_match(g.kick, g.home, g.away, (g.p_away, g.p_draw, g.p_home), (g.home_rate, g.away_rate))
+                     for g in soon.itertuples()], now, generated)
     write(os.path.join(folder, 'index.html'), table_page(key, season, frame, table, projection, generated))
     write(os.path.join(folder, 'methodology.html'), method_page(key, scores, params))
     teams_json = []

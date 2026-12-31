@@ -6,7 +6,7 @@ import os
 import numpy as np
 import pandas as pd
 from dashboard import (build_page, page_shell, club_link, club_slug, _pct, _season_label, _format_date,
-                       _form_cell, track_record_section, LINE_COLOURS, SITE_URL)
+                       _form_cell, track_record_section, LINE_COLOURS, SITE_URL, LIVE_PAGE)
 from insights import PREDICTION_LOG_PATH
 from models import likely_score
 from leagues import LEAGUE
@@ -501,7 +501,7 @@ def write_site(projection, season, meta, docs_dir):
             os.remove(stale)
 
     _write(os.path.join(docs_dir, '404.html'), build_not_found_page())
-    pages = ['', 'matches.html', 'accuracy.html', 'methodology.html'] + [
+    pages = ['', 'matches.html', 'accuracy.html', 'methodology.html'] + ([] if LEAGUE['folder'] else [LIVE_PAGE]) + [
         os.path.relpath(path, docs_dir).replace(os.sep, '/') for path in written]
     _write(os.path.join(docs_dir, 'sitemap.xml'), build_sitemap(pages))
 
