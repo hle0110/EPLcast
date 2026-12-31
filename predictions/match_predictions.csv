@@ -148,3 +148,4 @@ predicted_on,season,kickoff_utc,home_team_name,away_team_name,p_home,p_draw,p_aw
 2026-12-29,2026,2027-01-06 19:30,Fulham,Tottenham Hotspur,0.3394,0.2887,0.372,,,
 2026-12-29,2026,2027-01-06 19:30,Ipswich Town,Coventry City,0.3799,0.2761,0.344,,,
 2026-12-29,2026,2027-01-06 20:15,Leeds United,Manchester City,0.2877,0.2841,0.4281,,,
+2026-12-31,2026,2027-01-07 20:00,Manchester United,Newcastle United,0.3895,0.2714,0.3391,,,

@@ -1,0 +1,365 @@
+{
+ "generated": "2026-12-31",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-02T11:30Z",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "home_win": 0.3765,
+   "draw": 0.3304,
+   "away_win": 0.2931,
+   "expected_goals": {
+    "home": 1.196,
+    "away": 1.052
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T14:00Z",
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "home_win": 0.3014,
+   "draw": 0.2992,
+   "away_win": 0.3993,
+   "expected_goals": {
+    "home": 1.288,
+    "away": 1.535
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T14:00Z",
+   "home": "Torino",
+   "away": "Venezia",
+   "home_win": 0.496,
+   "draw": 0.2919,
+   "away_win": 0.2122,
+   "expected_goals": {
+    "home": 1.631,
+    "away": 1.032
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T17:00Z",
+   "home": "Roma",
+   "away": "Frosinone",
+   "home_win": 0.7122,
+   "draw": 0.1824,
+   "away_win": 0.1054,
+   "expected_goals": {
+    "home": 3.058,
+    "away": 1.174
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T19:45Z",
+   "home": "Monza",
+   "away": "Milan",
+   "home_win": 0.1602,
+   "draw": 0.2486,
+   "away_win": 0.5912,
+   "expected_goals": {
+    "home": 0.988,
+    "away": 2.034
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T11:30Z",
+   "home": "Inter",
+   "away": "Sassuolo",
+   "home_win": 0.8243,
+   "draw": 0.124,
+   "away_win": 0.0518,
+   "expected_goals": {
+    "home": 3.454,
+    "away": 0.801
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T14:00Z",
+   "home": "Como",
+   "away": "Lecce",
+   "home_win": 0.6949,
+   "draw": 0.2112,
+   "away_win": 0.0939,
+   "expected_goals": {
+    "home": 2.027,
+    "away": 0.649
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T14:00Z",
+   "home": "Udinese",
+   "away": "Atalanta",
+   "home_win": 0.2238,
+   "draw": 0.2807,
+   "away_win": 0.4955,
+   "expected_goals": {
+    "home": 1.188,
+    "away": 1.826
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T17:00Z",
+   "home": "Parma",
+   "away": "Napoli",
+   "home_win": 0.1217,
+   "draw": 0.2453,
+   "away_win": 0.6331,
+   "expected_goals": {
+    "home": 0.766,
+    "away": 1.886
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T19:45Z",
+   "home": "Bologna",
+   "away": "Juventus",
+   "home_win": 0.306,
+   "draw": 0.3181,
+   "away_win": 0.3759,
+   "expected_goals": {
+    "home": 1.168,
+    "away": 1.303
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-05T17:30Z",
+   "home": "Genoa",
+   "away": "Monza",
+   "home_win": 0.4668,
+   "draw": 0.3128,
+   "away_win": 0.2204,
+   "expected_goals": {
+    "home": 1.457,
+    "away": 0.975
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-05T17:30Z",
+   "home": "Venezia",
+   "away": "Roma",
+   "home_win": 0.149,
+   "draw": 0.2308,
+   "away_win": 0.6202,
+   "expected_goals": {
+    "home": 1.042,
+    "away": 2.305
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-05T19:45Z",
+   "home": "Milan",
+   "away": "Fiorentina",
+   "home_win": 0.5649,
+   "draw": 0.2592,
+   "away_win": 0.1759,
+   "expected_goals": {
+    "home": 1.965,
+    "away": 1.036
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-06T11:30Z",
+   "home": "Juventus",
+   "away": "Torino",
+   "home_win": 0.6671,
+   "draw": 0.2242,
+   "away_win": 0.1087,
+   "expected_goals": {
+    "home": 1.945,
+    "away": 0.709
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-06T14:00Z",
+   "home": "Frosinone",
+   "away": "Bologna",
+   "home_win": 0.2842,
+   "draw": 0.2717,
+   "away_win": 0.4441,
+   "expected_goals": {
+    "home": 1.542,
+    "away": 1.981
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-06T14:00Z",
+   "home": "Lecce",
+   "away": "Parma",
+   "home_win": 0.4455,
+   "draw": 0.3135,
+   "away_win": 0.241,
+   "expected_goals": {
+    "home": 1.395,
+    "away": 0.98
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-06T17:00Z",
+   "home": "Atalanta",
+   "away": "Como",
+   "home_win": 0.3655,
+   "draw": 0.2977,
+   "away_win": 0.3368,
+   "expected_goals": {
+    "home": 1.466,
+    "away": 1.402
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-06T19:45Z",
+   "home": "Lazio",
+   "away": "Inter",
+   "home_win": 0.2618,
+   "draw": 0.28,
+   "away_win": 0.4583,
+   "expected_goals": {
+    "home": 1.385,
+    "away": 1.862
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-07T17:30Z",
+   "home": "Sassuolo",
+   "away": "Udinese",
+   "home_win": 0.372,
+   "draw": 0.3081,
+   "away_win": 0.3199,
+   "expected_goals": {
+    "home": 1.411,
+    "away": 1.28
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-07T19:45Z",
+   "home": "Napoli",
+   "away": "Cagliari",
+   "home_win": 0.6988,
+   "draw": 0.2061,
+   "away_win": 0.0952,
+   "expected_goals": {
+    "home": 2.137,
+    "away": 0.716
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:00Z",
+   "home": "Monza",
+   "away": "Frosinone",
+   "home_win": 0.3423,
+   "draw": 0.2835,
+   "away_win": 0.3742,
+   "expected_goals": {
+    "home": 1.667,
+    "away": 1.812
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T17:00Z",
+   "home": "Roma",
+   "away": "Milan",
+   "home_win": 0.4711,
+   "draw": 0.2774,
+   "away_win": 0.2515,
+   "expected_goals": {
+    "home": 1.813,
+    "away": 1.318
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T19:45Z",
+   "home": "Bologna",
+   "away": "Genoa",
+   "home_win": 0.5953,
+   "draw": 0.2624,
+   "away_win": 0.1424,
+   "expected_goals": {
+    "home": 1.739,
+    "away": 0.783
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T11:30Z",
+   "home": "Como",
+   "away": "Lazio",
+   "home_win": 0.4605,
+   "draw": 0.2986,
+   "away_win": 0.2409,
+   "expected_goals": {
+    "home": 1.529,
+    "away": 1.081
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T14:00Z",
+   "home": "Fiorentina",
+   "away": "Lecce",
+   "home_win": 0.5479,
+   "draw": 0.2705,
+   "away_win": 0.1817,
+   "expected_goals": {
+    "home": 1.706,
+    "away": 0.922
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T14:00Z",
+   "home": "Parma",
+   "away": "Venezia",
+   "home_win": 0.3553,
+   "draw": 0.3226,
+   "away_win": 0.3221,
+   "expected_goals": {
+    "home": 1.295,
+    "away": 1.238
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T17:00Z",
+   "home": "Torino",
+   "away": "Atalanta",
+   "home_win": 0.2557,
+   "draw": 0.2933,
+   "away_win": 0.451,
+   "expected_goals": {
+    "home": 1.219,
+    "away": 1.658
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T19:45Z",
+   "home": "Inter",
+   "away": "Juventus",
+   "home_win": 0.5335,
+   "draw": 0.2641,
+   "away_win": 0.2024,
+   "expected_goals": {
+    "home": 1.948,
+    "away": 1.158
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-11T17:30Z",
+   "home": "Cagliari",
+   "away": "Sassuolo",
+   "home_win": 0.401,
+   "draw": 0.3071,
+   "away_win": 0.2919,
+   "expected_goals": {
+    "home": 1.425,
+    "away": 1.212
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-11T19:45Z",
+   "home": "Udinese",
+   "away": "Napoli",
+   "home_win": 0.1762,
+   "draw": 0.2747,
+   "away_win": 0.549,
+   "expected_goals": {
+    "home": 0.94,
+    "away": 1.732
+   }
+  }
+ ]
+}

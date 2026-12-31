@@ -1,0 +1,113 @@
+{
+ "generated": "2026-12-31",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-02T16:00Z",
+   "home": "Brest",
+   "away": "Marseille",
+   "home_win": 0.3883,
+   "draw": 0.2548,
+   "away_win": 0.3569,
+   "expected_goals": {
+    "home": 1.598,
+    "away": 1.552
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T20:00Z",
+   "home": "Lorient",
+   "away": "Auxerre",
+   "home_win": 0.5452,
+   "draw": 0.2523,
+   "away_win": 0.2025,
+   "expected_goals": {
+    "home": 1.608,
+    "away": 0.935
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T20:00Z",
+   "home": "Monaco",
+   "away": "Nice",
+   "home_win": 0.5319,
+   "draw": 0.2408,
+   "away_win": 0.2273,
+   "expected_goals": {
+    "home": 1.855,
+    "away": 1.183
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T20:00Z",
+   "home": "Toulouse",
+   "away": "Angers",
+   "home_win": 0.6726,
+   "draw": 0.2057,
+   "away_win": 0.1217,
+   "expected_goals": {
+    "home": 1.884,
+    "away": 0.723
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T20:00Z",
+   "home": "Troyes",
+   "away": "Rennes",
+   "home_win": 0.2054,
+   "draw": 0.221,
+   "away_win": 0.5736,
+   "expected_goals": {
+    "home": 1.185,
+    "away": 2.085
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T14:00Z",
+   "home": "Le Mans",
+   "away": "Lyon",
+   "home_win": 0.2008,
+   "draw": 0.2402,
+   "away_win": 0.559,
+   "expected_goals": {
+    "home": 1.005,
+    "away": 1.77
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T16:15Z",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "home_win": 0.484,
+   "draw": 0.2612,
+   "away_win": 0.2549,
+   "expected_goals": {
+    "home": 1.551,
+    "away": 1.087
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T16:15Z",
+   "home": "Paris FC",
+   "away": "Le Havre",
+   "home_win": 0.6726,
+   "draw": 0.1983,
+   "away_win": 0.1291,
+   "expected_goals": {
+    "home": 2.088,
+    "away": 0.846
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T19:45Z",
+   "home": "Lens",
+   "away": "Paris Saint-Germain",
+   "home_win": 0.2393,
+   "draw": 0.2341,
+   "away_win": 0.5266,
+   "expected_goals": {
+    "home": 1.321,
+    "away": 2.022
+   }
+  }
+ ]
+}

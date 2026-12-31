@@ -1,0 +1,221 @@
+{
+ "generated": "2026-12-31",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-08T19:30Z",
+   "home": "Borussia Dortmund",
+   "away": "Mainz",
+   "home_win": 0.5986,
+   "draw": 0.2385,
+   "away_win": 0.1629,
+   "expected_goals": {
+    "home": 2.127,
+    "away": 1.056
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:30Z",
+   "home": "Eintracht Frankfurt",
+   "away": "Schalke 04",
+   "home_win": 0.6816,
+   "draw": 0.2046,
+   "away_win": 0.1139,
+   "expected_goals": {
+    "home": 2.392,
+    "away": 0.922
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:30Z",
+   "home": "Hoffenheim",
+   "away": "Elversberg",
+   "home_win": 0.5769,
+   "draw": 0.2405,
+   "away_win": 0.1826,
+   "expected_goals": {
+    "home": 2.197,
+    "away": 1.217
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:30Z",
+   "home": "K\u00f6ln",
+   "away": "Freiburg",
+   "home_win": 0.3363,
+   "draw": 0.2853,
+   "away_win": 0.3784,
+   "expected_goals": {
+    "home": 1.376,
+    "away": 1.497
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:30Z",
+   "home": "Paderborn",
+   "away": "RB Leipzig",
+   "home_win": 0.165,
+   "draw": 0.2117,
+   "away_win": 0.6233,
+   "expected_goals": {
+    "home": 1.314,
+    "away": 2.702
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T14:30Z",
+   "home": "Stuttgart",
+   "away": "Augsburg",
+   "home_win": 0.4851,
+   "draw": 0.2562,
+   "away_win": 0.2588,
+   "expected_goals": {
+    "home": 2.075,
+    "away": 1.516
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T17:30Z",
+   "home": "Borussia M\u00f6nchengladbach",
+   "away": "Bayern Munich",
+   "home_win": 0.078,
+   "draw": 0.1483,
+   "away_win": 0.7737,
+   "expected_goals": {
+    "home": 1.002,
+    "away": 3.351
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T14:30Z",
+   "home": "Werder Bremen",
+   "away": "Union Berlin",
+   "home_win": 0.5845,
+   "draw": 0.2461,
+   "away_win": 0.1694,
+   "expected_goals": {
+    "home": 1.95,
+    "away": 0.996
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T16:30Z",
+   "home": "Hamburg",
+   "away": "Bayer Leverkusen",
+   "home_win": 0.1632,
+   "draw": 0.2336,
+   "away_win": 0.6033,
+   "expected_goals": {
+    "home": 1.107,
+    "away": 2.238
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-12T17:30Z",
+   "home": "RB Leipzig",
+   "away": "Stuttgart",
+   "home_win": 0.5325,
+   "draw": 0.2363,
+   "away_win": 0.2312,
+   "expected_goals": {
+    "home": 2.483,
+    "away": 1.618
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-12T19:30Z",
+   "home": "Augsburg",
+   "away": "Borussia M\u00f6nchengladbach",
+   "home_win": 0.5569,
+   "draw": 0.2399,
+   "away_win": 0.2032,
+   "expected_goals": {
+    "home": 2.286,
+    "away": 1.332
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-12T19:30Z",
+   "home": "K\u00f6ln",
+   "away": "Borussia Dortmund",
+   "home_win": 0.268,
+   "draw": 0.2726,
+   "away_win": 0.4594,
+   "expected_goals": {
+    "home": 1.264,
+    "away": 1.716
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-12T19:30Z",
+   "home": "Mainz",
+   "away": "Hoffenheim",
+   "home_win": 0.346,
+   "draw": 0.2785,
+   "away_win": 0.3754,
+   "expected_goals": {
+    "home": 1.605,
+    "away": 1.68
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-13T17:30Z",
+   "home": "Elversberg",
+   "away": "Eintracht Frankfurt",
+   "home_win": 0.3245,
+   "draw": 0.2688,
+   "away_win": 0.4067,
+   "expected_goals": {
+    "home": 1.545,
+    "away": 1.739
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-13T19:30Z",
+   "home": "Bayern Munich",
+   "away": "Bayer Leverkusen",
+   "home_win": 0.5928,
+   "draw": 0.2224,
+   "away_win": 0.1848,
+   "expected_goals": {
+    "home": 2.521,
+    "away": 1.401
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-13T19:30Z",
+   "home": "Freiburg",
+   "away": "Hamburg",
+   "home_win": 0.5839,
+   "draw": 0.2467,
+   "away_win": 0.1694,
+   "expected_goals": {
+    "home": 1.967,
+    "away": 0.998
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-13T19:30Z",
+   "home": "Union Berlin",
+   "away": "Paderborn",
+   "home_win": 0.3841,
+   "draw": 0.2992,
+   "away_win": 0.3166,
+   "expected_goals": {
+    "home": 1.491,
+    "away": 1.377
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-14T19:30Z",
+   "home": "Schalke 04",
+   "away": "Werder Bremen",
+   "home_win": 0.2409,
+   "draw": 0.2763,
+   "away_win": 0.4828,
+   "expected_goals": {
+    "home": 1.171,
+    "away": 1.737
+   }
+  }
+ ]
+}

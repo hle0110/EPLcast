@@ -1,0 +1,221 @@
+{
+ "generated": "31 Dec 2026, 05:53 UTC",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-19T17:45Z",
+   "home": "Bod\u00f8/Glimt",
+   "away": "Atleti",
+   "home_win": 0.2947,
+   "draw": 0.2446,
+   "away_win": 0.4608,
+   "expected_goals": {
+    "home": 1.248,
+    "away": 1.62
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T17:45Z",
+   "home": "Galatasaray",
+   "away": "Feyenoord",
+   "home_win": 0.767,
+   "draw": 0.1457,
+   "away_win": 0.0873,
+   "expected_goals": {
+    "home": 2.612,
+    "away": 0.774
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "AEK Athens",
+   "away": "Roma",
+   "home_win": 0.2808,
+   "draw": 0.2422,
+   "away_win": 0.477,
+   "expected_goals": {
+    "home": 1.218,
+    "away": 1.659
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Aston Villa",
+   "away": "B. Dortmund",
+   "home_win": 0.4534,
+   "draw": 0.2455,
+   "away_win": 0.3011,
+   "expected_goals": {
+    "home": 1.602,
+    "away": 1.261
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Inter",
+   "away": "Liverpool",
+   "home_win": 0.5066,
+   "draw": 0.2369,
+   "away_win": 0.2565,
+   "expected_goals": {
+    "home": 1.733,
+    "away": 1.166
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Lille",
+   "away": "S. Bratislava",
+   "home_win": 0.8491,
+   "draw": 0.1019,
+   "away_win": 0.049,
+   "expected_goals": {
+    "home": 3.089,
+    "away": 0.654
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Porto",
+   "away": "Slavia Praha",
+   "home_win": 0.7821,
+   "draw": 0.1382,
+   "away_win": 0.0797,
+   "expected_goals": {
+    "home": 2.687,
+    "away": 0.752
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Real Madrid",
+   "away": "LASK",
+   "home_win": 0.9361,
+   "draw": 0.0474,
+   "away_win": 0.0165,
+   "expected_goals": {
+    "home": 4.006,
+    "away": 0.505
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-19T20:00Z",
+   "home": "Stuttgart",
+   "away": "Club Brugge",
+   "home_win": 0.3122,
+   "draw": 0.247,
+   "away_win": 0.4408,
+   "expected_goals": {
+    "home": 1.285,
+    "away": 1.572
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T17:45Z",
+   "home": "Fenerbah\u00e7e",
+   "away": "Villarreal",
+   "home_win": 0.4574,
+   "draw": 0.245,
+   "away_win": 0.2976,
+   "expected_goals": {
+    "home": 1.612,
+    "away": 1.254
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T17:45Z",
+   "home": "Sabah",
+   "away": "Napoli",
+   "home_win": 0.1706,
+   "draw": 0.2051,
+   "away_win": 0.6243,
+   "expected_goals": {
+    "home": 0.979,
+    "away": 2.065
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Como",
+   "away": "Paris",
+   "home_win": 0.1993,
+   "draw": 0.2183,
+   "away_win": 0.5824,
+   "expected_goals": {
+    "home": 1.043,
+    "away": 1.939
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Leipzig",
+   "away": "Shakhtar",
+   "home_win": 0.6211,
+   "draw": 0.2062,
+   "away_win": 0.1728,
+   "expected_goals": {
+    "home": 2.055,
+    "away": 0.984
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Lens",
+   "away": "Man City",
+   "home_win": 0.2414,
+   "draw": 0.2329,
+   "away_win": 0.5256,
+   "expected_goals": {
+    "home": 1.134,
+    "away": 1.783
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Man Utd",
+   "away": "Bayern M\u00fcnchen",
+   "home_win": 0.2252,
+   "draw": 0.2279,
+   "away_win": 0.5469,
+   "expected_goals": {
+    "home": 1.099,
+    "away": 1.839
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Real Betis",
+   "away": "Arsenal",
+   "home_win": 0.2438,
+   "draw": 0.2336,
+   "away_win": 0.5226,
+   "expected_goals": {
+    "home": 1.139,
+    "away": 1.775
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Sporting CP",
+   "away": "Barcelona",
+   "home_win": 0.2296,
+   "draw": 0.2293,
+   "away_win": 0.541,
+   "expected_goals": {
+    "home": 1.108,
+    "away": 1.824
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-20T20:00Z",
+   "home": "Viking",
+   "away": "PSV",
+   "home_win": 0.3538,
+   "draw": 0.2502,
+   "away_win": 0.396,
+   "expected_goals": {
+    "home": 1.376,
+    "away": 1.469
+   }
+  }
+ ]
+}

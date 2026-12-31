@@ -1,0 +1,221 @@
+{
+ "generated": "31 Dec 2026, 05:53 UTC",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Ararat-Armenia",
+   "away": "Celje",
+   "home_win": 0.2814,
+   "draw": 0.2423,
+   "away_win": 0.4763,
+   "expected_goals": {
+    "home": 1.219,
+    "away": 1.658
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Besiktas",
+   "away": "Union SG",
+   "home_win": 0.2507,
+   "draw": 0.2355,
+   "away_win": 0.5138,
+   "expected_goals": {
+    "home": 1.154,
+    "away": 1.752
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Ferencv\u00e1ros",
+   "away": "Juventus",
+   "home_win": 0.2516,
+   "draw": 0.2357,
+   "away_win": 0.5127,
+   "expected_goals": {
+    "home": 1.156,
+    "away": 1.749
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Jagiellonia",
+   "away": "Lyon",
+   "home_win": 0.2424,
+   "draw": 0.2332,
+   "away_win": 0.5244,
+   "expected_goals": {
+    "home": 1.136,
+    "away": 1.779
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Lillestr\u00f8m",
+   "away": "Bournemouth",
+   "home_win": 0.1083,
+   "draw": 0.1643,
+   "away_win": 0.7274,
+   "expected_goals": {
+    "home": 0.83,
+    "away": 2.435
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "N.E.C.",
+   "away": "Benfica",
+   "home_win": 0.1981,
+   "draw": 0.2178,
+   "away_win": 0.5841,
+   "expected_goals": {
+    "home": 1.04,
+    "away": 1.944
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Olympiacos",
+   "away": "Hoffenheim",
+   "home_win": 0.4725,
+   "draw": 0.2429,
+   "away_win": 0.2846,
+   "expected_goals": {
+    "home": 1.648,
+    "away": 1.226
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Real Sociedad",
+   "away": "Viktoria Plzen",
+   "home_win": 0.5127,
+   "draw": 0.2357,
+   "away_win": 0.2516,
+   "expected_goals": {
+    "home": 1.749,
+    "away": 1.156
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T17:45Z",
+   "home": "Sturm Graz",
+   "away": "OFI Crete",
+   "home_win": 0.5329,
+   "draw": 0.2313,
+   "away_win": 0.2358,
+   "expected_goals": {
+    "home": 1.802,
+    "away": 1.122
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "AZ Alkmaar",
+   "away": "GNK Dinamo",
+   "home_win": 0.5082,
+   "draw": 0.2366,
+   "away_win": 0.2552,
+   "expected_goals": {
+    "home": 1.737,
+    "away": 1.163
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Anderlecht",
+   "away": "Sunderland",
+   "home_win": 0.407,
+   "draw": 0.2497,
+   "away_win": 0.3433,
+   "expected_goals": {
+    "home": 1.494,
+    "away": 1.353
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Celtic",
+   "away": "Marseille",
+   "home_win": 0.3647,
+   "draw": 0.2505,
+   "away_win": 0.3848,
+   "expected_goals": {
+    "home": 1.4,
+    "away": 1.444
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Crystal Palace",
+   "away": "Sparta Praha",
+   "home_win": 0.6663,
+   "draw": 0.1898,
+   "away_win": 0.1439,
+   "expected_goals": {
+    "home": 2.204,
+    "away": 0.917
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "H. Beer-Sheva",
+   "away": "Celta",
+   "home_win": 0.2166,
+   "draw": 0.225,
+   "away_win": 0.5584,
+   "expected_goals": {
+    "home": 1.08,
+    "away": 1.871
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Lech Poznan",
+   "away": "Torreense",
+   "home_win": 0.6616,
+   "draw": 0.1917,
+   "away_win": 0.1468,
+   "expected_goals": {
+    "home": 2.187,
+    "away": 0.924
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Leverkusen",
+   "away": "Salzburg",
+   "home_win": 0.8122,
+   "draw": 0.1225,
+   "away_win": 0.0653,
+   "expected_goals": {
+    "home": 2.85,
+    "away": 0.709
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Levski Sofia",
+   "away": "Milan",
+   "home_win": 0.1609,
+   "draw": 0.1999,
+   "away_win": 0.6392,
+   "expected_goals": {
+    "home": 0.957,
+    "away": 2.113
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-21T20:00Z",
+   "home": "Rennes",
+   "away": "Omonia",
+   "home_win": 0.7534,
+   "draw": 0.1523,
+   "away_win": 0.0943,
+   "expected_goals": {
+    "home": 2.548,
+    "away": 0.793
+   }
+  }
+ ]
+}

@@ -1,0 +1,245 @@
+{
+ "generated": "2026-12-31",
+ "matches": [
+  {
+   "kickoff_utc": "2027-01-02T13:00Z",
+   "home": "Rayo Vallecano",
+   "away": "Atl\u00e9tico Madrid",
+   "home_win": 0.2549,
+   "draw": 0.2686,
+   "away_win": 0.4766,
+   "expected_goals": {
+    "home": 1.145,
+    "away": 1.607
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T15:15Z",
+   "home": "Levante",
+   "away": "Valencia",
+   "home_win": 0.3731,
+   "draw": 0.2809,
+   "away_win": 0.346,
+   "expected_goals": {
+    "home": 1.299,
+    "away": 1.244
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T17:30Z",
+   "home": "Real Sociedad",
+   "away": "Osasuna",
+   "home_win": 0.4606,
+   "draw": 0.2736,
+   "away_win": 0.2658,
+   "expected_goals": {
+    "home": 1.528,
+    "away": 1.117
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-02T20:00Z",
+   "home": "Espanyol",
+   "away": "Barcelona",
+   "home_win": 0.0839,
+   "draw": 0.1508,
+   "away_win": 0.7653,
+   "expected_goals": {
+    "home": 0.899,
+    "away": 2.984
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T13:00Z",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "home_win": 0.5554,
+   "draw": 0.2416,
+   "away_win": 0.203,
+   "expected_goals": {
+    "home": 1.845,
+    "away": 1.072
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T15:15Z",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "home_win": 0.8426,
+   "draw": 0.114,
+   "away_win": 0.0434,
+   "expected_goals": {
+    "home": 2.742,
+    "away": 0.534
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T17:30Z",
+   "home": "M\u00e1laga",
+   "away": "Elche",
+   "home_win": 0.2486,
+   "draw": 0.2576,
+   "away_win": 0.4939,
+   "expected_goals": {
+    "home": 1.169,
+    "away": 1.688
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T17:30Z",
+   "home": "Racing Santander",
+   "away": "Athletic Club",
+   "home_win": 0.1971,
+   "draw": 0.23,
+   "away_win": 0.5729,
+   "expected_goals": {
+    "home": 1.179,
+    "away": 2.125
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-03T20:00Z",
+   "home": "Celta Vigo",
+   "away": "Deportivo La Coru\u00f1a",
+   "home_win": 0.5721,
+   "draw": 0.2505,
+   "away_win": 0.1774,
+   "expected_goals": {
+    "home": 1.696,
+    "away": 0.907
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-04T20:00Z",
+   "home": "Real Betis",
+   "away": "Alav\u00e9s",
+   "home_win": 0.4822,
+   "draw": 0.2642,
+   "away_win": 0.2536,
+   "expected_goals": {
+    "home": 1.629,
+    "away": 1.145
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-08T20:00Z",
+   "home": "Elche",
+   "away": "Getafe",
+   "home_win": 0.4361,
+   "draw": 0.3009,
+   "away_win": 0.263,
+   "expected_goals": {
+    "home": 1.159,
+    "away": 0.874
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T13:00Z",
+   "home": "Atl\u00e9tico Madrid",
+   "away": "Racing Santander",
+   "home_win": 0.7806,
+   "draw": 0.1429,
+   "away_win": 0.0766,
+   "expected_goals": {
+    "home": 3.01,
+    "away": 0.891
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T15:15Z",
+   "home": "Deportivo La Coru\u00f1a",
+   "away": "Rayo Vallecano",
+   "home_win": 0.2726,
+   "draw": 0.2738,
+   "away_win": 0.4536,
+   "expected_goals": {
+    "home": 1.106,
+    "away": 1.467
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T17:30Z",
+   "home": "Valencia",
+   "away": "M\u00e1laga",
+   "home_win": 0.6583,
+   "draw": 0.215,
+   "away_win": 0.1268,
+   "expected_goals": {
+    "home": 1.979,
+    "away": 0.811
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-09T20:00Z",
+   "home": "Real Madrid",
+   "away": "Levante",
+   "home_win": 0.8463,
+   "draw": 0.1042,
+   "away_win": 0.0495,
+   "expected_goals": {
+    "home": 3.435,
+    "away": 0.772
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T13:00Z",
+   "home": "Alav\u00e9s",
+   "away": "Real Sociedad",
+   "home_win": 0.4765,
+   "draw": 0.2686,
+   "away_win": 0.2549,
+   "expected_goals": {
+    "home": 1.554,
+    "away": 1.082
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T15:15Z",
+   "home": "Espanyol",
+   "away": "Real Betis",
+   "home_win": 0.3122,
+   "draw": 0.2778,
+   "away_win": 0.41,
+   "expected_goals": {
+    "home": 1.208,
+    "away": 1.416
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T17:30Z",
+   "home": "Athletic Club",
+   "away": "Villarreal",
+   "home_win": 0.4038,
+   "draw": 0.2704,
+   "away_win": 0.3258,
+   "expected_goals": {
+    "home": 1.45,
+    "away": 1.288
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-10T20:00Z",
+   "home": "Osasuna",
+   "away": "Barcelona",
+   "home_win": 0.0729,
+   "draw": 0.138,
+   "away_win": 0.7891,
+   "expected_goals": {
+    "home": 0.89,
+    "away": 3.165
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-11T20:00Z",
+   "home": "Sevilla",
+   "away": "Celta Vigo",
+   "home_win": 0.4955,
+   "draw": 0.2631,
+   "away_win": 0.2414,
+   "expected_goals": {
+    "home": 1.575,
+    "away": 1.05
+   }
+  }
+ ]
+}
