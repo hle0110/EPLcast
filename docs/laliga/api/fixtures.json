@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-02T13:00Z",
@@ -8,338 +8,378 @@
    "away": "Atl\u00e9tico Madrid",
    "home_win": 0.2549,
    "draw": 0.2686,
-   "away_win": 0.4766,
+   "away_win": 0.4765,
    "stakes": {
     "Rayo Vallecano": {
-     "metric": "RelegationProb",
-     "label": "be relegated",
-     "overall": 0.0148,
-     "home_win": 0.0032,
-     "draw": 0.0096,
-     "away_win": 0.0239,
-     "swing": 0.0207
+     "metric": "Top4Prob",
+     "label": "finish top four",
+     "overall": 0.006,
+     "home_win": 0.0151,
+     "draw": 0.0044,
+     "away_win": 0.0021,
+     "swing": 0.013
     },
     "Atl\u00e9tico Madrid": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.9648,
-     "home_win": 0.9374,
-     "draw": 0.963,
-     "away_win": 0.9803,
-     "swing": 0.043
+     "overall": 0.9656,
+     "home_win": 0.9381,
+     "draw": 0.9659,
+     "away_win": 0.9799,
+     "swing": 0.0418
     }
    },
    "expected_goals": {
     "home": 1.1447,
-    "away": 1.6071
+    "away": 1.607
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.5617,
+    "draw": 0.2387,
+    "home_win": 0.1996
+   }
   },
   {
    "kickoff_utc": "2027-01-02T15:15Z",
    "round": 18,
    "home": "Levante",
    "away": "Valencia",
-   "home_win": 0.3731,
-   "draw": 0.2809,
-   "away_win": 0.346,
+   "home_win": 0.373,
+   "draw": 0.2807,
+   "away_win": 0.3463,
    "stakes": {
     "Levante": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.4046,
-     "home_win": 0.2891,
-     "draw": 0.436,
-     "away_win": 0.5083,
-     "swing": 0.2192
+     "overall": 0.4102,
+     "home_win": 0.2889,
+     "draw": 0.4342,
+     "away_win": 0.5263,
+     "swing": 0.2375
     },
     "Valencia": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0894,
-     "home_win": 0.139,
-     "draw": 0.0856,
-     "away_win": 0.0367,
-     "swing": 0.1023
+     "overall": 0.0896,
+     "home_win": 0.136,
+     "draw": 0.0884,
+     "away_win": 0.0385,
+     "swing": 0.0975
     }
    },
    "expected_goals": {
-    "home": 1.2989,
-    "away": 1.2443
+    "home": 1.2988,
+    "away": 1.2449
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.3488,
+    "draw": 0.2861,
+    "home_win": 0.3651
+   }
   },
   {
    "kickoff_utc": "2027-01-02T17:30Z",
    "round": 18,
    "home": "Real Sociedad",
    "away": "Osasuna",
-   "home_win": 0.4606,
-   "draw": 0.2736,
+   "home_win": 0.4607,
+   "draw": 0.2735,
    "away_win": 0.2658,
    "stakes": {
     "Real Sociedad": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0312,
-     "home_win": 0.0455,
-     "draw": 0.0195,
-     "away_win": 0.0174,
-     "swing": 0.0281
+     "overall": 0.0284,
+     "home_win": 0.0434,
+     "draw": 0.0151,
+     "away_win": 0.0151,
+     "swing": 0.0283
     },
     "Osasuna": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1256,
+     "overall": 0.128,
      "home_win": 0.1701,
-     "draw": 0.1074,
-     "away_win": 0.0626,
-     "swing": 0.1075
+     "draw": 0.1139,
+     "away_win": 0.065,
+     "swing": 0.1052
     }
    },
    "expected_goals": {
-    "home": 1.5285,
-    "away": 1.1166
+    "home": 1.5283,
+    "away": 1.1164
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.1929,
+    "draw": 0.2274,
+    "home_win": 0.5797
+   }
   },
   {
    "kickoff_utc": "2027-01-02T20:00Z",
    "round": 18,
    "home": "Espanyol",
    "away": "Barcelona",
-   "home_win": 0.0839,
-   "draw": 0.1508,
-   "away_win": 0.7653,
+   "home_win": 0.0835,
+   "draw": 0.1505,
+   "away_win": 0.766,
    "stakes": {
     "Espanyol": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.0476,
-     "home_win": 0.0071,
-     "draw": 0.0298,
-     "away_win": 0.0557,
-     "swing": 0.0486
+     "overall": 0.0466,
+     "home_win": 0.0214,
+     "draw": 0.0324,
+     "away_win": 0.0523,
+     "swing": 0.0309
     },
     "Barcelona": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.887,
-     "home_win": 0.7778,
-     "draw": 0.8512,
-     "away_win": 0.9064,
-     "swing": 0.1286
+     "overall": 0.8936,
+     "home_win": 0.8029,
+     "draw": 0.8536,
+     "away_win": 0.9117,
+     "swing": 0.1089
     }
    },
    "expected_goals": {
-    "home": 0.8985,
-    "away": 2.9838
+    "home": 0.8981,
+    "away": 2.9899
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.8077,
+    "draw": 0.1181,
+    "home_win": 0.0742
+   }
   },
   {
    "kickoff_utc": "2027-01-03T13:00Z",
    "round": 18,
    "home": "Villarreal",
    "away": "Sevilla",
-   "home_win": 0.5554,
-   "draw": 0.2416,
-   "away_win": 0.203,
+   "home_win": 0.5551,
+   "draw": 0.2417,
+   "away_win": 0.2031,
    "stakes": {
     "Villarreal": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.3028,
-     "home_win": 0.364,
-     "draw": 0.2681,
-     "away_win": 0.1736,
-     "swing": 0.1904
+     "overall": 0.3098,
+     "home_win": 0.3733,
+     "draw": 0.2639,
+     "away_win": 0.1875,
+     "swing": 0.1858
     },
     "Sevilla": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1248,
-     "home_win": 0.0817,
-     "draw": 0.1353,
-     "away_win": 0.2321,
-     "swing": 0.1504
+     "overall": 0.1142,
+     "home_win": 0.076,
+     "draw": 0.1185,
+     "away_win": 0.2153,
+     "swing": 0.1393
     }
    },
    "expected_goals": {
-    "home": 1.8447,
-    "away": 1.0724
+    "home": 1.8446,
+    "away": 1.0731
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.2583,
+    "draw": 0.2481,
+    "home_win": 0.4936
+   }
   },
   {
    "kickoff_utc": "2027-01-03T15:15Z",
    "round": 18,
    "home": "Real Madrid",
    "away": "Getafe",
-   "home_win": 0.8426,
+   "home_win": 0.8427,
    "draw": 0.114,
-   "away_win": 0.0434,
+   "away_win": 0.0433,
    "stakes": {
     "Real Madrid": {
      "metric": "TitleProb",
      "label": "win the title",
-     "overall": 0.112,
-     "home_win": 0.1237,
-     "draw": 0.053,
+     "overall": 0.106,
+     "home_win": 0.1137,
+     "draw": 0.0736,
      "away_win": 0.0482,
-     "swing": 0.0755
+     "swing": 0.0654
     },
     "Getafe": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.4456,
-     "home_win": 0.4688,
-     "draw": 0.3487,
-     "away_win": 0.2675,
-     "swing": 0.2013
+     "overall": 0.4322,
+     "home_win": 0.453,
+     "draw": 0.3647,
+     "away_win": 0.2237,
+     "swing": 0.2293
     }
    },
    "expected_goals": {
-    "home": 2.7424,
-    "away": 0.5338
+    "home": 2.7434,
+    "away": 0.534
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.046,
+    "draw": 0.0836,
+    "home_win": 0.8704
+   }
   },
   {
    "kickoff_utc": "2027-01-03T17:30Z",
    "round": 18,
    "home": "M\u00e1laga",
    "away": "Elche",
-   "home_win": 0.2486,
-   "draw": 0.2576,
-   "away_win": 0.4939,
+   "home_win": 0.2484,
+   "draw": 0.2573,
+   "away_win": 0.4943,
    "stakes": {
     "M\u00e1laga": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.9878,
-     "home_win": 0.9745,
-     "draw": 0.9899,
-     "away_win": 0.9932,
-     "swing": 0.0187
+     "overall": 0.9922,
+     "home_win": 0.981,
+     "draw": 0.9923,
+     "away_win": 0.9976,
+     "swing": 0.0166
     },
     "Elche": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.3066,
-     "home_win": 0.4395,
-     "draw": 0.3289,
-     "away_win": 0.2302,
-     "swing": 0.2093
+     "overall": 0.2998,
+     "home_win": 0.4175,
+     "draw": 0.3305,
+     "away_win": 0.2266,
+     "swing": 0.1909
     }
    },
    "expected_goals": {
-    "home": 1.1688,
-    "away": 1.6875
+    "home": 1.1681,
+    "away": 1.6887
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.3542,
+    "draw": 0.2687,
+    "home_win": 0.3771
+   }
   },
   {
    "kickoff_utc": "2027-01-03T17:30Z",
    "round": 18,
    "home": "Racing Santander",
    "away": "Athletic Club",
-   "home_win": 0.1971,
-   "draw": 0.23,
-   "away_win": 0.5729,
+   "home_win": 0.1962,
+   "draw": 0.2294,
+   "away_win": 0.5744,
    "stakes": {
     "Racing Santander": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1794,
-     "home_win": 0.092,
-     "draw": 0.1517,
-     "away_win": 0.2205,
-     "swing": 0.1285
+     "overall": 0.1784,
+     "home_win": 0.0676,
+     "draw": 0.1752,
+     "away_win": 0.2173,
+     "swing": 0.1497
     },
     "Athletic Club": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.1878,
-     "home_win": 0.1237,
-     "draw": 0.1345,
-     "away_win": 0.2313,
-     "swing": 0.1076
+     "overall": 0.1838,
+     "home_win": 0.1199,
+     "draw": 0.1431,
+     "away_win": 0.2219,
+     "swing": 0.102
     }
    },
    "expected_goals": {
-    "home": 1.1789,
-    "away": 2.1248
+    "home": 1.1774,
+    "away": 2.1322
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.5553,
+    "draw": 0.2229,
+    "home_win": 0.2218
+   }
   },
   {
    "kickoff_utc": "2027-01-03T20:00Z",
    "round": 18,
    "home": "Celta Vigo",
    "away": "Deportivo La Coru\u00f1a",
-   "home_win": 0.5721,
-   "draw": 0.2505,
-   "away_win": 0.1774,
+   "home_win": 0.5723,
+   "draw": 0.2504,
+   "away_win": 0.1773,
    "stakes": {
     "Celta Vigo": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.1546,
-     "home_win": 0.1053,
-     "draw": 0.1852,
-     "away_win": 0.2662,
-     "swing": 0.161
+     "overall": 0.1568,
+     "home_win": 0.1088,
+     "draw": 0.1956,
+     "away_win": 0.2535,
+     "swing": 0.1447
     },
     "Deportivo La Coru\u00f1a": {
      "metric": "RelegationProb",
      "label": "be relegated",
-     "overall": 0.24,
-     "home_win": 0.287,
-     "draw": 0.2162,
-     "away_win": 0.1266,
-     "swing": 0.1604
+     "overall": 0.2476,
+     "home_win": 0.3004,
+     "draw": 0.2192,
+     "away_win": 0.1224,
+     "swing": 0.1779
     }
    },
    "expected_goals": {
-    "home": 1.6962,
-    "away": 0.9071
+    "home": 1.6965,
+    "away": 0.9064
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.2361,
+    "draw": 0.2718,
+    "home_win": 0.4921
+   }
   },
   {
    "kickoff_utc": "2027-01-04T20:00Z",
    "round": 18,
    "home": "Real Betis",
    "away": "Alav\u00e9s",
-   "home_win": 0.4822,
-   "draw": 0.2642,
-   "away_win": 0.2536,
+   "home_win": 0.482,
+   "draw": 0.2643,
+   "away_win": 0.2537,
    "stakes": {
     "Real Betis": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.3478,
-     "home_win": 0.4333,
-     "draw": 0.3028,
-     "away_win": 0.2327,
-     "swing": 0.2006
+     "overall": 0.358,
+     "home_win": 0.4337,
+     "draw": 0.3321,
+     "away_win": 0.2418,
+     "swing": 0.192
     },
     "Alav\u00e9s": {
      "metric": "Top4Prob",
      "label": "finish top four",
-     "overall": 0.0318,
+     "overall": 0.0322,
      "home_win": 0.0137,
-     "draw": 0.0295,
-     "away_win": 0.0684,
-     "swing": 0.0547
+     "draw": 0.0235,
+     "away_win": 0.0761,
+     "swing": 0.0624
     }
    },
    "expected_goals": {
-    "home": 1.629,
-    "away": 1.1452
+    "home": 1.6284,
+    "away": 1.1458
    },
-   "bookmaker": null
+   "bookmaker": {
+    "away_win": 0.2045,
+    "draw": 0.2335,
+    "home_win": 0.562
+   }
   }
  ]
 }

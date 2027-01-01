@@ -1,5 +1,5 @@
 {
- "generated": "31 Dec 2026, 05:53 UTC",
+ "generated": "1 Jan 2027, 20:44 UTC",
  "fixtures": [
   {
    "kickoff_utc": "2027-01-21T17:45Z",
@@ -42,18 +42,18 @@
    "round": 7,
    "home": "Lillestr\u00f8m",
    "away": "Bournemouth",
-   "home_win": 0.1083,
-   "draw": 0.1643,
-   "away_win": 0.7274
+   "home_win": 0.1038,
+   "draw": 0.1606,
+   "away_win": 0.7355
   },
   {
    "kickoff_utc": "2027-01-21T17:45Z",
    "round": 7,
    "home": "N.E.C.",
    "away": "Benfica",
-   "home_win": 0.1981,
-   "draw": 0.2178,
-   "away_win": 0.5841
+   "home_win": 0.1922,
+   "draw": 0.2153,
+   "away_win": 0.5924
   },
   {
    "kickoff_utc": "2027-01-21T17:45Z",
@@ -96,27 +96,27 @@
    "round": 7,
    "home": "Anderlecht",
    "away": "Sunderland",
-   "home_win": 0.407,
-   "draw": 0.2497,
-   "away_win": 0.3433
+   "home_win": 0.4125,
+   "draw": 0.2494,
+   "away_win": 0.3381
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",
    "round": 7,
    "home": "Celtic",
    "away": "Marseille",
-   "home_win": 0.3647,
+   "home_win": 0.3687,
    "draw": 0.2505,
-   "away_win": 0.3848
+   "away_win": 0.3808
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",
    "round": 7,
    "home": "Crystal Palace",
    "away": "Sparta Praha",
-   "home_win": 0.6663,
-   "draw": 0.1898,
-   "away_win": 0.1439
+   "home_win": 0.6574,
+   "draw": 0.1932,
+   "away_win": 0.1494
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",

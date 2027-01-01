@@ -1,87 +1,87 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "matches": [
   {
    "kickoff_utc": "2027-01-02T16:00Z",
    "home": "Brest",
    "away": "Marseille",
-   "home_win": 0.3883,
-   "draw": 0.2548,
-   "away_win": 0.3569,
+   "home_win": 0.3878,
+   "draw": 0.2546,
+   "away_win": 0.3576,
    "expected_goals": {
     "home": 1.598,
-    "away": 1.552
+    "away": 1.555
    }
   },
   {
    "kickoff_utc": "2027-01-02T20:00Z",
    "home": "Lorient",
    "away": "Auxerre",
-   "home_win": 0.5452,
+   "home_win": 0.545,
    "draw": 0.2523,
-   "away_win": 0.2025,
+   "away_win": 0.2027,
    "expected_goals": {
     "home": 1.608,
-    "away": 0.935
+    "away": 0.936
    }
   },
   {
    "kickoff_utc": "2027-01-02T20:00Z",
    "home": "Monaco",
    "away": "Nice",
-   "home_win": 0.5319,
+   "home_win": 0.5314,
    "draw": 0.2408,
-   "away_win": 0.2273,
+   "away_win": 0.2278,
    "expected_goals": {
-    "home": 1.855,
-    "away": 1.183
+    "home": 1.854,
+    "away": 1.185
    }
   },
   {
    "kickoff_utc": "2027-01-02T20:00Z",
    "home": "Toulouse",
    "away": "Angers",
-   "home_win": 0.6726,
-   "draw": 0.2057,
-   "away_win": 0.1217,
+   "home_win": 0.6729,
+   "draw": 0.2056,
+   "away_win": 0.1215,
    "expected_goals": {
-    "home": 1.884,
-    "away": 0.723
+    "home": 1.885,
+    "away": 0.722
    }
   },
   {
    "kickoff_utc": "2027-01-02T20:00Z",
    "home": "Troyes",
    "away": "Rennes",
-   "home_win": 0.2054,
-   "draw": 0.221,
-   "away_win": 0.5736,
+   "home_win": 0.2049,
+   "draw": 0.2208,
+   "away_win": 0.5743,
    "expected_goals": {
-    "home": 1.185,
-    "away": 2.085
+    "home": 1.184,
+    "away": 2.089
    }
   },
   {
    "kickoff_utc": "2027-01-03T14:00Z",
    "home": "Le Mans",
    "away": "Lyon",
-   "home_win": 0.2008,
-   "draw": 0.2402,
-   "away_win": 0.559,
+   "home_win": 0.2002,
+   "draw": 0.2398,
+   "away_win": 0.56,
    "expected_goals": {
-    "home": 1.005,
-    "away": 1.77
+    "home": 1.004,
+    "away": 1.773
    }
   },
   {
    "kickoff_utc": "2027-01-03T16:15Z",
    "home": "Lille",
    "away": "Strasbourg",
-   "home_win": 0.484,
-   "draw": 0.2612,
-   "away_win": 0.2549,
+   "home_win": 0.4835,
+   "draw": 0.2614,
+   "away_win": 0.2551,
    "expected_goals": {
-    "home": 1.551,
+    "home": 1.55,
     "away": 1.087
    }
   },
@@ -89,24 +89,96 @@
    "kickoff_utc": "2027-01-03T16:15Z",
    "home": "Paris FC",
    "away": "Le Havre",
-   "home_win": 0.6726,
-   "draw": 0.1983,
-   "away_win": 0.1291,
+   "home_win": 0.6724,
+   "draw": 0.1984,
+   "away_win": 0.1292,
    "expected_goals": {
     "home": 2.088,
-    "away": 0.846
+    "away": 0.847
    }
   },
   {
    "kickoff_utc": "2027-01-03T19:45Z",
    "home": "Lens",
    "away": "Paris Saint-Germain",
-   "home_win": 0.2393,
-   "draw": 0.2341,
-   "away_win": 0.5266,
+   "home_win": 0.2388,
+   "draw": 0.234,
+   "away_win": 0.5272,
    "expected_goals": {
-    "home": 1.321,
-    "away": 2.022
+    "home": 1.32,
+    "away": 2.024
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-15T19:45Z",
+   "home": "Marseille",
+   "away": "Lille",
+   "home_win": 0.4239,
+   "draw": 0.2662,
+   "away_win": 0.3098,
+   "expected_goals": {
+    "home": 1.534,
+    "away": 1.274
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T16:15Z",
+   "home": "Angers",
+   "away": "Paris Saint-Germain",
+   "home_win": 0.0554,
+   "draw": 0.1296,
+   "away_win": 0.815,
+   "expected_goals": {
+    "home": 0.674,
+    "away": 2.864
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T19:45Z",
+   "home": "Auxerre",
+   "away": "Troyes",
+   "home_win": 0.4885,
+   "draw": 0.2676,
+   "away_win": 0.2439,
+   "expected_goals": {
+    "home": 1.531,
+    "away": 1.055
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T19:45Z",
+   "home": "Nice",
+   "away": "Le Havre",
+   "home_win": 0.594,
+   "draw": 0.2272,
+   "away_win": 0.1788,
+   "expected_goals": {
+    "home": 1.898,
+    "away": 0.983
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T19:45Z",
+   "home": "Rennes",
+   "away": "Lens",
+   "home_win": 0.4079,
+   "draw": 0.2429,
+   "away_win": 0.3492,
+   "expected_goals": {
+    "home": 1.837,
+    "away": 1.677
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T19:45Z",
+   "home": "Strasbourg",
+   "away": "Le Mans",
+   "home_win": 0.6783,
+   "draw": 0.1957,
+   "away_win": 0.126,
+   "expected_goals": {
+    "home": 2.168,
+    "away": 0.885
    }
   }
  ]

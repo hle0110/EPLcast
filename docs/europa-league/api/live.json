@@ -1,5 +1,5 @@
 {
- "generated": "31 Dec 2026, 05:53 UTC",
+ "generated": "1 Jan 2027, 20:44 UTC",
  "matches": [
   {
    "kickoff_utc": "2027-01-21T17:45Z",
@@ -53,24 +53,24 @@
    "kickoff_utc": "2027-01-21T17:45Z",
    "home": "Lillestr\u00f8m",
    "away": "Bournemouth",
-   "home_win": 0.1083,
-   "draw": 0.1643,
-   "away_win": 0.7274,
+   "home_win": 0.1038,
+   "draw": 0.1606,
+   "away_win": 0.7355,
    "expected_goals": {
-    "home": 0.83,
-    "away": 2.435
+    "home": 0.818,
+    "away": 2.47
    }
   },
   {
    "kickoff_utc": "2027-01-21T17:45Z",
    "home": "N.E.C.",
    "away": "Benfica",
-   "home_win": 0.1981,
-   "draw": 0.2178,
-   "away_win": 0.5841,
+   "home_win": 0.1922,
+   "draw": 0.2153,
+   "away_win": 0.5924,
    "expected_goals": {
-    "home": 1.04,
-    "away": 1.944
+    "home": 1.027,
+    "away": 1.968
    }
   },
   {
@@ -125,36 +125,36 @@
    "kickoff_utc": "2027-01-21T20:00Z",
    "home": "Anderlecht",
    "away": "Sunderland",
-   "home_win": 0.407,
-   "draw": 0.2497,
-   "away_win": 0.3433,
+   "home_win": 0.4125,
+   "draw": 0.2494,
+   "away_win": 0.3381,
    "expected_goals": {
-    "home": 1.494,
-    "away": 1.353
+    "home": 1.507,
+    "away": 1.341
    }
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",
    "home": "Celtic",
    "away": "Marseille",
-   "home_win": 0.3647,
+   "home_win": 0.3687,
    "draw": 0.2505,
-   "away_win": 0.3848,
+   "away_win": 0.3808,
    "expected_goals": {
-    "home": 1.4,
-    "away": 1.444
+    "home": 1.408,
+    "away": 1.435
    }
   },
   {
    "kickoff_utc": "2027-01-21T20:00Z",
    "home": "Crystal Palace",
    "away": "Sparta Praha",
-   "home_win": 0.6663,
-   "draw": 0.1898,
-   "away_win": 0.1439,
+   "home_win": 0.6574,
+   "draw": 0.1932,
+   "away_win": 0.1494,
    "expected_goals": {
-    "home": 2.204,
-    "away": 0.917
+    "home": 2.173,
+    "away": 0.93
    }
   },
   {

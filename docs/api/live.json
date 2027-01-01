@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31",
+ "generated": "2027-01-01",
  "matches": [
   {
    "kickoff_utc": "2027-01-01T20:00Z",
@@ -17,228 +17,312 @@
    "kickoff_utc": "2027-01-02T12:30Z",
    "home": "Brighton & Hove Albion",
    "away": "Manchester United",
-   "home_win": 0.6046,
-   "draw": 0.2214,
-   "away_win": 0.1739,
+   "home_win": 0.5871,
+   "draw": 0.2277,
+   "away_win": 0.1852,
    "expected_goals": {
-    "home": 2.244,
-    "away": 1.157
+    "home": 2.154,
+    "away": 1.164
    }
   },
   {
    "kickoff_utc": "2027-01-02T15:00Z",
    "home": "Arsenal",
    "away": "Ipswich Town",
-   "home_win": 0.8549,
-   "draw": 0.1085,
-   "away_win": 0.0367,
+   "home_win": 0.8777,
+   "draw": 0.0929,
+   "away_win": 0.0294,
    "expected_goals": {
-    "home": 3.045,
-    "away": 0.529
+    "home": 3.334,
+    "away": 0.508
    }
   },
   {
    "kickoff_utc": "2027-01-02T15:00Z",
    "home": "Brentford",
    "away": "Crystal Palace",
-   "home_win": 0.5666,
-   "draw": 0.2382,
-   "away_win": 0.1952,
+   "home_win": 0.5819,
+   "draw": 0.2322,
+   "away_win": 0.1859,
    "expected_goals": {
-    "home": 2.02,
-    "away": 1.156
+    "home": 2.114,
+    "away": 1.164
    }
   },
   {
    "kickoff_utc": "2027-01-02T15:00Z",
    "home": "Liverpool",
    "away": "Coventry City",
-   "home_win": 0.7812,
-   "draw": 0.1485,
-   "away_win": 0.0703,
+   "home_win": 0.8054,
+   "draw": 0.1341,
+   "away_win": 0.0604,
    "expected_goals": {
-    "home": 2.811,
-    "away": 0.791
+    "home": 3.116,
+    "away": 0.802
    }
   },
   {
    "kickoff_utc": "2027-01-02T15:00Z",
    "home": "Nottingham Forest",
    "away": "Fulham",
-   "home_win": 0.4607,
-   "draw": 0.2855,
-   "away_win": 0.2537,
+   "home_win": 0.4877,
+   "draw": 0.2758,
+   "away_win": 0.2365,
    "expected_goals": {
-    "home": 1.446,
-    "away": 0.998
+    "home": 1.583,
+    "away": 1.028
    }
   },
   {
    "kickoff_utc": "2027-01-02T15:00Z",
    "home": "Sunderland",
    "away": "Hull City",
-   "home_win": 0.5765,
-   "draw": 0.2519,
-   "away_win": 0.1716,
+   "home_win": 0.589,
+   "draw": 0.2483,
+   "away_win": 0.1626,
    "expected_goals": {
-    "home": 1.713,
-    "away": 0.912
+    "home": 1.718,
+    "away": 0.871
    }
   },
   {
    "kickoff_utc": "2027-01-02T17:30Z",
    "home": "Bournemouth",
    "away": "Aston Villa",
-   "home_win": 0.4444,
-   "draw": 0.2702,
-   "away_win": 0.2854,
+   "home_win": 0.4805,
+   "draw": 0.2616,
+   "away_win": 0.258,
    "expected_goals": {
-    "home": 1.684,
-    "away": 1.344
+    "home": 1.814,
+    "away": 1.312
    }
   },
   {
    "kickoff_utc": "2027-01-03T14:00Z",
    "home": "Chelsea",
    "away": "Newcastle United",
-   "home_win": 0.4524,
-   "draw": 0.2678,
-   "away_win": 0.2799,
+   "home_win": 0.4917,
+   "draw": 0.2575,
+   "away_win": 0.2509,
    "expected_goals": {
-    "home": 1.738,
-    "away": 1.352
+    "home": 1.883,
+    "away": 1.319
    }
   },
   {
    "kickoff_utc": "2027-01-03T16:30Z",
    "home": "Manchester City",
    "away": "Tottenham Hotspur",
-   "home_win": 0.628,
-   "draw": 0.2241,
-   "away_win": 0.1479,
+   "home_win": 0.6213,
+   "draw": 0.228,
+   "away_win": 0.1507,
    "expected_goals": {
-    "home": 2.043,
-    "away": 0.897
+    "home": 1.991,
+    "away": 0.888
    }
   },
   {
    "kickoff_utc": "2027-01-05T19:30Z",
    "home": "Arsenal",
    "away": "Brentford",
-   "home_win": 0.6844,
-   "draw": 0.1993,
-   "away_win": 0.1162,
+   "home_win": 0.6875,
+   "draw": 0.1958,
+   "away_win": 0.1166,
    "expected_goals": {
-    "home": 2.318,
-    "away": 0.858
+    "home": 2.41,
+    "away": 0.9
    }
   },
   {
    "kickoff_utc": "2027-01-05T19:30Z",
    "home": "Brighton & Hove Albion",
    "away": "Bournemouth",
-   "home_win": 0.5175,
-   "draw": 0.2546,
-   "away_win": 0.2278,
+   "home_win": 0.5118,
+   "draw": 0.2544,
+   "away_win": 0.2338,
    "expected_goals": {
-    "home": 1.82,
-    "away": 1.171
+    "home": 1.815,
+    "away": 1.19
    }
   },
   {
    "kickoff_utc": "2027-01-05T19:30Z",
    "home": "Everton",
    "away": "Aston Villa",
-   "home_win": 0.281,
-   "draw": 0.2812,
-   "away_win": 0.4378,
+   "home_win": 0.306,
+   "draw": 0.2817,
+   "away_win": 0.4123,
    "expected_goals": {
-    "home": 1.19,
-    "away": 1.535
+    "home": 1.248,
+    "away": 1.483
    }
   },
   {
    "kickoff_utc": "2027-01-05T19:30Z",
    "home": "Nottingham Forest",
    "away": "Hull City",
-   "home_win": 0.6525,
-   "draw": 0.2196,
-   "away_win": 0.1279,
+   "home_win": 0.6793,
+   "draw": 0.2063,
+   "away_win": 0.1144,
    "expected_goals": {
-    "home": 1.987,
-    "away": 0.828
+    "home": 2.137,
+    "away": 0.821
    }
   },
   {
    "kickoff_utc": "2027-01-05T20:15Z",
    "home": "Sunderland",
    "away": "Liverpool",
-   "home_win": 0.2196,
-   "draw": 0.2664,
-   "away_win": 0.5139,
+   "home_win": 0.2055,
+   "draw": 0.2575,
+   "away_win": 0.537,
    "expected_goals": {
-    "home": 1.017,
-    "away": 1.644
+    "home": 1.021,
+    "away": 1.769
    }
   },
   {
    "kickoff_utc": "2027-01-06T19:30Z",
    "home": "Crystal Palace",
    "away": "Chelsea",
-   "home_win": 0.2443,
-   "draw": 0.262,
-   "away_win": 0.4937,
+   "home_win": 0.2221,
+   "draw": 0.2563,
+   "away_win": 0.5216,
    "expected_goals": {
-    "home": 1.214,
-    "away": 1.839
+    "home": 1.157,
+    "away": 1.903
    }
   },
   {
    "kickoff_utc": "2027-01-06T19:30Z",
    "home": "Fulham",
    "away": "Tottenham Hotspur",
-   "home_win": 0.3394,
-   "draw": 0.2887,
-   "away_win": 0.372,
+   "home_win": 0.3254,
+   "draw": 0.2875,
+   "away_win": 0.3871,
    "expected_goals": {
-    "home": 1.241,
-    "away": 1.288
+    "home": 1.215,
+    "away": 1.327
    }
   },
   {
    "kickoff_utc": "2027-01-06T19:30Z",
    "home": "Ipswich Town",
    "away": "Coventry City",
-   "home_win": 0.3799,
-   "draw": 0.2761,
-   "away_win": 0.344,
+   "home_win": 0.3543,
+   "draw": 0.2762,
+   "away_win": 0.3695,
    "expected_goals": {
-    "home": 1.318,
-    "away": 1.366
+    "home": 1.28,
+    "away": 1.44
    }
   },
   {
    "kickoff_utc": "2027-01-06T20:15Z",
    "home": "Leeds United",
    "away": "Manchester City",
-   "home_win": 0.2877,
-   "draw": 0.2841,
-   "away_win": 0.4281,
+   "home_win": 0.3235,
+   "draw": 0.2887,
+   "away_win": 0.3878,
    "expected_goals": {
-    "home": 1.183,
-    "away": 1.487
+    "home": 1.27,
+    "away": 1.414
    }
   },
   {
    "kickoff_utc": "2027-01-07T20:00Z",
    "home": "Manchester United",
    "away": "Newcastle United",
-   "home_win": 0.3895,
-   "draw": 0.2714,
-   "away_win": 0.3391,
+   "home_win": 0.4293,
+   "draw": 0.2678,
+   "away_win": 0.3029,
    "expected_goals": {
-    "home": 1.642,
-    "away": 1.55
+    "home": 1.746,
+    "away": 1.464
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T12:30Z",
+   "home": "Coventry City",
+   "away": "Everton",
+   "home_win": 0.2231,
+   "draw": 0.2624,
+   "away_win": 0.5145,
+   "expected_goals": {
+    "home": 1.037,
+    "away": 1.687
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T15:00Z",
+   "home": "Chelsea",
+   "away": "Sunderland",
+   "home_win": 0.5879,
+   "draw": 0.2415,
+   "away_win": 0.1706,
+   "expected_goals": {
+    "home": 1.929,
+    "away": 0.952
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T15:00Z",
+   "home": "Hull City",
+   "away": "Arsenal",
+   "home_win": 0.0552,
+   "draw": 0.1348,
+   "away_win": 0.81,
+   "expected_goals": {
+    "home": 0.602,
+    "away": 2.824
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T15:00Z",
+   "home": "Liverpool",
+   "away": "Crystal Palace",
+   "home_win": 0.7211,
+   "draw": 0.1751,
+   "away_win": 0.1038,
+   "expected_goals": {
+    "home": 2.805,
+    "away": 0.996
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T15:00Z",
+   "home": "Manchester City",
+   "away": "Nottingham Forest",
+   "home_win": 0.629,
+   "draw": 0.2262,
+   "away_win": 0.1448,
+   "expected_goals": {
+    "home": 2.008,
+    "away": 0.868
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T15:00Z",
+   "home": "Newcastle United",
+   "away": "Fulham",
+   "home_win": 0.526,
+   "draw": 0.2581,
+   "away_win": 0.2159,
+   "expected_goals": {
+    "home": 1.796,
+    "away": 1.096
+   }
+  },
+  {
+   "kickoff_utc": "2027-01-16T17:30Z",
+   "home": "Aston Villa",
+   "away": "Manchester United",
+   "home_win": 0.4666,
+   "draw": 0.2639,
+   "away_win": 0.2696,
+   "expected_goals": {
+    "home": 1.84,
+    "away": 1.367
    }
   }
  ]
